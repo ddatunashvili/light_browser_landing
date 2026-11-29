@@ -1,0 +1,59 @@
+/* ===== /privacy/ ===== */
+.pv-sum { max-width: 760px; }
+.pv-sum li { color: var(--muted); line-height: 1.6; margin: 6px 0; }
+.pv-sum b { color: var(--fg); }
+.pv-sec { scroll-margin-top: 84px; }
+.pv-sec .sec-h { margin-bottom: 36px; }
+
+/* levels */
+.pv-ladder { margin-bottom: 18px; }
+.pv-ladder li { min-height: calc(84px + var(--i) * 12px); padding: 14px 14px 16px; }
+.pv-tbl table.data { min-width: 760px; }
+.pv-levels td:first-child { white-space: nowrap; }
+.pv-levels td:nth-child(2) { width: 46%; }
+.pv-levels td { color: var(--muted); }
+.pv-tbl td b { color: var(--fg); font-weight: 600; }
+
+/* two-column text + content */
+.pv-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.pv-split .sec-h { margin-bottom: 0; position: sticky; top: 96px; }
+.pv-split .qas .qa:first-child { border-top: 0; padding-top: 0; }
+.pv-facts { margin-top: 4px; }
+.pv-facts li { color: var(--muted); }
+
+/* network tables */
+.pv-tbl-h { margin: 34px 0 14px; font-size: 1.05rem; }
+.pv-tbl-h:first-of-type { margin-top: 0; }
+.pv-net table.data { min-width: 980px; font-size: .88rem; }
+.pv-net td { color: var(--muted); line-height: 1.55; }
+.pv-net td:nth-child(1) { width: 13%; }
+.pv-net td:nth-child(2) { width: 19%; }
+.pv-net td:nth-child(3) { width: 20%; }
+.pv-net td:nth-child(4) { width: 27%; }
+.pv-net code { overflow-wrap: anywhere; font-size: .8em; padding: 1px 4px; }
+.pv-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; margin-top: 28px; }
+.pv-notes p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.65; }
+.pv-notes b { color: var(--fg); font-weight: 600; }
+
+.pv-links-h { margin-top: 30px; }
+.pv-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 960px) {
+  .pv-split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .pv-split .sec-h { position: static; }
+  .pv-notes { grid-template-columns: minmax(0, 1fr); }
+}
+/* phones: tables become stacked cards, one row per card */
+@media (max-width: 720px) {
+  .pv-tbl { overflow: visible; border: 0; background: transparent; border-radius: 0; }
+  .pv-tbl table.data, .pv-net table.data { min-width: 0; }
+  .pv-tbl thead { display: none; }
+  .pv-tbl table, .pv-tbl tbody, .pv-tbl tr, .pv-tbl td { display: block; width: auto !important; }
+  .pv-tbl tr { margin: 0 0 12px; padding: 6px 0; border: 1px solid var(--bd); border-radius: 14px; background: var(--bg2); }
+  .pv-tbl td { border: 0 !important; padding: 8px 16px; white-space: normal !important; }
+  .pv-tbl td::before { content: attr(data-l); display: block; margin-bottom: 2px; color: var(--faint); font-size: .74rem; font-weight: 500; }
+  .pv-tbl td:first-child::before { display: none; }
+  .pv-tbl td:first-child { font-size: 1rem; padding-top: 12px; }
+  .pv-ladder li { min-height: 0; }
+  .pv-links .btn { width: 100%; }
+}

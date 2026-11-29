@@ -41,7 +41,7 @@
     hero.href = 'https://github.com/ddatunashvili/light_browser/releases/latest';
     var label = hero.querySelector('span');
     if (label && hero.dataset.linux) label.textContent = hero.dataset.linux;
-    if ($('hero-meta')) $('hero-meta').textContent = 'Ubuntu 24.04+ · Debian 12+ · amd64';
+    if ($('hero-meta')) $('hero-meta').textContent = 'Ubuntu 24.04+ · Debian 13+ · amd64';
   }
   var lang = (document.documentElement.lang || 'en').slice(0, 2);
   var T = lang === 'ka' ? { released: 'გამოვიდა', latest: 'უახლესი ვერსია', locale: 'ka-GE' }
@@ -53,6 +53,10 @@
     return mb >= 1 ? mb.toFixed(1) + ' MB' : Math.round(bytes / 1024) + ' KB';
   }
   function fmtDate(iso) {
+    if (lang === 'ka') {   // ka-GE month names are missing in some engines: format by hand
+      var d = new Date(iso), M = ['იან', 'თებ', 'მარ', 'აპრ', 'მაი', 'ივნ', 'ივლ', 'აგვ', 'სექ', 'ოქტ', 'ნოე', 'დეკ'];
+      if (!isNaN(d)) return d.getDate() + ' ' + M[d.getMonth()] + '. ' + d.getFullYear();
+    }
     try { return new Date(iso).toLocaleDateString(T.locale, { year: 'numeric', month: 'short', day: 'numeric' }); }
     catch (e) { return ''; }
   }
@@ -89,7 +93,7 @@
     if (deb && $('deb')) { $('deb').href = deb.browser_download_url; }
     if (tgz && $('tgz')) { $('tgz').href = tgz.browser_download_url; }
     if ($('linux-details')) {
-      if (deb || tgz) $('linux-details').textContent = 'Ubuntu 24.04+ · Debian 12+ · amd64' + (deb && deb.size ? ' · ' + fmtSize(deb.size) : '');
+      if (deb || tgz) $('linux-details').textContent = 'Ubuntu 24.04+ · Debian 13+ · amd64' + (deb && deb.size ? ' · ' + fmtSize(deb.size) : '');
       else $('linux-details').textContent = 'Linux build coming with the next release';
     }
     if (deb && deb.size && $('stat-linux')) $('stat-linux').textContent = fmtSize(deb.size);
@@ -102,7 +106,7 @@
         hero.href = asset.browser_download_url;
         hero.setAttribute('download', asset.name);
       }
-      var hm = [IS_LINUX ? 'Ubuntu 24.04+ · Debian 12+ · amd64' : 'Windows 10 / 11 · 64-bit'];
+      var hm = [IS_LINUX ? 'Ubuntu 24.04+ · Debian 13+ · amd64' : 'Windows 10 / 11 · 64-bit'];
       if (asset && asset.size) hm.push(fmtSize(asset.size));
       hm.push('v' + ver);
       if ($('hero-meta')) $('hero-meta').textContent = hm.join(' · ');
@@ -178,7 +182,17 @@
     // and never with reduced motion (the poster frame stays).
     var vids = document.querySelectorAll('.clip-v');
     if (!reduced && vids.length) {
-      var play = function (v) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      var ka = (document.documentElement.lang || '') === 'ka';
+      var play = function (v) { if (v._lbPaused) return; v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      // A pause / play button on every clip (WCAG 2.2.2: moving content can be stopped).
+      vids.forEach(function (v) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'clip-toggle';
+        var set = function () { var paused = !!v._lbPaused; b.textContent = paused ? (ka ? 'დაკვრა' : 'Play') : (ka ? 'პაუზა' : 'Pause'); b.setAttribute('aria-pressed', paused ? 'true' : 'false'); };
+        b.addEventListener('click', function () { v._lbPaused = !v._lbPaused; if (v._lbPaused) v.pause(); else play(v); set(); });
+        set();
+        (v.parentNode || document.body).appendChild(b);
+      });
       if ('IntersectionObserver' in window) {
         var vo = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); });
@@ -200,4 +214,18 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+// Mobile menu
+(function () {
+  function init() {
+    var b = document.querySelector('.menu-btn'), n = document.getElementById('site-nav');
+    if (!b || !n) return;
+    b.addEventListener('click', function () {
+      var open = n.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

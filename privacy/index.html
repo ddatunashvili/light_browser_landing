@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — Light Browser</title>
+  <meta name="description" content="How Light Browser handles privacy, in plain language: the seven privacy levels, what Tor and proxies can and cannot do, personas, and every request the browser sends on its own.">
+  <meta name="author" content="404 Friends">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://lightbrowser.net/privacy/">
+  <link rel="alternate" hreflang="en" href="https://lightbrowser.net/privacy/">
+  <link rel="alternate" hreflang="ka" href="https://lightbrowser.net/ka/privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://lightbrowser.net/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lightbrowser.net/privacy/">
+  <meta property="og:site_name" content="Light Browser">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ka_GE">
+  <meta property="og:title" content="Privacy — Light Browser">
+  <meta property="og:description" content="How Light Browser handles privacy, in plain language: the seven privacy levels, what Tor and proxies can and cannot do, personas, and every request the browser sends on its own.">
+  <meta property="og:image" content="https://lightbrowser.net/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy — Light Browser">
+  <meta name="twitter:description" content="How Light Browser handles privacy, in plain language: the seven privacy levels, what Tor and proxies can and cannot do, personas, and every request the browser sends on its own.">
+  <meta name="twitter:image" content="https://lightbrowser.net/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=20">
+  <link rel="stylesheet" href="/site.css?v=20">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://lightbrowser.net/#org",
+   "name": "404 Friends",
+   "url": "https://404friends.ge",
+   "logo": "https://lightbrowser.net/404friends.png",
+   "email": "contact@404friends.ge",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Tbilisi",
+    "addressCountry": "GE"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://lightbrowser.net/#site",
+   "url": "https://lightbrowser.net/",
+   "name": "Light Browser",
+   "publisher": {
+    "@id": "https://lightbrowser.net/#org"
+   },
+   "inLanguage": [
+    "en",
+    "ka"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://lightbrowser.net/privacy/",
+   "url": "https://lightbrowser.net/privacy/",
+   "name": "Privacy — Light Browser",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://lightbrowser.net/#site"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Light Browser",
+      "item": "https://lightbrowser.net/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Privacy",
+      "item": "https://lightbrowser.net/privacy/"
+     }
+    ]
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="26" height="26"> Light Browser</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <nav id="site-nav">
+      <div class="nav-links">
+        <a href="/features/">Features</a>
+        <a href="/ai/">AI agents</a>
+        <a href="/performance/">Performance</a>
+        <a href="/architecture/">How it works</a>
+        <a href="/privacy/" aria-current="page">Privacy</a>
+        <a href="/help/">Help & FAQ</a>
+      </div>
+      <div class="nav-tools">
+        <a class="lang" href="/ka/privacy/" lang="ka" hreflang="ka" title="ქართული">ქარ</a>
+        <button id="theme-toggle" class="theme-btn" type="button" title="Switch theme" aria-label="Switch theme">
+          <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+          <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <a class="btn primary nav-dl" href="/download/">Download</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="sub">
+    <section class="phead">
+      <p class="kicker">Privacy</p>
+      <h1>What stays on your PC, and what leaves it.</h1>
+      <p class="lead">Plain answers, checked against the browser's own code: what each privacy level changes, what Tor and proxies can and cannot do, and every request the browser makes by itself.</p>
+      <nav class="toc" aria-label="On this page"><a href="#levels">Privacy levels</a><a href="#tor">Tor & proxies</a><a href="#personas">Personas</a><a href="#dashboard">Dashboard</a><a href="#network">What the browser sends</a><a href="#website">This website</a></nav>
+      <div class="summary-box pv-sum"><h2>In short</h2><ul><li><b>No telemetry.</b> No usage statistics, no crash reports, no install or device ID.</li><li><b>History stays on this PC.</b> It is never synced or shared.</li><li><b>Sync is end-to-end encrypted.</b> Our server stores ciphertext it cannot read.</li><li><b>One thing is on by default:</b> shared site suggestions send the domains you visit, without your identity. You can turn that off. Details are in the table below.</li></ul></div>
+    </section>
+
+    <section id="levels" class="block pv-sec">
+      <header class="sec-h"><p class="kicker">Privacy levels</p><h2>Seven levels, one per tab.</h2><p class="intro">Each level includes the ones before it. Pick a default on the privacy dashboard, or open any tab directly in a level from the ⋮ menu. Every level has its own color, shown as a badge in the tab strip.</p></header>
+      <ol class="ladder pv-ladder reveal" aria-hidden="true">
+        <li style="--i:0"><span class="lv-n">1</span><b>Normal</b></li>
+        <li style="--i:1"><span class="lv-n">2</span><b>Private</b></li>
+        <li style="--i:2"><span class="lv-n">3</span><b>Shadow</b></li>
+        <li style="--i:3"><span class="lv-n">4</span><b>Mask</b></li>
+        <li style="--i:4"><span class="lv-n">5</span><b>Ghost</b></li>
+        <li style="--i:5"><span class="lv-n">6</span><b>Disposable</b></li>
+        <li style="--i:6"><span class="lv-n">7</span><b>Ghost Internet</b></li>
+      </ol>
+      <div class="tbl-wrap pv-tbl pv-levels">
+        <table class="data">
+          <thead><tr><th>Level</th><th>What it changes</th><th>Good for</th><th>What it costs</th></tr></thead>
+          <tbody>
+          <tr><td data-l="Level"><b>Normal</b></td><td data-l="What it changes">Blocks ads, trackers and crypto-miners, including trackers hidden behind a site's own subdomain. Removes tracking parameters from links, trims the referrer to the site's origin across sites, and sends no cookies to known trackers.</td><td data-l="Good for">Everyday browsing where you stay signed in.</td><td data-l="What it costs">Nothing. This is the fastest level.</td></tr>
+          <tr><td data-l="Level"><b>Private</b></td><td data-l="What it changes">Like incognito. Cookies, storage, cache and permissions last only as long as the tab. No history, no saved passwords, and downloads leave the list when you close it.</td><td data-l="Good for">Checking something without leaving traces, or a second account for a moment.</td><td data-l="What it costs">You are signed out of everything in that tab. Sites still see your real device and IP.</td></tr>
+          <tr><td data-l="Level"><b>Shadow</b></td><td data-l="What it changes">Private, plus every site gets its own sealed environment, so a tracker on one site cannot link you to another. The environment switches by itself when you change site.</td><td data-l="Good for">Reading many unrelated sites in one tab.</td><td data-l="What it costs">Slightly slower site switches, and no single sign-on between sites.</td></tr>
+          <tr><td data-l="Level"><b>Mask</b></td><td data-l="What it changes">Private, plus a standard device. Fingerprinting scripts get the answers of a very common PC: 1920×1080 screen, 8 cores, 8 GB, standard fonts, WebGL and user agent, UTC time zone, with noise on canvas and audio. Device hint headers are removed and known fingerprinting hosts are blocked.</td><td data-l="Good for">Sites that track your device instead of cookies.</td><td data-l="What it costs">Wrong local time on some sites.</td></tr>
+          <tr><td data-l="Level"><b>Ghost</b></td><td data-l="What it changes">Shadow and Mask together, with a fresh temporary identity in every tab, such as GHOST #A71F. WebRTC goes through relays only.</td><td data-l="Good for">Looking like a brand-new visitor for one task.</td><td data-l="What it costs">The costs of Shadow and Mask combined.</td></tr>
+          <tr><td data-l="Level"><b>Disposable</b></td><td data-l="What it changes">A Ghost tab whose identity, cookies, storage, cache and download list are deleted the moment it closes.</td><td data-l="Good for">One-off visits to sites you do not trust.</td><td data-l="What it costs">A closed Disposable tab cannot be reopened.</td></tr>
+          <tr><td data-l="Level"><b>Ghost Internet</b></td><td data-l="What it changes">The whole ladder at once, plus strict header trimming and third-party cookies blocked for every site.</td><td data-l="Good for">The most privacy for a whole session.</td><td data-l="What it costs">Some sites break: sign-ins, embedded video, payments.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-cap">Private-level tabs are never unloaded to save memory, because their data would be lost. AI agents can never see or use them.</p>
+    </section>
+
+    <section id="tor" class="block pv-sec">
+      <div class="pv-split">
+      <header class="sec-h"><p class="kicker">Tor & proxies</p><h2>Hiding your IP, honestly.</h2><p class="intro">Hide my IP on the privacy dashboard routes your tabs through Tor, a pool of free public proxies, or a proxy of your own. Check my IP shows the address sites see. Here is what that does and does not do.</p></header>
+        <div class="qas">
+        <div class="qa"><h3>Is Light Browser with Tor the same as Tor Browser?</h3><p>No. Tor hides your IP address from the sites you visit. Tor Browser also makes every user look the same, and Light Browser's engine is not built for that. Ghost and Mask help, but if your safety depends on staying anonymous, use Tor Browser.</p></div>
+        <div class="qa"><h3>Does the route apply to one tab or to everything?</h3><p>To the whole browser. WebView2 has one network stack, so Tor or a proxy cannot be set per tab or per persona. Switching the route on or off needs one restart.</p></div>
+        <div class="qa"><h3>Do the browser's own requests go through Tor?</h3><p>No. Update checks, filter lists, sync and suggestions use your normal connection and your system's proxy settings. Only the traffic of your tabs goes through the chosen route.</p></div>
+        <div class="qa"><h3>Are the free proxies safe?</h3><p>Treat them as untrusted. They are run by strangers, who can see and change anything that is not encrypted. The browser marks them as untrusted for that reason. Use them for HTTPS sites only, and never sign in through them.</p></div>
+        <div class="qa"><h3>Can WebRTC reveal my real IP?</h3><p>By default, WebRTC only uses your public interface and never exposes local network addresses. Ghost tabs use relays only. With a proxy, turn on the strict WebRTC engine switch in Settings so calls cannot go around it.</p></div>
+        <div class="qa"><h3>Where do Tor and the proxy lists come from?</h3><p>Tor is downloaded from torproject.org the first time you choose it (about 20 MB) and runs as a hidden process. Proxy lists are downloaded from public sources and each proxy is tested before use.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="personas" class="block pv-sec">
+      <header class="sec-h"><p class="kicker">Personas</p><h2>Separate lives, side by side.</h2><p class="intro">Personas are lasting profiles such as Work, Personal or Anonymous. Each has its own cookies, storage, history, permissions and downloads, and several can be open at once.</p></header>
+      <div class="cards">
+        <div class="card"><h3>Personas</h3><p>Stay signed in to a work and a personal account on the same site at the same time. Deleting a persona wipes its whole profile.</p></div>
+        <div class="card"><h3>Hide me</h3><p>Reopen the current page as a Ghost tab with one click.</p></div>
+        <div class="card"><h3>Erase trail</h3><p>Clear a tab's site data, session permissions and history entries. Identity tabs move to a fresh identity.</p></div>
+        <div class="card"><h3>Destroy identity</h3><p>Close every tab of one identity, which deletes its environment.</p></div>
+        <div class="card"><h3>Session-only permissions</h3><p>In private levels, camera, microphone, location, notifications and clipboard permissions are forgotten when the session ends.</p></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="block pv-sec">
+      <div class="pv-split">
+      <header class="sec-h"><p class="kicker">Privacy dashboard</p><h2>See who is watching.</h2><p class="intro">Open lb://privacy or click the shield button. For the current tab, the dashboard counts what was stopped and shows how exposed your identity is.</p></header>
+        <ul class="facts pv-facts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Trackers, cookies and scripts blocked</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Fingerprinting attempts, credited to the script that made them</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tracking links cleaned, referrers trimmed, device hints stripped</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Third parties by kind: advertising, analytics, social, crypto-mining, fingerprinting</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A tracker tree that marks trackers hidden behind a site's own subdomain</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Network status: DNS over HTTPS, WebRTC policy, route</span></li></ul>
+      </div>
+    </section>
+
+    <section id="network" class="block pv-sec">
+      <header class="sec-h"><p class="kicker">Network</p><h2>Everything the browser sends by itself.</h2><p class="intro">These tables list every request Light Browser makes without you opening a page, taken from the browser's own code. Pages you open, and the extensions you install, make their own requests on top of this. Unless marked Linux, the rows describe Windows.</p></header>
+      <h3 class="pv-tbl-h">Automatic</h3>
+      <div class="tbl-wrap pv-tbl pv-net">
+        <table class="data">
+          <thead><tr><th>What</th><th>When</th><th>Goes to</th><th>What is sent</th><th>How to turn it off</th></tr></thead>
+          <tbody>
+          <tr><td data-l="What"><b>Update check</b></td><td data-l="When">15 seconds after launch, then at most once an hour.</td><td data-l="Goes to"><code>api.github.com</code>, or <code>github.com</code> when GitHub's rate limit is hit</td><td data-l="What is sent">A request for the latest release. The user agent is <code>LightBrowser-Updater/1.0</code>: no ID, no version, nothing about you.</td><td data-l="How to turn it off">Cannot be turned off. With automatic updates off (Settings → Updates), the browser asks before downloading. Linux: every 6 hours, and it only shows a notice.</td></tr>
+          <tr><td data-l="What"><b>Update download</b></td><td data-l="When">When a newer version exists.</td><td data-l="Goes to"><code>github.com</code> release files</td><td data-l="What is sent">Nothing. The installer and its SHA-256 checksum are downloaded, and a file that does not match is deleted.</td><td data-l="How to turn it off">Turn off automatic updates to be asked first.</td></tr>
+          <tr><td data-l="What"><b>Filter lists</b></td><td data-l="When">At launch when the lists are older than 6 hours (checked hourly while running), and when you click Update ad filters now.</td><td data-l="Goes to"><code>lightbrowser.net</code>, <code>easylist.to</code>, <code>raw.githubusercontent.com</code>, <code>adaway.org</code>, <code>pgl.yoyo.org</code></td><td data-l="What is sent">Plain downloads of eight public lists. The browser sends the tag of the copy it already has, so an unchanged list is not sent again.</td><td data-l="How to turn it off">Always on, even with the blocker off. Linux: five lists, once a day.</td></tr>
+          <tr><td data-l="What"><b>DNS lookups</b></td><td data-l="When">Whenever a page needs a site's address.</td><td data-l="Goes to"><code>cloudflare-dns.com</code>, over HTTPS</td><td data-l="What is sent">The names of the sites and files pages load, encrypted on the way. Cloudflare sees them instead of your internet provider.</td><td data-l="How to turn it off">No setting. Linux uses your system's DNS.</td></tr>
+          <tr><td data-l="What"><b>Hidden-tracker check</b></td><td data-l="When">Once per session for each subdomain a page loads from its own site, such as <code>metrics.example.com</code>.</td><td data-l="Goes to"><code>cloudflare-dns.com</code></td><td data-l="What is sent">That host name, to see whether it secretly points to a tracker.</td><td data-l="How to turn it off">No setting. The same names already go to Cloudflare for DNS. Not on Linux.</td></tr>
+          <tr><td data-l="What"><b>Shared suggestions: reports</b></td><td data-l="When">After a page loads in a Normal or persona tab, at most once per site per session, sent in batches about every 20 seconds.</td><td data-l="Goes to"><code>back.lightbrowser.net</code></td><td data-l="What is sent">The site's domain, its meta keywords, and its title when you are on the home page. No page address, no search terms, no account, no ID. Never from Private or higher levels. The server drops mail, banking, messaging and sign-in sites.</td><td data-l="How to turn it off">Settings → Shared site suggestions. Linux sends the page address without its query, the title and the meta description, once per page.</td></tr>
+          <tr><td data-l="What"><b>Shared suggestions: lookups</b></td><td data-l="When">While you type two or more characters in the address bar, after a short pause.</td><td data-l="Goes to"><code>back.lightbrowser.net</code></td><td data-l="What is sent">The text you typed, so the server can return matching sites. Repeated text is answered from a local cache.</td><td data-l="How to turn it off">Linux: the same setting stops it. Windows: the setting does not stop lookups yet, and they also happen in private tabs.</td></tr>
+          <tr><td data-l="What"><b>Preconnect</b></td><td data-l="When">At launch and on the new-tab page (at most once a minute), when you hover a link, and while you type in the address bar.</td><td data-l="Goes to">The sites themselves: your ~6 most visited sites, the hovered link's site, your search engine</td><td data-l="What is sent">Only a connection is opened (DNS and the encrypted handshake). Hovering a link on the same site may also load that page into the cache. Other sites are never preloaded.</td><td data-l="How to turn it off">Settings → Preconnect. Most-visited sites are never preconnected from private tabs or personas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="pv-tbl-h">Only when signed in, or when you use a feature</h3>
+      <div class="tbl-wrap pv-tbl pv-net">
+        <table class="data">
+          <thead><tr><th>What</th><th>When</th><th>Goes to</th><th>What is sent</th><th>How to turn it off</th></tr></thead>
+          <tbody>
+          <tr><td data-l="What"><b>Sync</b></td><td data-l="When">Only while signed in: at sign-in, every 2 minutes, when the window regains focus, and after changes.</td><td data-l="Goes to"><code>back.lightbrowser.net</code></td><td data-l="What is sent">At sign-in: your email and account password, over HTTPS. After that: session tokens, data type names, hashed item IDs and encrypted items. Never your sync passphrase or keys.</td><td data-l="How to turn it off">Sign out on lb://account.</td></tr>
+          <tr><td data-l="What"><b>Your extensions on a new PC</b></td><td data-l="When">Signed in, when your account lists Web Store extensions this PC does not have yet.</td><td data-l="Goes to"><code>clients2.google.com</code> (Chrome Web Store)</td><td data-l="What is sent">The extension's ID and the engine version, the same request Chrome makes.</td><td data-l="How to turn it off">Remove the extension, or sign out.</td></tr>
+          <tr><td data-l="What"><b>Import helper</b></td><td data-l="When">The first time you click Detect browsers.</td><td data-l="Goes to"><code>github.com</code> release files</td><td data-l="What is sent">Nothing. <code>lbimport.exe</code> and its checksum are downloaded and refused unless the SHA-256 matches.</td><td data-l="How to turn it off">Happens only when you import.</td></tr>
+          <tr><td data-l="What"><b>Tor</b></td><td data-l="When">The first time you choose Tor under Hide my IP.</td><td data-l="Goes to"><code>aus1.torproject.org</code>, <code>dist.torproject.org</code>, then the Tor network</td><td data-l="What is sent">The Tor Expert Bundle is downloaded (about 20 MB). After that, your tabs' traffic goes through Tor.</td><td data-l="How to turn it off">Choose Direct.</td></tr>
+          <tr><td data-l="What"><b>Free proxy pool</b></td><td data-l="When">When you choose the free proxy pool.</td><td data-l="Goes to"><code>api.proxyscrape.com</code>, <code>raw.githubusercontent.com</code>, then each proxy</td><td data-l="What is sent">Public proxy lists are downloaded, and each proxy is tested with a connection to <code>www.cloudflare.com</code>.</td><td data-l="How to turn it off">Choose another route.</td></tr>
+          <tr><td data-l="What"><b>AdGuard</b></td><td data-l="When">When you turn AdGuard on.</td><td data-l="Goes to"><code>github.com</code> (AdGuard's release)</td><td data-l="What is sent">The AdGuard extension is downloaded. Once installed, it can make its own requests, like any extension.</td><td data-l="How to turn it off">Off by default.</td></tr>
+          <tr><td data-l="What"><b>Adding an extension</b></td><td data-l="When">When you install one from the Chrome Web Store.</td><td data-l="Goes to"><code>clients2.google.com</code></td><td data-l="What is sent">The extension's ID.</td><td data-l="How to turn it off">Only when you use it.</td></tr>
+          <tr><td data-l="What"><b>Discover page</b></td><td data-l="When">When you search on lb://discover.</td><td data-l="Goes to"><code>back.lightbrowser.net</code></td><td data-l="What is sent">The word or category you entered.</td><td data-l="How to turn it off">Only when you use it.</td></tr>
+          <tr><td data-l="What"><b>Check my IP</b></td><td data-l="When">When you click it on the privacy dashboard.</td><td data-l="Goes to"><code>api.ipify.org</code></td><td data-l="What is sent">A request that returns the IP address sites see.</td><td data-l="How to turn it off">Only when you use it.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pv-notes">
+        <p><b>Every server sees your IP address</b>, ours included. The shared site pool on <code>back.lightbrowser.net</code> stores a domain, a title, a category, tags and a visit count, with no user or device attached.</p>
+        <p><b>The engine on Windows is Microsoft's.</b> WebView2 is part of Windows and is updated by Microsoft, not by us. We switch off its SmartScreen URL checks, Translate and Optimization Hints, which also means there are no SmartScreen warnings for dangerous sites. What the runtime does beyond that is up to Microsoft.</p>
+      </div>
+    </section>
+
+    <section id="website" class="block pv-sec">
+      <div class="pv-split">
+      <header class="sec-h"><p class="kicker">This website</p><h2>This website does not track you.</h2></header>
+        <div>
+          <ul class="facts pv-facts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Hosted on GitHub Pages. Like any host, GitHub sees the IP address of each visit.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>No cookies, no analytics, no trackers, no ads. Fonts and images are served from this site.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Your browser's local storage keeps two things: your light or dark choice, and the latest release details for 15 minutes.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Pages that show the current version ask GitHub for the latest release, straight from your browser.</span></li></ul>
+          <p class="pl pv-links-h">Read more</p>
+          <div class="pv-links"><a class="btn ghost" href="/legal/privacy/">The full privacy policy <span aria-hidden="true">→</span></a><a class="btn ghost" href="/security/">Security: updates, sync encryption, AI endpoints <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <img src="/logo.svg" alt="" width="56" height="56">
+      <div><h2>Try Light Browser</h2><p>Free for Windows 10 / 11 and Linux. 5 MB, updates itself.</p></div>
+      <a class="btn primary big" href="/download/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span>Download</span></a>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="/"><img src="/logo.svg" alt="" width="26" height="26"> Light Browser</a>
+        <p>A light, private browser for Windows and Linux.</p>
+        <a class="madeby" href="https://404friends.ge" target="_blank" rel="noopener">
+          <img src="/404friends.png" alt="" width="30" height="30">
+          <span>Made by <b>404 Friends</b><small>404friends.ge</small></span>
+        </a>
+      </div>
+      <div class="fcol"><h2>Product</h2><ul><li><a href="/features/">Features</a></li><li><a href="/ai/">AI agents</a></li><li><a href="/performance/">Performance</a></li><li><a href="/architecture/">How it works</a></li><li><a href="/download/">Download</a></li><li><a href="/releases/">Release notes</a></li></ul></div>
+      <div class="fcol"><h2>Trust</h2><ul><li><a href="/privacy/" aria-current="page">Privacy</a></li><li><a href="/security/">Security</a></li><li><a href="/legal/privacy/">Privacy policy</a></li><li><a href="/legal/terms/">Terms of use</a></li><li><a href="/legal/accessibility/">Accessibility</a></li><li><a href="/legal/notices/">Open-source notices</a></li></ul></div>
+      <div class="fcol"><h2>Resources</h2><ul><li><a href="/help/">Help & FAQ</a></li><li><a href="/press/">Press kit</a></li><li><a href="https://github.com/ddatunashvili/light_browser/releases" target="_blank" rel="noopener">Releases on GitHub</a></li><li><a href="https://github.com/ddatunashvili/light_browser/issues" target="_blank" rel="noopener">Report a bug</a></li></ul></div>
+      <div class="fcol"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="mailto:contact@404friends.ge">Contact</a></li><li><a href="https://404friends.ge" target="_blank" rel="noopener">404 Friends</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 404 Friends · Tbilisi, Georgia · Free, with no ads of its own</p>
+      <p class="foot-note">This website sets no cookies and runs no analytics or trackers.</p>
+      <p><a href="/ka/privacy/" lang="ka" hreflang="ka">ქართული</a></p>
+    </div>
+  </footer>
+
+  <script src="/app.js?v=20"></script>
+</body>
+</html>

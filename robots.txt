@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://lightbrowser.net/sitemap.xml

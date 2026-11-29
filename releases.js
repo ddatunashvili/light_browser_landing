@@ -12,8 +12,8 @@
     downloads: 'ჩამოტვირთვა', released: 'გამოვიდა', noNotes: 'ამ ვერსიას შენიშვნები არ აქვს.', checksums: 'საკონტროლო ჯამები', other: 'სხვა ფაილები', win: 'Windows', lin: 'Linux', helper: 'იმპორტის დამხმარე, ბრაუზერი თავად ტვირთავს საჭიროებისას',
     error: 'ვერსიების სია ვერ ჩაიტვირთა. ნახეთ GitHub-ზე.', empty: 'ვერსიები ჯერ არ არის.', locale: 'ka-GE'
   } : {
-    latest: 'Latest', pre: 'Pre-release', installer: 'Windows installer', portable: 'Windows portable', checksum: 'საკონტროლო ჯამი', deb: 'Linux .deb (Ubuntu/Debian)', tgz: 'Linux tarball (.tar.gz)',
-    downloads: 'downloads', released: 'released', noNotes: 'No notes for this release.', checksums: 'საკონტროლო ჯამები', other: 'Other files', win: 'Windows', lin: 'Linux', helper: 'import helper, the browser downloads it itself when needed',
+    latest: 'Latest', pre: 'Pre-release', installer: 'Windows installer', portable: 'Windows portable', checksum: 'Checksum', deb: 'Linux .deb (Ubuntu/Debian)', tgz: 'Linux tarball (.tar.gz)',
+    downloads: 'downloads', released: 'released', noNotes: 'No notes for this release.', checksums: 'Checksums', other: 'Other files', win: 'Windows', lin: 'Linux', helper: 'import helper, the browser downloads it itself when needed',
     error: 'Could not load the release list. See GitHub.', empty: 'No releases yet.', locale: 'en-US'
   };
 
@@ -22,6 +22,10 @@
   }
   function fmtSize(b) { if (!b) return ''; var mb = b / 1048576; return mb >= 1 ? mb.toFixed(1) + ' MB' : b >= 1024 ? Math.round(b / 1024) + ' KB' : b + ' B'; }
   function fmtDate(iso) {
+    if (T.locale === 'ka-GE') {
+      var d = new Date(iso), M = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'];
+      if (!isNaN(d)) return d.getDate() + ' ' + M[d.getMonth()] + ', ' + d.getFullYear();
+    }
     try { return new Date(iso).toLocaleDateString(T.locale, { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return iso.slice(0, 10); }
   }
   function fmtNum(n) { try { return Number(n).toLocaleString(T.locale); } catch (e) { return String(n); } }

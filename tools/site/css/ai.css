@@ -1,0 +1,11 @@
+/* /ai/ page */
+.tbl-h { margin: 56px 0 14px; font-size: 1.15rem; }
+.sec-h + .tbl-h { margin-top: 0; }
+.tbl-intro { margin: -4px 0 18px; color: var(--muted); max-width: 70ch; }
+table.data td.me-c { background: color-mix(in srgb, var(--fill) 10%, transparent); color: var(--fg); }
+.ai-bars { margin-bottom: 18px; }
+.honest { margin-top: 56px; padding: 24px 26px; border-radius: 18px; border: 1px solid var(--bd); background: var(--bg2); }
+.honest h3 { margin: 0 0 10px; }
+.honest ul { margin: 0 0 14px; padding-left: 20px; color: var(--muted); }
+.honest li { margin: 7px 0; line-height: 1.6; }
+pre.cmd { margin: 0; white-space: pre-wrap; word-break: break-all; font-size: .9rem; }

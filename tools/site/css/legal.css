@@ -1,0 +1,42 @@
+/* ===== legal pages: privacy policy, terms, accessibility, notices ===== */
+.legal .phead .updated { margin-top: 22px; }
+.lg-wrap { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; align-items: start; }
+.lg-side { position: sticky; top: 88px; padding-top: 70px; max-height: calc(100vh - 100px); overflow-y: auto; }
+.lg-side-h { margin: 0 0 12px; font-size: .78rem; font-weight: 600; color: var(--fg); text-transform: uppercase; letter-spacing: .06em; }
+:lang(ka) .lg-side-h { text-transform: none; letter-spacing: 0; font-size: .86rem; }
+.lg-side ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-left: 1px solid var(--bd); }
+.lg-side a { display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 1px solid transparent; color: var(--muted); font-size: .86rem; line-height: 1.4; }
+.lg-side a:hover { color: var(--fg); border-left-color: var(--bd2); text-decoration: none; }
+.lg-body { max-width: 760px; }
+.lg-body.lg-wide { max-width: 900px; }
+.lg-body > section { scroll-margin-top: 90px; }
+.lg-body > .summary-box { margin-top: 0; }
+.lg-body .summary-box li { margin: 8px 0; }
+.lg-note { margin: 18px 0 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 0 10px 10px 0; color: var(--fg) !important; font-size: .95rem !important; }
+.lg-body code { font: .88em var(--mono); padding: 1px 5px; border-radius: 5px; background: var(--bg3); color: var(--fg); overflow-wrap: anywhere; }
+.lg-body .tbl-wrap { margin: 18px 0 8px; }
+.lg-body table.data td { font-size: .88rem; line-height: 1.55; color: var(--muted); }
+.lg-body table.data td b { color: var(--fg); }
+table.data.lg-req td:first-child, table.data.lg-notice td:first-child { min-width: 170px; }
+table.data.lg-req td:last-child { min-width: 160px; }
+.lg-ver { font: .78rem var(--mono); color: var(--muted); }
+.lg-kbd kbd { font: .84rem var(--mono); color: var(--fg); white-space: nowrap; }
+.lg-small { font-size: .9rem !important; }
+.lg-license { margin: 14px 0 0; padding: 18px 20px; border-radius: 12px; border: 1px solid var(--bd); background: var(--bg2); color: var(--muted); font: .8rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; }
+.lg-det { margin: 12px 0; border: 1px solid var(--bd); border-radius: 12px; background: var(--bg2); }
+.lg-det summary { cursor: pointer; padding: 14px 18px; color: var(--fg); font-weight: 500; }
+.lg-det .lg-license { margin: 0; border: 0; border-top: 1px solid var(--bd); border-radius: 0 0 12px 12px; }
+.lg-crates li { font-size: .9rem; line-height: 1.6; }
+
+@media (max-width: 960px) {
+  .lg-wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lg-side { position: static; max-height: none; padding-top: 40px; }
+  .lg-side ol { display: flex; flex-wrap: wrap; gap: 8px; border: 0; }
+  .lg-side a { padding: 7px 12px; margin: 0; border: 1px solid var(--bd2); border-radius: 9px; font-size: .84rem; }
+  .lg-side a:hover { border-color: var(--faint); }
+  .lg-body { padding-top: 40px; }
+}
+.legal .phead h1 { overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 640px) {
+  .legal .phead h1:lang(ka), :lang(ka) .legal .phead h1 { font-size: 1.6rem; }
+}

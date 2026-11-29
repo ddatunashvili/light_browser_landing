@@ -1,0 +1,104 @@
+/* ===== "How it works" page: inline SVG diagrams (tools/site/pages/architecture.py) ===== */
+
+.arch .sec-h { max-width: 820px; }
+.arch-h3 { margin: 64px 0 18px; font-size: 1.25rem; letter-spacing: -.015em; }
+.arch-cards { margin-top: 18px; }
+.arch-more { margin: 22px 0 0; font-weight: 500; }
+.arch-tbl { margin-top: 40px; }
+
+/* figure shell */
+.dg { margin: 0; }
+.dg-wrap { border: 1px solid var(--bd); border-radius: 20px; background: var(--bg2); padding: 28px 24px 24px; }
+.dg-tl .dg-wrap { padding: 26px 24px 18px; }
+.dg svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--sans); }
+.dg svg.narrow { display: none; }
+.dg figcaption { margin: 14px 4px 0; color: var(--faint); font-size: .88rem; line-height: 1.6; max-width: 92ch; }
+
+/* shapes */
+svg .dg-frame { fill: none; stroke: var(--bd2); stroke-width: 1.2; stroke-dasharray: 6 5; }
+.dg-box { fill: var(--bg2); stroke: var(--bd2); }
+.dg-host { fill: color-mix(in srgb, var(--fill) 9%, var(--bg2)); stroke: color-mix(in srgb, var(--accent) 50%, var(--bd2)); stroke-width: 1.2; }
+.dg-eng { fill: var(--bg3); stroke: var(--bd2); stroke-width: 1.2; }
+.dg-in { fill: var(--bg2); stroke: var(--bd2); stroke-width: 1.2; }
+.dg-shared { fill: color-mix(in srgb, var(--ok) 5%, transparent); stroke: color-mix(in srgb, var(--ok) 55%, var(--bd2)); stroke-width: 1.3; stroke-dasharray: 7 5; }
+.dg-ext { fill: var(--bg2); stroke: var(--faint); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.dg-lane { fill: color-mix(in srgb, var(--bg3) 55%, transparent); stroke: var(--bd); stroke-width: 1.2; }
+.dg-lane.host { fill: color-mix(in srgb, var(--fill) 5%, transparent); stroke: color-mix(in srgb, var(--accent) 30%, var(--bd)); }
+.dg-chip { fill: var(--bg2); stroke: var(--bd2); stroke-width: 1.2; }
+.dg-chip.ai { fill: color-mix(in srgb, #9b6bff 16%, var(--bg2)); stroke: #9b6bff; }
+.dg-chip.ai2 { fill: color-mix(in srgb, #4ea1ff 16%, var(--bg2)); stroke: #4ea1ff; }
+.dg-ask { fill: color-mix(in srgb, #f5a524 12%, var(--bg2)); stroke: #d4901c; stroke-width: 1.2; }
+.dg-wall { fill: none; stroke: var(--faint); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+.dg-brk { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.dg-brk.acc { stroke: color-mix(in srgb, var(--ok) 75%, var(--fg)); }
+.dg-dot { fill: var(--bg2); stroke: var(--accent); stroke-width: 2.5; }
+.dg-dot.acc { fill: var(--accent); }
+.dg-num { fill: var(--fill); }
+.dg-numt { fill: #fff; font-size: 12px; font-weight: 700; font-family: var(--mono); }
+.dg-tag { fill: var(--bg3); stroke: var(--bd2); }
+.dg-tag.host { fill: color-mix(in srgb, var(--fill) 16%, var(--bg2)); stroke: color-mix(in srgb, var(--accent) 50%, var(--bd2)); }
+
+/* lines + arrowheads */
+.dg-line { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
+.dg-line.acc { stroke: var(--accent); }
+.dg-line.dash { stroke-dasharray: 5 4; }
+.dg-mk { fill: var(--muted); }
+.dg-mk.acc { fill: var(--accent); }
+
+/* text */
+.dg-h { fill: var(--fg); font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
+.dg-t { fill: var(--fg); font-size: 14px; font-weight: 600; }
+.dg-t.sm { font-size: 13px; }
+.dg-c { fill: var(--fg); font-size: 12.5px; font-weight: 500; }
+.dg-s { fill: var(--muted); font-size: 12.5px; }
+.dg-l { fill: var(--faint); font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+:lang(ka) .dg-l { text-transform: none; letter-spacing: .01em; font-size: 12px; }
+.dg-tagt { fill: var(--muted); font-size: 11px; font-weight: 600; }
+.acc-t { fill: var(--accent); }
+.ask-t { fill: var(--fg); }
+
+/* legend */
+.dg-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 4px 0; padding: 0; color: var(--muted); font-size: .84rem; }
+.dg-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.dg-legend svg { width: 24px; height: 15px; flex: none; overflow: visible; }
+
+/* other browsers: mini stacks */
+.minis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.mini { border: 1px solid var(--bd); border-radius: 16px; background: var(--bg2); padding: 14px 10px 4px; }
+.mini.me { border-color: color-mix(in srgb, var(--accent) 45%, var(--bd)); }
+.mini svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+.minis-legend { margin-top: 18px; }
+
+table.cmp { min-width: 980px; }
+table.cmp td { font-size: .88rem; line-height: 1.5; }
+table.cmp td:first-child { white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  .minis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 999px) {
+  .dg svg.wide { display: none; }
+  .dg svg.narrow { display: block; max-width: 460px; margin: 0 auto; }
+  .dg-wrap { padding: 20px 14px 18px; }
+  .arch-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .dg-wrap { padding: 16px 8px 14px; border-radius: 16px; }
+  .arch-h3 { margin-top: 48px; }
+}
+@media (max-width: 460px) {
+  .minis { grid-template-columns: minmax(0, 1fr); }
+}
+
+.ok-t { fill: color-mix(in srgb, var(--ok) 75%, var(--fg)); }
+table.cmp td.sz { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Georgian glyphs run wider than Latin: slightly smaller diagram text */
+:lang(ka) .dg-s { font-size: 11.8px; }
+:lang(ka) .dg-t { font-size: 13.4px; }
+:lang(ka) .dg-t.sm { font-size: 12.4px; }
+:lang(ka) .dg-c { font-size: 12px; }
+:lang(ka) .dg-h { font-size: 15px; }

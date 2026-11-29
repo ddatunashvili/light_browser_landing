@@ -1,0 +1,814 @@
+{
+  "generated": "2026-11-29T21:57:45.537Z",
+  "tokenizer": "tiktoken o200k_base on the exact text each tool returned. Claude uses a different tokenizer, so read these as relative sizes, not exact Claude billing.",
+  "machine": {
+    "cpu": "Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz",
+    "threads": 16,
+    "ramGB": 32,
+    "os": "Windows 11 Pro 10.0.26300",
+    "node": "v22.22.3"
+  },
+  "versions": {
+    "lightBrowser": "1.18.0 (build\\LightBrowser.exe; Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0)",
+    "playwrightMcp": "@playwright/mcp@0.0.86 (Playwright 1.66.0-alpha-2026-11-18)",
+    "playwrightMcpArgs": [
+      "--headless",
+      "--isolated",
+      "--browser",
+      "chrome"
+    ],
+    "claudeInChrome": "Claude in Chrome extension as installed in the user's Chrome (version not exposed through its tools)",
+    "kimiWebBridge": "not measured (not running)",
+    "baselineChrome": "Chrome/158.0.8127.88"
+  },
+  "pages": [
+    {
+      "id": "wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Web_browser"
+    },
+    {
+      "id": "hn",
+      "url": "https://news.ycombinator.com/"
+    },
+    {
+      "id": "github",
+      "url": "https://github.com/trending"
+    },
+    {
+      "id": "mdn",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+    },
+    {
+      "id": "bbc",
+      "url": "https://www.bbc.com/news"
+    }
+  ],
+  "runs": {
+    "lightBrowser": 3,
+    "playwrightMcp": 3,
+    "claudeInChrome": 1,
+    "baseline": 1
+  },
+  "tasks": {
+    "A_readMainContent": [
+      {
+        "tool": "Light Browser",
+        "method": "read (1 call, default page <= 6000 chars, boilerplate stripped)",
+        "tokens": {
+          "wikipedia": 1244,
+          "hn": 1121,
+          "github": 926,
+          "mdn": 1590,
+          "bbc": 1273
+        },
+        "totalTokens": 6154,
+        "msMedian": {
+          "wikipedia": 117.4,
+          "hn": 102.9,
+          "github": 107.3,
+          "mdn": 115.5,
+          "bbc": 111.6
+        },
+        "totalMs": 554.7
+      },
+      {
+        "tool": "Light Browser",
+        "method": "read, all pages via --cursor (full main text)",
+        "tokens": {
+          "wikipedia": 4614,
+          "hn": 1121,
+          "github": 926,
+          "mdn": 3082,
+          "bbc": 1273
+        },
+        "totalTokens": 11016,
+        "msMedian": {
+          "wikipedia": 460.5,
+          "hn": 102.9,
+          "github": 107.3,
+          "mdn": 333,
+          "bbc": 111.6
+        },
+        "totalMs": 1115.3,
+        "calls": {
+          "wikipedia": 4,
+          "hn": 1,
+          "github": 1,
+          "mdn": 3,
+          "bbc": 1
+        }
+      },
+      {
+        "tool": "Light Browser (MCP server)",
+        "method": "read tool via lbai mcp (same text, no per-call node start)",
+        "tokens": {
+          "wikipedia": 1244,
+          "hn": 1102,
+          "github": 925,
+          "mdn": 1590,
+          "bbc": 1267
+        },
+        "totalTokens": 6128,
+        "msMedian": {
+          "wikipedia": 12.6,
+          "hn": 7,
+          "github": 5.7,
+          "mdn": 15.5,
+          "bbc": 7.2
+        },
+        "totalMs": 48
+      },
+      {
+        "tool": "Playwright MCP",
+        "method": "browser_snapshot (ARIA YAML, full page)",
+        "tokens": {
+          "wikipedia": 35981,
+          "hn": 12388,
+          "github": 10198,
+          "mdn": 10361,
+          "bbc": 11914
+        },
+        "totalTokens": 80842,
+        "msMedian": {
+          "wikipedia": 137.4,
+          "hn": 58.9,
+          "github": 87.4,
+          "mdn": 50.5,
+          "bbc": 167.3
+        },
+        "totalMs": 501.50000000000006
+      },
+      {
+        "tool": "Claude in Chrome",
+        "method": "get_page_text",
+        "tokens": {
+          "wikipedia": 4698,
+          "hn": 1157,
+          "github": 156,
+          "mdn": 1213,
+          "bbc": 1538
+        },
+        "totalTokens": 8762,
+        "msMedian": {
+          "wikipedia": 1039,
+          "hn": 1053,
+          "github": 1012,
+          "mdn": 1012,
+          "bbc": 1015
+        },
+        "totalMs": 5131
+      },
+      {
+        "tool": "Claude in Chrome",
+        "method": "read_page (default: all, depth 15, capped at 50000 chars)",
+        "tokens": {
+          "wikipedia": 17552,
+          "hn": 6954,
+          "github": 16133,
+          "mdn": 14673,
+          "bbc": 7932
+        },
+        "totalTokens": 63244,
+        "msMedian": {
+          "wikipedia": 1290,
+          "hn": 1189,
+          "github": 1439,
+          "mdn": 1391,
+          "bbc": 1358
+        },
+        "totalMs": 6667
+      },
+      {
+        "tool": "Baseline",
+        "method": "document.body.innerText",
+        "tokens": {
+          "wikipedia": 4802,
+          "hn": 1205,
+          "github": 1091,
+          "mdn": 1324,
+          "bbc": 1635
+        },
+        "totalTokens": 10057,
+        "msMedian": null,
+        "totalMs": null
+      },
+      {
+        "tool": "Baseline",
+        "method": "rendered HTML (documentElement.outerHTML)",
+        "tokens": {
+          "wikipedia": 199828,
+          "hn": 10919,
+          "github": 194399,
+          "mdn": 34501,
+          "bbc": 115808
+        },
+        "totalTokens": 555455,
+        "msMedian": null,
+        "totalMs": null
+      },
+      {
+        "tool": "Baseline",
+        "method": "CDP Accessibility.getFullAXTree JSON",
+        "tokens": {
+          "wikipedia": 494602,
+          "hn": 146860,
+          "github": 112774,
+          "mdn": 116503,
+          "bbc": 150898
+        },
+        "totalTokens": 1021637,
+        "msMedian": null,
+        "totalMs": null
+      },
+      {
+        "tool": "Kimi WebBridge",
+        "method": "not measured: Kimi WebBridge extension/daemon not running (127.0.0.1:10086 refused, checked once)"
+      }
+    ],
+    "B_actionableStructure": [
+      {
+        "tool": "Light Browser",
+        "method": "snap (interactive elements with refs; capped at 400 elements)",
+        "tokens": {
+          "wikipedia": 2821,
+          "hn": 1731,
+          "github": 1795,
+          "mdn": 2097,
+          "bbc": 2052
+        },
+        "totalTokens": 10496,
+        "msMedian": {
+          "wikipedia": 144.9,
+          "hn": 103.9,
+          "github": 108.3,
+          "mdn": 116.6,
+          "bbc": 110.5
+        },
+        "totalMs": 584.2
+      },
+      {
+        "tool": "Light Browser",
+        "method": "snap --delta, 5 s later after a 600 px scroll",
+        "tokens": {
+          "wikipedia": 5,
+          "hn": 5,
+          "github": 5,
+          "mdn": 5,
+          "bbc": 5
+        },
+        "totalTokens": 25,
+        "msMedian": {
+          "wikipedia": 112.7,
+          "hn": 104,
+          "github": 101.7,
+          "mdn": 113.7,
+          "bbc": 109.2
+        },
+        "totalMs": 541.3
+      },
+      {
+        "tool": "Light Browser (MCP server)",
+        "method": "snapshot tool via lbai mcp",
+        "tokens": {
+          "wikipedia": 2820,
+          "hn": 1713,
+          "github": 1795,
+          "mdn": 2097,
+          "bbc": 2109
+        },
+        "totalTokens": 10534,
+        "msMedian": {
+          "wikipedia": 42.7,
+          "hn": 6.8,
+          "github": 8.3,
+          "mdn": 17.4,
+          "bbc": 7
+        },
+        "totalMs": 82.19999999999999
+      },
+      {
+        "tool": "Playwright MCP",
+        "method": "browser_snapshot",
+        "tokens": {
+          "wikipedia": 35981,
+          "hn": 12388,
+          "github": 10198,
+          "mdn": 10361,
+          "bbc": 11914
+        },
+        "totalTokens": 80842,
+        "msMedian": {
+          "wikipedia": 137.4,
+          "hn": 58.9,
+          "github": 87.4,
+          "mdn": 50.5,
+          "bbc": 167.3
+        },
+        "totalMs": 501.50000000000006
+      },
+      {
+        "tool": "Playwright MCP",
+        "method": "browser_snapshot again after the same scroll (no delta mode)",
+        "tokens": {
+          "wikipedia": 35981,
+          "hn": 12388,
+          "github": 10198,
+          "mdn": 10323,
+          "bbc": 11914
+        },
+        "totalTokens": 80804,
+        "msMedian": {
+          "wikipedia": 122.4,
+          "hn": 50.7,
+          "github": 77.2,
+          "mdn": 46.6,
+          "bbc": 72.4
+        },
+        "totalMs": 369.30000000000007
+      },
+      {
+        "tool": "Claude in Chrome",
+        "method": "read_page filter=interactive",
+        "tokens": {
+          "wikipedia": 2177,
+          "hn": 4466,
+          "github": 1832,
+          "mdn": 5857,
+          "bbc": 874
+        },
+        "totalTokens": 15206,
+        "msMedian": {
+          "wikipedia": 1431,
+          "hn": 1375,
+          "github": 1598,
+          "mdn": 1576,
+          "bbc": 1532
+        },
+        "totalMs": 7512
+      },
+      {
+        "tool": "Kimi WebBridge",
+        "method": "not measured: Kimi WebBridge extension/daemon not running (127.0.0.1:10086 refused, checked once)"
+      }
+    ],
+    "C_scrapeHn30": [
+      {
+        "tool": "Light Browser",
+        "method": "extract tr.athing title=.titleline>a link=.titleline>a@href (TSV)",
+        "tokens": 855,
+        "ms": 108.3,
+        "rows": 30
+      },
+      {
+        "tool": "Light Browser (MCP server)",
+        "method": "extract tool via lbai mcp",
+        "tokens": 838,
+        "ms": 5.7,
+        "rows": 30
+      },
+      {
+        "tool": "Playwright MCP",
+        "method": "browser_snapshot, then parse the YAML (model reads whole snapshot)",
+        "tokens": 12388,
+        "ms": 58.9,
+        "rows": 30
+      },
+      {
+        "tool": "Playwright MCP",
+        "method": "browser_evaluate with hand-written JS returning JSON (agent must write the JS)",
+        "tokens": 1324,
+        "ms": 512.7,
+        "rows": 30
+      },
+      {
+        "tool": "Claude in Chrome",
+        "method": "read_page filter=interactive (has titles + hrefs), then parse",
+        "tokens": 4466,
+        "ms": 1375
+      },
+      {
+        "tool": "Claude in Chrome",
+        "method": "get_page_text (titles but no links: not sufficient alone)",
+        "tokens": 1157,
+        "ms": 1053
+      },
+      {
+        "tool": "Baseline",
+        "method": "rendered HTML",
+        "tokens": 10919
+      },
+      {
+        "tool": "Kimi WebBridge",
+        "method": "not measured: Kimi WebBridge extension/daemon not running (127.0.0.1:10086 refused, checked once)"
+      }
+    ],
+    "D_readAll5": [
+      {
+        "tool": "Light Browser",
+        "method": "map <5 urls> --read --conc 4 (background tabs, cold cache, one call)",
+        "tokens": 6479,
+        "ms": 1787.4,
+        "runs": [
+          1787.4,
+          1909.8,
+          1721.3
+        ]
+      },
+      {
+        "tool": "Playwright MCP",
+        "method": "sequential browser_navigate + browser_snapshot x5 (fresh browser, cold cache)",
+        "tokens": 80361,
+        "ms": 7480.9,
+        "runs": [
+          7195.8,
+          7510.3,
+          7480.9
+        ]
+      },
+      {
+        "tool": "Claude in Chrome",
+        "method": "sequential navigate + get_page_text x5 (sum of single calls, warm Chrome, 1 run)",
+        "tokens": 9067,
+        "ms": 13363
+      },
+      {
+        "tool": "Kimi WebBridge",
+        "method": "not measured: Kimi WebBridge extension/daemon not running (127.0.0.1:10086 refused, checked once)"
+      }
+    ],
+    "E_simpleCommandLatency": [
+      {
+        "tool": "Light Browser",
+        "method": "lbai eval document.title (CLI: node start + HTTP)",
+        "ms": 105.8
+      },
+      {
+        "tool": "Light Browser",
+        "method": "POST /cmd eval document.title (raw HTTP, what an MCP/HTTP client pays)",
+        "ms": 2.8
+      },
+      {
+        "tool": "Light Browser",
+        "method": "lbai tabs (CLI)",
+        "ms": 104
+      },
+      {
+        "tool": "Light Browser (MCP server)",
+        "method": "eval document.title via lbai mcp",
+        "ms": 2.8
+      },
+      {
+        "tool": "Light Browser (MCP server)",
+        "method": "tabs via lbai mcp",
+        "ms": 1.8
+      },
+      {
+        "tool": "Playwright MCP",
+        "method": "browser_evaluate () => document.title (includes its default post-action settle wait)",
+        "ms": 515.2
+      },
+      {
+        "tool": "Playwright MCP",
+        "method": "browser_tabs list",
+        "ms": 5.8
+      },
+      {
+        "tool": "Claude in Chrome",
+        "method": "not measured (no scripted access; only one agent-driven call per op)"
+      },
+      {
+        "tool": "Kimi WebBridge",
+        "method": "not measured: Kimi WebBridge extension/daemon not running (127.0.0.1:10086 refused, checked once)"
+      }
+    ],
+    "F_toolDefinitions": [
+      {
+        "tool": "Light Browser (MCP server)",
+        "method": "tools/list JSON (23 tools), sent with every model request by an MCP client",
+        "tokens": 3686
+      },
+      {
+        "tool": "Playwright MCP",
+        "method": "tools/list JSON (25 tools)",
+        "tokens": 4591
+      },
+      {
+        "tool": "Light Browser (CLI)",
+        "method": "lbai help text (an agent using the CLI reads it once)",
+        "tokens": 408
+      },
+      {
+        "tool": "Claude in Chrome",
+        "method": "not measured (tool definitions are provided by the host, not readable here)"
+      }
+    ]
+  },
+  "multiAgent": {
+    "method": {
+      "levels": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "pagesPerAgent": 10,
+      "runs": 3,
+      "lists": [
+        [
+          "https://en.wikipedia.org/wiki/Web_browser",
+          "https://en.wikipedia.org/wiki/HTML",
+          "https://en.wikipedia.org/wiki/Cascading_Style_Sheets",
+          "https://en.wikipedia.org/wiki/JavaScript",
+          "https://en.wikipedia.org/wiki/HTTP",
+          "https://en.wikipedia.org/wiki/World_Wide_Web",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+          "https://developer.mozilla.org/en-US/docs/Web/HTML",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS",
+          "https://github.com/trending/python"
+        ],
+        [
+          "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+          "https://en.wikipedia.org/wiki/Mozilla_Firefox",
+          "https://en.wikipedia.org/wiki/Google_Chrome",
+          "https://en.wikipedia.org/wiki/Safari_(web_browser)",
+          "https://en.wikipedia.org/wiki/Opera_(web_browser)",
+          "https://en.wikipedia.org/wiki/Microsoft_Edge",
+          "https://developer.mozilla.org/en-US/docs/Web/API",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "https://github.com/trending/javascript"
+        ],
+        [
+          "https://en.wikipedia.org/wiki/Chromium_(web_browser)",
+          "https://en.wikipedia.org/wiki/WebKit",
+          "https://en.wikipedia.org/wiki/Blink_(browser_engine)",
+          "https://en.wikipedia.org/wiki/Gecko_(software)",
+          "https://en.wikipedia.org/wiki/Internet_Explorer",
+          "https://en.wikipedia.org/wiki/Netscape_Navigator",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object",
+          "https://github.com/trending/typescript"
+        ],
+        [
+          "https://en.wikipedia.org/wiki/Mosaic_(web_browser)",
+          "https://en.wikipedia.org/wiki/Lynx_(web_browser)",
+          "https://en.wikipedia.org/wiki/Python_(programming_language)",
+          "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+          "https://en.wikipedia.org/wiki/Go_(programming_language)",
+          "https://en.wikipedia.org/wiki/Java_(programming_language)",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Document",
+          "https://github.com/trending/rust"
+        ],
+        [
+          "https://en.wikipedia.org/wiki/C_(programming_language)",
+          "https://en.wikipedia.org/wiki/C++",
+          "https://en.wikipedia.org/wiki/TypeScript",
+          "https://en.wikipedia.org/wiki/Node.js",
+          "https://en.wikipedia.org/wiki/Linux",
+          "https://en.wikipedia.org/wiki/Microsoft_Windows",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Element",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Window",
+          "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+          "https://github.com/trending/go"
+        ],
+        [
+          "https://en.wikipedia.org/wiki/MacOS",
+          "https://en.wikipedia.org/wiki/Android_(operating_system)",
+          "https://en.wikipedia.org/wiki/IOS",
+          "https://en.wikipedia.org/wiki/Unix",
+          "https://en.wikipedia.org/wiki/Git",
+          "https://en.wikipedia.org/wiki/GitHub",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout",
+          "https://github.com/trending/java"
+        ],
+        [
+          "https://en.wikipedia.org/wiki/Wikipedia",
+          "https://en.wikipedia.org/wiki/Search_engine",
+          "https://en.wikipedia.org/wiki/Domain_Name_System",
+          "https://en.wikipedia.org/wiki/Transmission_Control_Protocol",
+          "https://en.wikipedia.org/wiki/Internet_Protocol",
+          "https://en.wikipedia.org/wiki/Transport_Layer_Security",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout",
+          "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+          "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div",
+          "https://github.com/trending/c++"
+        ],
+        [
+          "https://en.wikipedia.org/wiki/WebAssembly",
+          "https://en.wikipedia.org/wiki/Document_Object_Model",
+          "https://en.wikipedia.org/wiki/JSON",
+          "https://en.wikipedia.org/wiki/XML",
+          "https://en.wikipedia.org/wiki/SQL",
+          "https://en.wikipedia.org/wiki/Artificial_intelligence",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers",
+          "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA",
+          "https://github.com/trending/c%23"
+        ]
+      ],
+      "job": "per page: navigate + wait for load, then wiki: infobox rows (key/value), gh: trending repos (repo/link/desc), mdn: main text (LB read; Playwright MCP browser_snapshot, its only page-reading tool); save JSON to disk",
+      "lb": "one instance --ai=8; agent k = lbai CLI on session k (own port, key, tab); foreground tab = example.com",
+      "pw": "N separate @playwright/mcp servers (--headless --isolated --browser chrome), one headless Chrome each; extraction via browser_evaluate with the same CSS",
+      "cache": "HTTP cache cleared (LB: Network.clearBrowserCache) / fresh browsers (PW) before every round",
+      "memory": "peak over 500 ms samples of the summed working set of the whole process tree (shared pages counted once per process, so it overstates absolute RAM for both tools alike)",
+      "hn": "HN pages excluded: news.ycombinator.com rate-limits parallel browser loads from one IP"
+    },
+    "lightbrowser": {
+      "version": ""
+    },
+    "playwright": {
+      "version": "@playwright/mcp@0.0.86 (Playwright 1.66.0-alpha-2026-11-18)"
+    },
+    "levels": {
+      "N1": {
+        "lightbrowser": {
+          "wallMs": 6624,
+          "pages": 10,
+          "pagesPerMin": 90.6,
+          "p50Ms": 539,
+          "p95Ms": 1318,
+          "errors": 0,
+          "peakWorkingSetMB": 1395,
+          "privateAtPeakMB": 1356,
+          "processes": 10,
+          "runs": 3,
+          "tokens": 6302,
+          "isolation": {
+            "ownTabsOnly": true,
+            "foregroundUnchanged": true,
+            "windowTitles": [
+              "Example Domain - Light Browser"
+            ]
+          },
+          "errorSamples": []
+        },
+        "playwright": {
+          "wallMs": 13080,
+          "pages": 10,
+          "pagesPerMin": 45.9,
+          "p50Ms": 1341,
+          "p95Ms": 2260,
+          "errors": 0,
+          "peakWorkingSetMB": 939,
+          "privateAtPeakMB": 839,
+          "processes": 12,
+          "runs": 3,
+          "tokens": 35627,
+          "errorSamples": []
+        }
+      },
+      "N2": {
+        "lightbrowser": {
+          "wallMs": 7720,
+          "pages": 20,
+          "pagesPerMin": 155.4,
+          "p50Ms": 739,
+          "p95Ms": 1126,
+          "errors": 0,
+          "peakWorkingSetMB": 1762,
+          "privateAtPeakMB": 1678,
+          "processes": 10,
+          "runs": 3,
+          "tokens": 14787,
+          "isolation": {
+            "ownTabsOnly": true,
+            "foregroundUnchanged": true,
+            "windowTitles": [
+              "Example Domain - Light Browser"
+            ]
+          },
+          "errorSamples": []
+        },
+        "playwright": {
+          "wallMs": 16905,
+          "pages": 20,
+          "pagesPerMin": 71,
+          "p50Ms": 1434,
+          "p95Ms": 2423,
+          "errors": 0,
+          "peakWorkingSetMB": 1990,
+          "privateAtPeakMB": 1708,
+          "processes": 24,
+          "runs": 3,
+          "tokens": 175439,
+          "errorSamples": []
+        }
+      },
+      "N4": {
+        "lightbrowser": {
+          "wallMs": 14395,
+          "pages": 40,
+          "pagesPerMin": 166.7,
+          "p50Ms": 1206,
+          "p95Ms": 2206,
+          "errors": 0,
+          "peakWorkingSetMB": 2375,
+          "privateAtPeakMB": 2230,
+          "processes": 11,
+          "runs": 3,
+          "tokens": 23268,
+          "isolation": {
+            "ownTabsOnly": true,
+            "foregroundUnchanged": true,
+            "windowTitles": [
+              "Example Domain - Light Browser"
+            ]
+          },
+          "errorSamples": []
+        },
+        "playwright": {
+          "wallMs": 22053,
+          "pages": 40,
+          "pagesPerMin": 108.8,
+          "p50Ms": 1666,
+          "p95Ms": 3595,
+          "errors": 0,
+          "peakWorkingSetMB": 3960,
+          "privateAtPeakMB": 3225,
+          "processes": 49,
+          "runs": 3,
+          "tokens": 765820,
+          "errorSamples": []
+        }
+      },
+      "N8": {
+        "lightbrowser": {
+          "wallMs": 23416,
+          "pages": 80,
+          "pagesPerMin": 205,
+          "p50Ms": 2104,
+          "p95Ms": 3284,
+          "errors": 0,
+          "peakWorkingSetMB": 3590,
+          "privateAtPeakMB": 3519,
+          "processes": 11,
+          "runs": 3,
+          "tokens": 44005,
+          "isolation": {
+            "ownTabsOnly": true,
+            "foregroundUnchanged": true,
+            "windowTitles": [
+              "Example Domain - Light Browser"
+            ]
+          },
+          "errorSamples": []
+        },
+        "playwright": {
+          "wallMs": 32298,
+          "pages": 80,
+          "pagesPerMin": 148.6,
+          "p50Ms": 2262,
+          "p95Ms": 4779,
+          "errors": 0,
+          "peakWorkingSetMB": 8724,
+          "privateAtPeakMB": 6946,
+          "processes": 104,
+          "runs": 3,
+          "tokens": 1497780,
+          "errorSamples": []
+        }
+      }
+    },
+    "lbMapConc8_40urls": {
+      "wallMs": 10060,
+      "pages": 40,
+      "pagesPerMin": 238.6,
+      "p50Ms": null,
+      "p95Ms": null,
+      "errors": 0,
+      "peakWorkingSetMB": 1909,
+      "privateAtPeakMB": 1952,
+      "processes": 11,
+      "runs": 3,
+      "tokens": 49623,
+      "note": "one session, one call: map --read --conc 8 over the 40 URLs of lists 1-4 (main text, not the per-kind extraction)"
+    },
+    "notParallel": {
+      "Claude in Chrome": "not run: drives the user's one real Chrome profile; parallel agents would share its tabs, cookies and sign-ins and the extension serves tool calls one at a time, so there is no isolated multi-agent mode to compare",
+      "Kimi WebBridge": "not run: extension/daemon not running; it also drives the user's single real browser"
+    }
+  },
+  "caveats": [
+    "Tokens are tiktoken o200k_base counts; Claude tokenizes differently. Compare tools relative to each other.",
+    "Light Browser read returns at most 6000 chars per call (a cursor gives the rest). The one-call numbers are a first page, not the whole article; the \"all pages via --cursor\" row is the full text. Full-text LB read is about the size of plain document.body.innerText (11.0k vs 10.1k tokens): its win is against snapshot-style tools, not against plain text.",
+    "Claude in Chrome get_page_text is about as small as LB full read on Wikipedia and smaller on MDN; on GitHub Trending it returned only one repo card (incomplete). Claude in Chrome read_page filter=interactive is smaller than LB snap on Wikipedia and BBC.",
+    "Light Browser snap caps at 400 elements by default (Wikipedia and MDN were truncated: \"[truncated, 400 total]\"), so it is not the full interactive tree; --max raises it. Playwright and Claude return the whole tree (Claude read_page caps at 50000 chars).",
+    "snap --delta returned \"unchanged\" (5 tokens) on every page: the snapshot is not viewport-scoped, so a scroll changes nothing. It shows the cost of re-checking a page, not of a real DOM change.",
+    "Per-call LB CLI times (~100 ms) are mostly node start-up; through its MCP server or raw HTTP the same calls take 2-80 ms. Playwright MCP browser_snapshot is 50-170 ms; its browser_evaluate takes ~510 ms because of its default post-action settle wait.",
+    "Navigation times are not directly comparable: LB is a headed browser with its ad blocker on (tabs rendered off-screen); Playwright/baseline use headless Chrome with no blocker. Live sites, one IP, network variance is large; other benchmark instances were running on this machine at the same time.",
+    "Claude in Chrome ran once, in the user's real (signed-in) Chrome, and its timings come from transcript timestamps (tool execution + extension/host overhead, ~1 s per call); they are not comparable to the scripted timings of the other tools.",
+    "Multi-agent: the LB and Playwright jobs return the same infobox/repo data (LB omits rows whose cells are all empty), but MDN pages differ in kind: LB read (<= 6000 chars of main text) vs Playwright browser_snapshot (whole page; up to 184k tokens on one MDN reference page). Most of the multi-agent token gap comes from those snapshots.",
+    "Multi-agent memory is the summed working set of each process tree (shared pages counted per process), sampled every 500 ms: good for comparing, overstated in absolute terms. LB numbers include its 8 idle session tabs and the foreground tab.",
+    "Kimi WebBridge was not running, so it is not measured. Hacker News rate-limits quick browser reloads from one IP; scripts space HN loads >= 12 s and retry, see run notes."
+  ],
+  "notes": [
+    "PW: run 3: HN blocked in D",
+    "PW: C.rowsFromSnapshot: the in-run parser had a bug (0 rows); re-parsed offline from the saved run-1 snapshot with the fixed parser in pw.mjs: 30 rows",
+    "baseline: HN blocked, retried after 45 s"
+  ]
+}

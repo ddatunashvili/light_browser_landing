@@ -1,0 +1,330 @@
+# /features/ — the complete feature tour (EN + KA).
+# Facts come from the browser repo (README.md, src/*). Timings checked in code:
+# freeze 3 s after leaving a tab (kSuspendAfterMs), unload 10 min, deep sleep 3 min minimized.
+from core import ICON, href, page_head, cta_band
+
+SLUG = "features/"
+
+LIFE = {"en": [("Active", "now"), ("Frozen", "3 s"), ("Unloaded", "10 min"), ("Engine off", "3 min minimized")],
+        "ka": [("აქტიური", "ახლა"), ("გაყინული", "3 წმ"), ("გადმოტვირთული", "10 წთ"), ("ძრავი გათიშულია", "ჩაკეცვიდან 3 წთ")]}
+LISTS = ["lightbrowser.net", "EasyList", "EasyPrivacy", "Fanboy Social", "NoCoin", "StevenBlack hosts", "AdAway", "Peter Lowe's list"]
+LEVELS = ["Normal", "Private", "Shadow", "Mask", "Ghost", "Disposable", "Ghost Internet"]
+BROWSERS = ["Chrome", "Edge", "Brave", "Opera", "Opera GX", "Vivaldi", "Yandex", "Firefox"]
+
+C = {
+"en": dict(
+  title="Features — Light Browser",
+  desc="Every feature in Light Browser: tab sleeping, the built-in ad blocker, seven privacy levels, password manager, end-to-end encrypted sync, AI agents, developer tools and what works on Linux.",
+  kicker="Features", h1="Everything in the 5 MB.",
+  lead="A full tour of what Light Browser does today on Windows and Linux. Everything on this page is built in and works without add-ons.",
+  toc_label="On this page",
+  toc=[("speed", "Speed & memory"), ("blocking", "Ad blocking"), ("privacy", "Privacy"), ("everyday", "Everyday browsing"),
+       ("sync", "Sync & import"), ("ai", "AI agents"), ("dev", "For developers"), ("reliability", "Reliability"), ("linux", "Linux")],
+  shot_alt="Light Browser 1.18.0 on Windows in dark mode. GitHub Trending is open in front, next to two AI agent tabs marked with purple and blue bars.",
+  shot_cap="Light Browser 1.18.0 on Windows 11, dark theme.",
+
+  speed_k="Speed & memory", speed_h="Tabs you are not using stop costing you.",
+  speed_p="Light Browser draws pages with the engine your system already has: WebView2 on Windows, WebKitGTK on Linux. Its own work goes into not wasting it. A tab you leave steps down in stages, and comes back on click.",
+  speed_facts=["Opens in 0.17 s on a fresh profile", "Music keeps playing in a background tab", "Every timing can be changed in Settings"],
+  speed=[("Freeze on leave", "A background tab that is not playing audio or video is frozen about 3 seconds after you switch away: no timers, no scripts, almost no CPU. One click and it runs again."),
+         ("Unload after 10 minutes", "An idle background tab is unloaded and its memory returned to Windows. Tabs with unsaved input, playing media or recent use are skipped. Unloaded tabs show ❄ and reload on click."),
+         ("Deep sleep", "After about 3 minutes minimized, the whole engine shuts down and only the small window shell stays. Restore the window and the tab reloads. Skipped while a tab plays audio or holds unsaved input."),
+         ("Your memory limit", "Set a RAM limit in the resource monitor. Above it, the browser freezes background tabs, then unloads them oldest first, then trims the current page. The first-run wizard suggests 40% of your RAM."),
+         ("Lazy session restore", "Last session's tabs come back as sleeping placeholders. Only the tab you open starts a page process."),
+         ("Lazy background tabs", "Pages that load in the background hold back images, frames and autoplay until you look at them. Playback you started yourself is not touched."),
+         ("No white flash", "Before a page paints, the tab shows a dark background instead of flashing white."),
+         ("Engine switches", "Settings lists the engine options in plain words: GPU rasterization, parallel downloads, QUIC off, autoplay blocking, no tracking pings, Privacy Sandbox ad APIs off. The recommended ones are on from the start."),
+         ("Resource monitor", "Ctrl+Shift+M shows live CPU, RAM, GPU and GPU memory for every tab, extension and engine process. A tab over 250 MB gets a red dot in the tab strip; click it to free the tab.")],
+
+  ads_k="Ad & tracker blocking", ads_h="Ads are stopped before they load.",
+  ads_p="Every request goes through the built-in blocker. It uses Brave's open-source adblock-rust engine and the full EasyList, so it reads the same filter syntax as the big blocking extensions.",
+  ads_lists="Filter lists, refreshed every 6 hours",
+  ads=[("YouTube without ads", "Ad slots are removed from the player's data before it starts, so there is nothing to skip. Anything stitched into the stream is muted and fast-forwarded, and the “ad blockers are not allowed” dialog is removed."),
+       ("Spotify and Twitch", "The Spotify web player and Twitch are muted while an ad plays."),
+       ("Pop-ups and redirects", "Windows a page tries to open without your click are dropped. Pop-ups can be allowed per site."),
+       ("Hidden ad boxes", "EasyList's element-hiding rules remove empty ad frames and banners. Each rule is checked first, so a broken rule cannot break the page."),
+       ("Tracker tree", "The eye button counts the third parties on the page. Click it to see who loads whom: red is blocked, green is an allowed service, grey is any other third party."),
+       ("Off for one site", "The AD button shows the live blocked count. From there, turn blocking off for one site, switch element hiding, or update the filters now."),
+       ("Lists that stay current", "Eight lists, including EasyList, EasyPrivacy and our own rules for video sites. Unchanged lists are not downloaded again."),
+       ("AdGuard, if you want it", "Settings can add the AdGuard extension as a second engine. It is off by default: it uses about 200 MB, and the built-in blocker already covers EasyList.")],
+
+  priv_k="Privacy", priv_h="Choose how private each tab is.",
+  priv_p="Seven levels, from blocking trackers to an identity that disappears with the tab. Each level adds to the ones before it, and every tab shows its level as a colored badge. Tor, proxies, personas and a privacy dashboard are built in.",
+  priv_more="How privacy works, level by level",
+
+  day_k="Everyday browsing", day_h="The small things, done properly.",
+  day=[("An address bar that finishes", "Type “you”, press Enter, and you are on YouTube. Suggestions come from your bookmarks and history, and from a shared pool of sites other users visit."),
+       ("Search engines and keywords", "Google, Bing, DuckDuckGo, Brave, Yandex, Ecosia or any URL with %s. 24 keywords are built in: “yt lofi”, “w rust”, “gh light browser”, “!maps tbilisi”."),
+       ("Tabs your way", "Pin, group in six colors, duplicate, unload or close the rest. From 10 tabs on (you choose the number), the strip turns into a vertical list."),
+       ("Drag tabs out", "Drag a tab out of the strip, or right-click and choose Move to new window. Its privacy level or persona goes with it."),
+       ("Find in page", "Ctrl+F with a live match count. F3 and Shift+F3 step through the matches."),
+       ("Downloads", "Speed, progress, pause, resume and cancel, open or show in folder. Pick a folder or be asked every time. Ctrl+J."),
+       ("Dark mode for every site", "Sites with their own dark theme switch to it. The rest are darkened as they are drawn, with images and video left alone. Turn it on in Settings or the ⋮ menu."),
+       ("Chrome Web Store extensions", "Install from the Chrome Web Store, a .zip or a .crx. The Extensions page shows each one's live CPU and memory in green, amber or red."),
+       ("Extensions in private tabs", "Your extensions also run in Private and Shadow tabs, in throwaway profiles that are deleted when the last tab closes. Mask, Ghost and Disposable tabs stay extension-free."),
+       ("Password manager", "Saves, fills and generates passwords. Search, reveal, copy and delete; a delete reaches your other devices too. Ctrl+Shift+P."),
+       ("Autofill on modern forms", "Fills multi-step and script-built sign-in forms such as Gmail. Click a field to pick from every login saved for the site, each marked verified or failed by its last sign-in."),
+       ("Save-password bar", "After a sign-in that looks successful, a bar offers Save, Never for this site or Not now. Nothing is stored until you choose, and private tabs never ask."),
+       ("Bookmarks and history", "Ctrl+D bookmarks a page and the bookmarks bar is one switch away. History is grouped by day, searchable, and stays on this PC."),
+       ("Site permissions", "Camera, microphone, location, notifications and the rest are asked once per site and remembered. Review or revoke them in Settings."),
+       ("Zoom and shortcuts", "A zoom pill appears in the address bar whenever a page is not at 100%. The usual Chrome shortcuts work, including Ctrl+Shift+T to reopen a closed tab.")],
+
+  sync_k="Sync & import", sync_h="Move in within a minute.",
+  sync_p="Bring bookmarks, history and saved passwords from your old browser. Sync then keeps your PCs up to date, Windows and Linux alike, encrypted with a passphrase only you know.",
+  sync_facts=["Bookmarks, passwords, autofill, settings and Web Store extensions sync", "A new PC is set up completely at the first sign-in", "Device settings such as the download folder stay local", "Forget the passphrase and the data cannot be recovered. That is the point."],
+  sync_imp="Import from", sync_enc="Encryption",
+  sync_encv="AES-256-GCM with a key made from your passphrase on your PC. The server only stores ciphertext.",
+  sync_note="Firefox passwords, and Chrome or Edge logins protected by App-Bound Encryption, are skipped, not bypassed.",
+
+  ai_k="AI agents", ai_h="Agents get their own tabs.",
+  ai_p="Give Claude or another agent its own session, with its own port, key and background tabs. Several agents can work at once while you keep browsing, and none of them takes over the tab you are on. Claude Code and Claude Desktop connect through the built-in MCP server.",
+  ai_alt="Two AI agent tabs, marked purple and blue, next to the user's own tab in Light Browser.",
+  ai_more="AI agents in detail", ai_win="Windows",
+
+  dev_k="For developers", dev_h="The tools you already know.",
+  dev=[("DevTools", "F12, right-click → Inspect or the ⋮ menu opens the full Chromium DevTools. On Linux it is the WebKit inspector."),
+       ("Responsive view", "Preview a page as iPhone SE, iPhone 15 Pro, Pixel 8, Galaxy S23, iPad Mini, iPad Air, a laptop, a desktop, or any size you type, with the right pixel ratio."),
+       ("Engine flags", "Next to the built-in switches, Settings takes extra Chromium flags of your own. They apply on the next engine start."),
+       ("Separate instances", "<code>--instance=name</code> starts an independent copy with its own profile, handy for testing. <code>--private</code>, <code>--ghost</code> and <code>--mode=N</code> open a tab in a privacy level.")],
+
+  rel_k="Reliability", rel_h="Built to keep going.",
+  rel=[("Crash recovery", "A crashed page shows why it stopped and a Reload button, with the address kept. A hung page is marked ⌛. If the engine itself dies, it is rebuilt and your tab reloads."),
+       ("Stays signed in", "Freezing, unloading and deep sleep never clear cookies, so sites keep you signed in, including after a restart. Sync renews its own sign-in in the background."),
+       ("Heavy apps keep working", "Chromium's low-end-device mode is left off on purpose: it halves the JavaScript memory limit and makes apps like Figma and Google Docs crash."),
+       ("Updates itself, verified", "Checks GitHub 15 seconds after launch and then hourly. A new version is installed only if its SHA-256 checksum matches, while you are away or when you close the browser."),
+       ("DNS that keeps working", "Names resolve over HTTPS through Cloudflare, so pages load even when your system DNS is broken or blocked."),
+       ("No admin rights", "The installer works per user, so neither a fresh install nor an update shows a UAC prompt.")],
+  rel_more="How updates are verified",
+
+  lin_k="Linux", lin_h="A small native app for Linux.",
+  lin_p="On Linux, Light Browser is a GTK 4 and libadwaita app on WebKitGTK, the engine your distribution already ships. It shares the ad blocker, the internal pages and your sync account with the Windows version. Runs on Ubuntu 24.04+ and Debian 12+, amd64.",
+  lin_yes_h="Works on Linux today",
+  lin_yes=["Tabs with pinning, unloading and an audio indicator", "Address bar suggestions, keywords and search engines", "Ad blocker with element hiding, and the YouTube, Spotify and Twitch handling",
+           "Lazy session restore, lazy background tabs and a memory limit", "End-to-end encrypted sync on the same account as Windows", "Password manager, autofill and the save-password bar",
+           "Downloads, find in page, site permissions, zoom and themes", "DevTools (WebKit inspector) and update notices"],
+  lin_no_h="Windows only for now",
+  lin_no=["Privacy levels, Tor and proxies", "Chrome Web Store extensions and AdGuard", "AI agents and the MCP server", "Importing from other browsers",
+          "Bookmarks bar, tab groups and vertical tabs", "Pausing and resuming downloads", "Installing updates by itself: Linux shows a notice and you install the new package"],
+  dl_linux="Download for Linux",
+),
+"ka": dict(
+  title="შესაძლებლობები — Light Browser",
+  desc="Light Browser-ის ყველა შესაძლებლობა: ტაბების დაძინება, ჩაშენებული რეკლამის ბლოკერი, დაცვის შვიდი დონე, პაროლების მენეჯერი, დაშიფრული სინქრონიზაცია, AI აგენტები, დეველოპერის ხელსაწყოები და Linux-ის ვერსია.",
+  kicker="შესაძლებლობები", h1="ყველაფერი, რაც 5 მეგაბაიტში ჩაეტია.",
+  lead="სრული მიმოხილვა იმისა, რაც Light Browser-ს დღეს Windows-სა და Linux-ზე შეუძლია. ამ გვერდზე ჩამოთვლილი ყველაფერი ჩაშენებულია და დამატებით არაფრის დაყენებას არ საჭიროებს.",
+  toc_label="ამ გვერდზე",
+  toc=[("speed", "სიჩქარე და მეხსიერება"), ("blocking", "რეკლამის ბლოკერი"), ("privacy", "კონფიდენციალურობა"), ("everyday", "ყოველდღიური გამოყენება"),
+       ("sync", "სინქრონიზაცია და იმპორტი"), ("ai", "AI აგენტები"), ("dev", "დეველოპერებისთვის"), ("reliability", "საიმედოობა"), ("linux", "Linux")],
+  shot_alt="Light Browser 1.18.0 Windows-ზე, მუქ თემაში. წინ GitHub Trending-ის გვერდია, გვერდით კი ორი AI აგენტის ტაბი, მეწამული და ლურჯი ზოლით მონიშნული.",
+  shot_cap="Light Browser 1.18.0 Windows 11-ზე, მუქ თემაში.",
+
+  speed_k="სიჩქარე და მეხსიერება", speed_h="ტაბი, რომელსაც არ იყენებთ, რესურსს აღარ ხარჯავს.",
+  speed_p="Light Browser გვერდებს იმ ძრავით ხატავს, რომელიც თქვენს სისტემაში უკვე არის: Windows-ზე WebView2-ით, Linux-ზე WebKitGTK-ით. თავად ბრაუზერი კი იმაზე ზრუნავს, რომ ეს რესურსი ტყუილად არ დაიხარჯოს. ტაბი, რომელსაც ტოვებთ, ეტაპობრივად „იძინებს“ და ერთი დაწკაპებით ბრუნდება.",
+  speed_facts=["ახალ პროფილზეც 0.17 წამში იხსნება", "ფონურ ტაბში მუსიკა არ წყდება", "ყველა ვადის შეცვლა პარამეტრებში შეგიძლიათ"],
+  speed=[("გაყინვა ტაბის დატოვებისას", "ფონური ტაბი, რომელშიც აუდიო ან ვიდეო არ უკრავს, დატოვებიდან დაახლოებით 3 წამში იყინება: არც ტაიმერები, არც სკრიპტები, პროცესორის დატვირთვა თითქმის ნულია. ერთი დაწკაპება და ისევ მუშაობს."),
+         ("გადმოტვირთვა 10 წუთში", "უმოქმედო ფონური ტაბი მთლიანად იხურება და მეხსიერებას ათავისუფლებს. ტაბს, რომელშიც შეუნახავი ტექსტია, მედია უკრავს ან ახლახან გამოიყენეთ, ეს არ ეხება. გადმოტვირთულ ტაბს ❄ აქვს და დაწკაპებისას თავიდან იტვირთება."),
+         ("ღრმა ძილი", "ფანჯრის ჩაკეცვიდან დაახლოებით 3 წუთში მთელი ძრავი ითიშება და მხოლოდ პატარა გარსი რჩება. ფანჯარას გაშლით და ტაბი თავიდან იტვირთება. თუ რომელიმე ტაბში აუდიო უკრავს ან შეუნახავი ტექსტია, ბრაუზერი არ იძინებს."),
+         ("მეხსიერების ლიმიტი", "რესურსების მონიტორში ოპერატიული მეხსიერების ლიმიტს თავად ადგენთ. მისი გადაჭარბებისას ბრაუზერი ჯერ ფონურ ტაბებს ყინავს, მერე ყველაზე ძველებს ხურავს, ბოლოს კი მიმდინარე გვერდს ამსუბუქებს. პირველი გაშვებისას გთავაზობთ თქვენი მეხსიერების 40%-ს."),
+         ("სესიის ზარმაცი აღდგენა", "წინა სესიის ტაბები მძინარე სახით ბრუნდება. პროცესს მხოლოდ ის ტაბი უშვებს, რომელსაც გახსნით."),
+         ("ზარმაცი ფონური ტაბები", "ფონურად ჩატვირთული გვერდი სურათებს, ჩაშენებულ ფანჯრებს და ავტომატურ დაკვრას მანამ არ ტვირთავს, სანამ მას არ შეხედავთ. იმას, რაც თავად ჩართეთ, ეს არ ეხება."),
+         ("თეთრი გაელვების გარეშე", "სანამ გვერდი დაიხატება, ტაბი თეთრად კი არ ციმციმებს, არამედ მუქ ფონს აჩვენებს."),
+         ("ძრავის პარამეტრები", "პარამეტრებში ძრავის ოფციები გასაგებ ენაზეა აღწერილი: GPU რასტერიზაცია, პარალელური ჩამოტვირთვა, QUIC-ის გამორთვა, ავტომატური დაკვრის დაბლოკვა, სათვალთვალო „პინგების“ გათიშვა, Privacy Sandbox-ის სარეკლამო API-ების გამორთვა. რეკომენდებული ოფციები თავიდანვე ჩართულია."),
+         ("რესურსების მონიტორი", "Ctrl+Shift+M აჩვენებს პროცესორის, მეხსიერების, GPU-სა და ვიდეომეხსიერების ხარჯს ყველა ტაბზე, გაფართოებასა და ძრავის პროცესზე. 250 მეგაბაიტზე მეტის მომხმარებელ ტაბს წითელი წერტილი უჩნდება; დააწკაპეთ და მეხსიერება გათავისუფლდება.")],
+
+  ads_k="რეკლამისა და ტრეკერების ბლოკერი", ads_h="რეკლამა ჩატვირთვამდე იბლოკება.",
+  ads_p="ყველა მოთხოვნა ჩაშენებულ ბლოკერზე გადის. ის იყენებს Brave-ის ღია კოდის ძრავს adblock-rust და EasyList-ის სრულ სიას, ამიტომ ფილტრებს ისევე კითხულობს, როგორც ცნობილი ბლოკერი გაფართოებები.",
+  ads_lists="ფილტრების სიები, ახლდება ყოველ 6 საათში",
+  ads=[("YouTube რეკლამის გარეშე", "სარეკლამო ჩანართები პლეერის მონაცემებიდან დაკვრამდე იშლება, ამიტომ გამოსატოვებელი არაფერია. თუ რეკლამა ნაკადშივეა ჩაკერებული, ხმა ითიშება და სწრაფად გადაიხვევა, ფანჯარა „რეკლამის ბლოკერი აკრძალულია“ კი ქრება."),
+       ("Spotify და Twitch", "Spotify-ის ვებ-პლეერსა და Twitch-ზე რეკლამის დროს ხმა ითიშება."),
+       ("პოპაპები და გადამისამართებები", "ფანჯრები, რომლებსაც გვერდი თქვენი დაწკაპების გარეშე ხსნის, იბლოკება. საჭიროების შემთხვევაში კონკრეტულ საიტზე პოპაპებს დაუშვებთ."),
+       ("დამალული სარეკლამო ბლოკები", "EasyList-ის წესები ცარიელ სარეკლამო ჩარჩოებსა და ბანერებს მალავს. ყოველი წესი წინასწარ მოწმდება, ამიტომ გაუმართავი წესი გვერდს ვერ გააფუჭებს."),
+       ("ტრეკერების ხე", "თვალის ღილაკი აჩვენებს, რამდენი მესამე მხარეა გვერდზე. დააწკაპეთ და ნახავთ, ვინ ვის ტვირთავს: წითელი დაბლოკილია, მწვანე დაშვებული სერვისია, ნაცრისფერი კი სხვა მესამე მხარე."),
+       ("გამორთვა ერთ საიტზე", "AD ღილაკზე დაბლოკილების რაოდენობა ჩანს. იქიდანვე შეგიძლიათ ბლოკერი ერთ საიტზე გამორთოთ, ელემენტების დამალვა მართოთ ან ფილტრები ახლავე განაახლოთ."),
+       ("ყოველთვის განახლებული სიები", "რვა სია, მათ შორის EasyList, EasyPrivacy და ჩვენი საკუთარი წესები ვიდეო საიტებისთვის. უცვლელ სიას ბრაუზერი ხელახლა არ ჩამოტვირთავს."),
+       ("AdGuard, თუ გსურთ", "პარამეტრებიდან შეგიძლიათ AdGuard-ის გაფართოება მეორე ძრავად დაამატოთ. ნაგულისხმევად გამორთულია: დაახლოებით 200 მეგაბაიტს მოიხმარს, ჩაშენებული ბლოკერი კი EasyList-ს ისედაც სრულად ფარავს.")],
+
+  priv_k="კონფიდენციალურობა", priv_h="თითო ტაბს — თავისი დაცვის დონე.",
+  priv_p="შვიდი დონე: ტრეკერების დაბლოკვიდან ერთჯერად იდენტობამდე, რომელიც ტაბთან ერთად ქრება. ყოველი დონე წინას ემატება, თითო ტაბზე კი მისი დონე ფერადი ნიშნით ჩანს. Tor, პროქსი, ცალკე პროფილები და დაცვის პანელი ჩაშენებულია.",
+  priv_more="როგორ მუშაობს დაცვა, დონეების მიხედვით",
+
+  day_k="ყოველდღიური გამოყენება", day_h="წვრილმანები, რომლებიც ყოველდღე გამოგადგებათ.",
+  day=[("მისამართი თავად სრულდება", "აკრიფეთ „you“, დააჭირეთ Enter და უკვე YouTube-ზე ხართ. შეთავაზებები თქვენი სანიშნეებიდან და ისტორიიდან მოდის, ასევე საიტების საერთო სიიდან, რომლებსაც სხვა მომხმარებლები სტუმრობენ."),
+       ("საძიებო სისტემები და მალსახმობები", "Google, Bing, DuckDuckGo, Brave, Yandex, Ecosia ან ნებისმიერი მისამართი %s-ით. ჩაშენებულია 24 მალსახმობი: „yt lofi“, „w rust“, „gh light browser“, „!maps tbilisi“."),
+       ("ტაბები, როგორც გინდათ", "ჩაამაგრეთ, დააჯგუფეთ ექვს ფერში, გააორმაგეთ, გადმოტვირთეთ ან დანარჩენები დახურეთ. 10 ტაბიდან (რიცხვს თავად ირჩევთ) ზოლი ვერტიკალურ სიად გადაიქცევა."),
+       ("ტაბის გამოტანა", "გამოათრიეთ ტაბი ზოლიდან ან მარჯვენა ღილაკით აირჩიეთ „ახალ ფანჯარაში გადატანა“. დაცვის დონე და პროფილი თან მიჰყვება."),
+       ("ძებნა გვერდზე", "Ctrl+F და დამთხვევების რაოდენობა მაშინვე ჩანს. F3 და Shift+F3 დამთხვევებს შორის გადაგიყვანთ."),
+       ("ჩამოტვირთვები", "სიჩქარე, პროგრესი, პაუზა, გაგრძელება და გაუქმება, ფაილის ან საქაღალდის გახსნა. აირჩიეთ საქაღალდე ან ყოველ ჯერზე გკითხავთ. Ctrl+J."),
+       ("მუქი თემა ყველა საიტზე", "საიტი, რომელსაც საკუთარი მუქი თემა აქვს, მასზე გადადის. დანარჩენები ხატვისას მუქდება, სურათები და ვიდეო კი უცვლელი რჩება. ჩართეთ პარამეტრებში ან ⋮ მენიუში."),
+       ("Chrome Web Store-ის გაფართოებები", "დააყენეთ Chrome Web Store-იდან, .zip ან .crx ფაილიდან. გაფართოებების გვერდზე თითოეულის მიერ პროცესორისა და მეხსიერების ხარჯი მწვანე, ყვითელი ან წითელი ფერით ჩანს."),
+       ("გაფართოებები პირად ტაბებში", "თქვენი გაფართოებები Private და Shadow ტაბებშიც მუშაობს, დროებით პროფილებში, რომლებიც ბოლო ტაბის დახურვისას იშლება. Mask, Ghost და Disposable ტაბებში გაფართოებები არ ეშვება."),
+       ("პაროლების მენეჯერი", "ინახავს, ავსებს და ძლიერ პაროლებს ქმნის. ძებნა, ჩვენება, კოპირება და წაშლა; წაშლილი პაროლი სხვა მოწყობილობებიდანაც ქრება. Ctrl+Shift+P."),
+       ("ავტომატური შევსება თანამედროვე ფორმებზე", "ავსებს მრავალსაფეხურიან და სკრიპტით აგებულ ფორმებსაც, მაგალითად Gmail-ისას. ველზე დაწკაპებით საიტისთვის შენახული ყველა ანგარიში გამოჩნდება, თითოეულზე მითითებულია, ბოლო შესვლა წარმატებული იყო თუ არა."),
+       ("პაროლის შენახვის ზოლი", "წარმატებული შესვლის შემდეგ ზოლი გთავაზობთ: შენახვა, „ამ საიტზე არასოდეს“ ან „ახლა არა“. სანამ არ აირჩევთ, არაფერი ინახება, პირად ტაბებში კი ბრაუზერი საერთოდ არ გკითხავთ."),
+       ("სანიშნეები და ისტორია", "Ctrl+D გვერდს სანიშნეებში ამატებს, სანიშნეების ზოლი კი ერთი გადამრთველით ჩაირთვება. ისტორია დღეების მიხედვით ლაგდება, მასში ძებნა შეიძლება და მხოლოდ ამ კომპიუტერზე ინახება."),
+       ("საიტის ნებართვები", "კამერას, მიკროფონს, მდებარეობას, შეტყობინებებს და სხვა ნებართვებს ბრაუზერი თითო საიტზე ერთხელ გკითხავთ და დაიმახსოვრებს. ნახვა და გაუქმება პარამეტრებშია."),
+       ("მასშტაბი და მალსახმობები", "როცა გვერდის მასშტაბი 100% არ არის, მისამართის ზოლში პატარა მაჩვენებელი ჩნდება. Chrome-ის ცნობილი მალსახმობები აქაც მუშაობს, მათ შორის Ctrl+Shift+T დახურული ტაბის დასაბრუნებლად.")],
+
+  sync_k="სინქრონიზაცია და იმპორტი", sync_h="გადმოსვლას ერთი წუთი სჭირდება.",
+  sync_p="გადმოიტანეთ სანიშნეები, ისტორია და პაროლები ძველი ბრაუზერიდან. შემდეგ სინქრონიზაცია ყველა თქვენს კომპიუტერს, Windows-საც და Linux-საც, განახლებულს ინახავს. მონაცემები იშიფრება ფრაზით, რომელიც მხოლოდ თქვენ იცით.",
+  sync_facts=["სინქრონდება სანიშნეები, პაროლები, ავტომატური შევსება, პარამეტრები და Web Store-ის გაფართოებები", "ახალი კომპიუტერი პირველივე შესვლისას სრულად იმართება", "მოწყობილობის პარამეტრები, მაგალითად ჩამოტვირთვების საქაღალდე, ადგილზე რჩება", "თუ ფრაზა დაგავიწყდათ, მონაცემების აღდგენა შეუძლებელია. სწორედ ესაა დაცვის აზრი."],
+  sync_imp="იმპორტი", sync_enc="დაშიფვრა",
+  sync_encv="AES-256-GCM, გასაღებით, რომელიც თქვენი ფრაზიდან თქვენსავე კომპიუტერზე იქმნება. სერვერზე მხოლოდ დაშიფრული მონაცემები ინახება.",
+  sync_note="Firefox-ის პაროლები და Chrome-ისა თუ Edge-ის ანგარიშები, რომლებიც App-Bound Encryption-ით არის დაცული, გამოტოვებულია. მათ გვერდის ავლით ბრაუზერი არ კითხულობს.",
+
+  ai_k="AI აგენტები", ai_h="აგენტებს — საკუთარი ტაბები.",
+  ai_p="მიეცით Claude-ს ან სხვა აგენტს საკუთარი სესია — ცალკე პორტით, გასაღებით და ფონური ტაბებით. რამდენიმე აგენტს ერთდროულად შეუძლია მუშაობა, თქვენ კი ჩვეულებრივ აგრძელებთ საქმეს და იმ ტაბს, რომელშიც ხართ, არცერთი დაიკავებს. Claude Code და Claude Desktop ჩაშენებული MCP სერვერით უკავშირდება.",
+  ai_alt="ორი AI აგენტის ტაბი, მეწამული და ლურჯი ზოლით, მომხმარებლის ტაბის გვერდით, Light Browser-ში.",
+  ai_more="AI აგენტები დაწვრილებით", ai_win="Windows",
+
+  dev_k="დეველოპერებისთვის", dev_h="ხელსაწყოები, რომლებსაც უკვე იცნობთ.",
+  dev=[("DevTools", "F12, მარჯვენა ღილაკი → Inspect ან ⋮ მენიუ Chromium-ის სრულ DevTools-ს ხსნის. Linux-ზე ეს WebKit-ის ინსპექტორია."),
+       ("ეკრანის ზომის რეჟიმი", "ნახეთ გვერდი ისე, როგორც iPhone SE-ზე, iPhone 15 Pro-ზე, Pixel 8-ზე, Galaxy S23-ზე, iPad Mini-სა და iPad Air-ზე, ლეპტოპსა თუ დიდ მონიტორზე გამოჩნდება, ან ჩაწერეთ ნებისმიერი ზომა, სწორი პიქსელის სიმკვრივით."),
+       ("ძრავის დროშები", "ჩაშენებული პარამეტრების გარდა, შეგიძლიათ Chromium-ის საკუთარი დროშებიც ჩაწეროთ. ისინი ძრავის მომდევნო გაშვებისას ამოქმედდება."),
+       ("ცალკე ასლები", "<code>--instance=name</code> უშვებს დამოუკიდებელ ასლს საკუთარი პროფილით, რაც ტესტირებისთვის მოსახერხებელია. <code>--private</code>, <code>--ghost</code> და <code>--mode=N</code> ტაბს სასურველ დაცვის დონეზე ხსნის.")],
+
+  rel_k="საიმედოობა", rel_h="ისე აწყობილი, რომ არ გაჩერდეს.",
+  rel=[("ავარიის შემდეგ აღდგენა", "თუ გვერდი გაითიშა, ტაბში ჩანს მიზეზი და ღილაკი „თავიდან ჩატვირთვა“, მისამართი კი არ იკარგება. გაჭედილ გვერდს ⌛ ნიშანი აქვს. თუ თავად ძრავი გაითიშა, ბრაუზერი მას თავიდან აწყობს და ტაბს ხელახლა ტვირთავს."),
+       ("ანგარიშიდან არ გაგაგდებთ", "გაყინვა, გადმოტვირთვა და ღრმა ძილი cookie-ებს არ შლის, ამიტომ საიტებზე შესული რჩებით, გადატვირთვის შემდეგაც. სინქრონიზაცია საკუთარ სესიას ფონურად ანახლებს."),
+       ("მძიმე აპებიც მუშაობს", "Chromium-ის სუსტი მოწყობილობების რეჟიმი შეგნებულად გამორთულია: ის JavaScript-ის მეხსიერების ლიმიტს ორჯერ ამცირებს და Figma-ს ან Google Docs-ს ავარიულად თიშავს."),
+       ("შემოწმებული განახლებები", "ბრაუზერი GitHub-ს გაშვებიდან 15 წამში ამოწმებს, შემდეგ კი ყოველ საათში. ახალი ვერსია მხოლოდ მაშინ დგება, თუ მისი SHA-256 საკონტროლო ჯამი ემთხვევა, და იმ დროს, როცა კომპიუტერთან არ ხართ ან ბრაუზერს ხურავთ."),
+       ("DNS, რომელიც არ ფუჭდება", "დომენური სახელები HTTPS-ით, Cloudflare-ის გავლით იხსნება, ამიტომ გვერდები მაშინაც იტვირთება, როცა სისტემის DNS გაფუჭებული ან დაბლოკილია."),
+       ("ადმინისტრატორის უფლებების გარეშე", "ინსტალერი მიმდინარე მომხმარებლისთვის აყენებს ბრაუზერს, ამიტომ არც დაყენებისას და არც განახლებისას UAC-ის ფანჯარა არ ჩნდება.")],
+  rel_more="როგორ მოწმდება განახლებები",
+
+  lin_k="Linux", lin_h="პატარა, ნატიური აპი Linux-ისთვის.",
+  lin_p="Linux-ზე Light Browser არის GTK 4-ისა და libadwaita-ს აპი WebKitGTK-ზე, ძრავზე, რომელიც თქვენს დისტრიბუტივში უკვე არის. Windows-ის ვერსიასთან საერთო აქვს რეკლამის ბლოკერი, შიდა გვერდები და სინქრონიზაციის ანგარიში. მუშაობს Ubuntu 24.04+ და Debian 12+ სისტემებზე, amd64.",
+  lin_yes_h="Linux-ზე უკვე მუშაობს",
+  lin_yes=["ტაბები: ჩამაგრება, გადმოტვირთვა, აუდიოს მაჩვენებელი", "მისამართის ზოლის შეთავაზებები, მალსახმობები და საძიებო სისტემები", "რეკლამის ბლოკერი ელემენტების დამალვით, YouTube-ის, Spotify-ისა და Twitch-ის რეკლამის დამუშავება",
+           "სესიის ზარმაცი აღდგენა, ზარმაცი ფონური ტაბები და მეხსიერების ლიმიტი", "დაშიფრული სინქრონიზაცია იმავე ანგარიშით, რაც Windows-ზე", "პაროლების მენეჯერი, ავტომატური შევსება და პაროლის შენახვის ზოლი",
+           "ჩამოტვირთვები, ძებნა გვერდზე, საიტის ნებართვები, მასშტაბი და თემები", "DevTools (WebKit-ის ინსპექტორი) და შეტყობინება ახალი ვერსიის შესახებ"],
+  lin_no_h="ჯერჯერობით მხოლოდ Windows-ზე",
+  lin_no=["დაცვის დონეები, Tor და პროქსი", "Chrome Web Store-ის გაფართოებები და AdGuard", "AI აგენტები და MCP სერვერი", "იმპორტი სხვა ბრაუზერებიდან",
+          "სანიშნეების ზოლი, ტაბების ჯგუფები და ვერტიკალური ტაბები", "ჩამოტვირთვის შეჩერება და გაგრძელება", "თვითგანახლება: Linux-ზე ბრაუზერი ახალ ვერსიაზე გატყობინებთ, პაკეტს კი თავად აყენებთ"],
+  dl_linux="ჩამოტვირთვა Linux-ისთვის",
+),
+}
+
+NO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>'
+
+def cards(items, cls="cards"):
+    body = "\n".join(f'        <div class="card"><h3>{h}</h3><p>{p}</p></div>' for h, p in items)
+    return f'      <div class="{cls}">\n{body}\n      </div>'
+
+def facts(lst):
+    return "".join(f'<li>{ICON["check"]}<span>{x}</span></li>' for x in lst)
+
+def sec_h(k, h, p=None):
+    intro = f'<p class="intro">{p}</p>' if p else ""
+    return f'      <header class="sec-h"><p class="kicker">{k}</p><h2>{h}</h2>{intro}</header>'
+
+def page(lang):
+    s = C[lang]
+    toc = "".join(f'<a href="#{i}">{t}</a>' for i, t in s["toc"])
+    extra = f'      <nav class="toc" aria-label="{s["toc_label"]}">{toc}</nav>'
+    life = "".join(f'<li><i></i><b>{a}</b><span>{b}</span></li>' for a, b in LIFE[lang])
+    lists = "".join(f"<li>{x}</li>" for x in LISTS)
+    levels = "".join(f'<li style="--i:{n}"><span>{n + 1}</span>{x}</li>' for n, x in enumerate(LEVELS))
+    browsers = "".join(f"<li>{x}</li>" for x in BROWSERS)
+    yes = "".join(f'<li>{ICON["check"]}<span>{x}</span></li>' for x in s["lin_yes"])
+    no = "".join(f'<li>{NO}<span>{x}</span></li>' for x in s["lin_no"])
+    arrow = ICON["arrow"]
+
+    main = f'''{page_head(s["kicker"], s["h1"], s["lead"], extra)}
+    <figure class="shotfig feat-shot">
+      <div class="frame">
+        <picture>
+          <source type="image/webp" srcset="/img/hero.webp">
+          <img src="/img/hero.jpg" width="1584" height="992" alt="{s["shot_alt"]}" decoding="async">
+        </picture>
+      </div>
+      <figcaption>{s["shot_cap"]}</figcaption>
+    </figure>
+
+    <section id="speed" class="block feat-sec">
+      <div class="feat-intro">
+        <div>
+          <p class="kicker">{s["speed_k"]}</p>
+          <h2>{s["speed_h"]}</h2>
+          <p class="intro">{s["speed_p"]}</p>
+          <ul class="facts">{facts(s["speed_facts"])}</ul>
+        </div>
+        <figure class="panel reveal" aria-hidden="true">
+          <ol class="life">{life}</ol>
+          <div class="mem"><span style="--w:100%"></span><span style="--w:46%"></span><span style="--w:8%"></span><span style="--w:2%"></span></div>
+        </figure>
+      </div>
+{cards(s["speed"])}
+    </section>
+
+    <section id="blocking" class="block feat-sec">
+{sec_h(s["ads_k"], s["ads_h"], s["ads_p"])}
+      <p class="pl">{s["ads_lists"]}</p>
+      <ul class="chips">{lists}</ul>
+{cards(s["ads"], "cards two-up")}
+    </section>
+
+    <section id="privacy" class="block feat-sec">
+{sec_h(s["priv_k"], s["priv_h"], s["priv_p"])}
+      <ol class="lvl-strip">{levels}</ol>
+      <a class="more-link" href="{href("privacy/", lang)}">{s["priv_more"]} {arrow}</a>
+    </section>
+
+    <section id="everyday" class="block feat-sec">
+{sec_h(s["day_k"], s["day_h"])}
+{cards(s["day"])}
+    </section>
+
+    <section id="sync" class="block feat-sec">
+      <div class="feat-intro">
+        <div>
+          <p class="kicker">{s["sync_k"]}</p>
+          <h2>{s["sync_h"]}</h2>
+          <p class="intro">{s["sync_p"]}</p>
+          <ul class="facts">{facts(s["sync_facts"])}</ul>
+        </div>
+        <figure class="panel reveal">
+          <p class="pl">{s["sync_imp"]}</p>
+          <ul class="chips">{browsers}</ul>
+          <p class="pl">{s["sync_enc"]}</p>
+          <p class="enc"><i class="lock"></i>{s["sync_encv"]}</p>
+          <p class="feat-note">{s["sync_note"]}</p>
+        </figure>
+      </div>
+    </section>
+
+    <section id="ai" class="block feat-sec">
+      <div class="feat-intro">
+        <div>
+          <p class="kicker">{s["ai_k"]} <span class="badge">{s["ai_win"]}</span></p>
+          <h2>{s["ai_h"]}</h2>
+          <p class="intro">{s["ai_p"]}</p>
+          <a class="more-link" href="{href("ai/", lang)}">{s["ai_more"]} {arrow}</a>
+        </div>
+        <figure class="shotfig reveal">
+          <div class="frame"><img src="/img/agents-poster.webp" width="1280" height="800" alt="{s["ai_alt"]}" loading="lazy" decoding="async"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="dev" class="block feat-sec">
+{sec_h(s["dev_k"], s["dev_h"])}
+{cards(s["dev"], "cards two-up")}
+    </section>
+
+    <section id="reliability" class="block feat-sec">
+{sec_h(s["rel_k"], s["rel_h"])}
+{cards(s["rel"])}
+      <a class="more-link feat-more" href="{href("security/", lang)}">{s["rel_more"]} {arrow}</a>
+    </section>
+
+    <section id="linux" class="block feat-sec">
+{sec_h(s["lin_k"], s["lin_h"], s["lin_p"])}
+      <div class="lin-split">
+        <div class="lin-col"><h3>{s["lin_yes_h"]}</h3><ul class="facts">{yes}</ul></div>
+        <div class="lin-col lin-no"><h3>{s["lin_no_h"]}</h3><ul class="facts">{no}</ul></div>
+      </div>
+      <a class="more-link feat-more" href="{href("download/", lang)}">{s["dl_linux"]} {arrow}</a>
+    </section>
+
+{cta_band(lang)}'''
+    return dict(title=s["title"], desc=s["desc"], main=main, cls="sub")
