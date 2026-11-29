@@ -174,6 +174,19 @@
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+    // The agents clip has no autoplay attribute: it plays only while on screen,
+    // and never with reduced motion (the poster frame stays).
+    var vids = document.querySelectorAll('.clip-v');
+    if (!reduced && vids.length) {
+      var play = function (v) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      if ('IntersectionObserver' in window) {
+        var vo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); });
+        }, { threshold: 0.25 });
+        vids.forEach(function (v) { vo.observe(v); });
+      } else vids.forEach(play);
+    }
+
     if (reduced || !('IntersectionObserver' in window)) return;
     root.classList.add('js');
     var io = new IntersectionObserver(function (entries) {

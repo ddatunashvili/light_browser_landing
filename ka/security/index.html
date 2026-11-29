@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>უსაფრთხოება — Light Browser</title>
+  <meta name="description" content="როგორ შეგვატყობინოთ Light Browser-ის უსაფრთხოების პრობლემის შესახებ კონფიდენციალურად, რა უნდა მიუთითოთ, რა შედის შემოწმების ფარგლებში და როგორ არის დაცული AI კავშირი, სინქრონიზაცია და განახლებები.">
+  <meta name="author" content="404 Friends">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://lightbrowser.net/ka/security/">
+  <link rel="alternate" hreflang="en" href="https://lightbrowser.net/security/">
+  <link rel="alternate" hreflang="ka" href="https://lightbrowser.net/ka/security/">
+  <link rel="alternate" hreflang="x-default" href="https://lightbrowser.net/security/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lightbrowser.net/ka/security/">
+  <meta property="og:site_name" content="Light Browser">
+  <meta property="og:locale" content="ka_GE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="უსაფრთხოება — Light Browser">
+  <meta property="og:description" content="როგორ შეგვატყობინოთ Light Browser-ის უსაფრთხოების პრობლემის შესახებ კონფიდენციალურად, რა უნდა მიუთითოთ, რა შედის შემოწმების ფარგლებში და როგორ არის დაცული AI კავშირი, სინქრონიზაცია და განახლებები.">
+  <meta property="og:image" content="https://lightbrowser.net/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=10">
+</head>
+<body>
+  <a class="skip" href="#main">მთავარ ნაწილზე გადასვლა</a>
+  <header class="top">
+    <a class="brand" href="/ka/"><img src="/logo.svg" alt="" width="26" height="26"> Light Browser</a>
+    <nav>
+      <a href="/ka/#light">სიჩქარე</a>
+      <a href="/ka/#privacy">დაცვა</a>
+      <a href="/ka/releases/">ვერსიები</a>
+      <a class="lang" href="/security/" lang="en" hreflang="en" title="English">EN</a>
+      <button id="theme-toggle" class="theme-btn" type="button" title="თემის შეცვლა" aria-label="თემის შეცვლა">
+        <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="page sec">
+    <section class="page-head">
+      <h1>უსაფრთხოება</h1>
+      <p class="lead">იპოვეთ უსაფრთხოების პრობლემა Light Browser-ში? გთხოვთ, ჯერ კონფიდენციალურად შეგვატყობინოთ, რომ გამოვასწოროთ მანამ, სანამ ვინმე ბოროტად გამოიყენებს.</p>
+      <div class="sec-ways">
+        <div class="plat sec-way">
+          <div class="plat-h"><span>კონფიდენციალური შეტყობინება GitHub-ზე</span><span class="badge">სასურველია</span></div>
+          <p>ddatunashvili/light_browser-ის Security ჩანართზე აირჩიეთ „Report a vulnerability“. შეტყობინებას მხოლოდ პროექტის შემქმნელები ნახავენ.</p>
+          <a class="btn primary" href="https://github.com/ddatunashvili/light_browser/security/advisories/new" target="_blank" rel="noopener">შეტყობინება GitHub-ზე</a>
+        </div>
+        <div class="plat sec-way">
+          <div class="plat-h"><span>ელფოსტა</span></div>
+          <p>მოგვწერეთ მისამართზე contact@404friends.ge. გთხოვთ, უსაფრთხოების პრობლემებზე საჯარო issue-ს, დისკუსიას ან pull request-ს ნუ გახსნით.</p>
+          <a class="btn ghost" href="mailto:contact@404friends.ge?subject=Light%20Browser%20security">contact@404friends.ge</a>
+        </div>
+      </div>
+    </section>
+    <section class="howto">
+      <h2>რა უნდა მიუთითოთ</h2>
+      <ul><li>Light Browser-ის ვერსია (პარამეტრები → შესახებ) და Windows-ის ვერსია, GTK-ის ვერსიის შემთხვევაში კი Linux-ის დისტრიბუტივი.</li><li>ბრაუზერის რომელ ნაწილს ეხება პრობლემა (იხილეთ ქვემოთ).</li><li>პრობლემის გამეორების მკაფიო ნაბიჯები ან მაგალითი: პატარა გვერდი, სკრიპტი ან ბრძანება.</li><li>რა სჭირდება თავდამსხმელს დასაწყებად — მაგალითად, გვერდი, რომელსაც სტუმრობთ, ლოკალური პროგრამა ან ქსელში პოზიცია — და რისი გაკეთება შეუძლია ბოლოს.</li><li>ლოგები, სკრინშოტები ან ავარიის დეტალები, თუ დაგვეხმარება. წინასწარ ამოიღეთ საკუთარი პერსონალური მონაცემები.</li><li>გსურთ თუ არა, რომ აღმოჩენა თქვენ მოგეწეროთ, და რა სახელით.</li></ul>
+    </section>
+    <section class="howto">
+      <h2>რა ხდება შემდეგ</h2>
+      <ul><li>დაგიდასტურებთ, რომ შეტყობინება მივიღეთ, შევამოწმებთ და გეტყვით, რამდენად სერიოზულად მიგვაჩნია.</li><li>გამოსწორებაზე მუშაობისას საქმის კურსში გამყოფებთ, გამოქვეყნების თარიღს კი ერთად შევთანხმდებით. გთხოვთ, დეტალების გასაჯაროებამდე მოგვეცით გონივრული დრო, რომ გამოსწორება გამოვუშვათ.</li><li>მხარდაჭერილია მხოლოდ უახლესი ვერსია. ბრაუზერი თავად ახლდება, ამიტომ გამოსწორება ახალ ვერსიაში გამოდის და ძველ ვერსიებს ცალკე არ ვასწორებთ. თუ ძველი ვერსია გაქვთ, ჯერ განაახლეთ და შეამოწმეთ, ისევ მეორდება თუ არა პრობლემა.</li></ul>
+    </section>
+    <section class="howto">
+      <h2>რა შედის ფარგლებში</h2>
+      <ul><li><b>თავად ბრაუზერი</b> Windows-ზე (WebView2) და Linux-ზე (WebKitGTK), მათ შორის შიდა lb:// გვერდები, დაცვის რეჟიმები, ჩამოტვირთვები, შენახული პაროლები და ფორმები.</li><li><b>AI კავშირი</b>: ლოკალური წერტილები, სესიების გასაღებები, სესიების ერთმანეთისგან იზოლაცია, lb://ai გვერდი და lbai CLI.</li><li><b>სინქრონიზაცია</b>: ბოლომდე დაშიფვრა და სინქრონიზაციის პროტოკოლის კლიენტის მხარე.</li><li><b>განახლებები</b>: ახალი ვერსიის პოვნა, ჩამოტვირთვა და შემოწმება.</li><li><b>იმპორტის დამხმარე</b> (lbimport.exe): როგორ ჩამოიტვირთება და მოწმდება, და როგორ კითხულობს სხვა ბრაუზერების პროფილებს.</li><li><b>ფილტრების სიები</b>: მავნე შიგთავსი, რომელიც ავარიას, კოდის გაშვებას ან უსაფრთხოებისთვის საშიშ გვერდის ავლას იწვევს.</li></ul>
+    </section>
+    <section class="howto">
+      <h2>რა არ შედის ფარგლებში</h2>
+      <ul><li>თავად ძრავის ხარვეზები. მათ შესახებ შეატყობინეთ Microsoft-ს (MSRC) WebView2-ისთვის, Chromium-ს ან WebKit-ს. თუ Light Browser ძრავის ხარვეზს ამძიმებს, მაგალითად, რომელიმე დაცვის გათიშვით, ეს ნაწილი ფარგლებში შედის.</li><li>სხვა საიტები და სერვისები, მათ შორის ფილტრების სიების საიტები.</li><li>შეტევები, რომლებსაც სჭირდება, რომ თავდამსხმელი უკვე თქვენი Windows-ის მომხმარებლის სახელით ან ადმინისტრატორის უფლებებით უშვებდეს კოდს.</li><li>დამატებითი დაცვის ნაკლებობა დადასტურებული ზიანის გარეშე, self-XSS და სოციალური ინჟინერია.</li></ul>
+    </section>
+    <section class="howto">
+      <h2>სამართლებრივი გარანტია</h2>
+      <ul><li>იმ ადამიანების წინააღმდეგ, ვინც ამ წესების მიხედვით, კეთილსინდისიერად იკვლევს და გვატყობინებს უსაფრთხოების პრობლემებს, სამართლებრივ ზომებს არ მივიღებთ და არც სხვას ვთხოვთ ამას.</li><li>კეთილსინდისიერება ნიშნავს, რომ ამოწმებთ მხოლოდ საკუთარ ინსტალაციას, ანგარიშებსა და მონაცემებს; სხვის მონაცემებს არ ხსნით, არ ცვლით და არ ინახავთ, ხოლო თუ შემთხვევით დაინახავთ, მაშინვე ჩერდებით; ჩვენს სერვისებს, მაგალითად სინქრონიზაციის სერვერს, ხელს არ უშლით; და გვატყობინებთ კონფიდენციალურად, გამოქვეყნებამდე კი გონივრულ დროს გვაძლევთ.</li><li>არ ხართ დარწმუნებული, დასაშვებია თუ არა რამე? ჯერ გვკითხეთ: contact@404friends.ge.</li></ul>
+    </section>
+    <section class="howto">
+      <h2>როგორ არის დაცული ახლა</h2>
+      <ul><li><b>AI კავშირი.</b> ყოველ სესიას საკუთარი სერვერი აქვს, მხოლოდ 127.0.0.1-ზე, და საკუთარი შემთხვევითი გასაღები. გასაღების გარეშე მოთხოვნა უარყოფილია, ისევე როგორც ყველა მოთხოვნა Origin სათაურით, ამიტომ ვებგვერდები მას ვერ მიწვდება. სესია მხოლოდ საკუთარ ტაბებს ხედავს. პირადი ტაბები, შიდა გვერდები და ანგარიშის გვერდი მისთვის ყოველთვის მიუწვდომელია.</li><li><b>სინქრონიზაცია.</b> ყველაფერი თქვენსავე მოწყობილობაზე იშიფრება AES-256-GCM-ით. გასაღები თქვენი ფრაზიდან PBKDF2-HMAC-SHA256-ით, 210 000 იტერაციით მიიღება. სერვერზე მხოლოდ დაშიფრული მონაცემები ინახება — ფრაზას და გასაღებებს ის ვერასოდეს ხედავს. კავშირი TLS 1.2-ით ან 1.3-ით მყარდება.</li><li><b>განახლებები.</b> ახალი ვერსიები GitHub-იდან HTTPS-ით მოდის და ყოველი ინსტალერი გამოქვეყნებულ SHA-256 საკონტროლო ჯამს უნდა ემთხვეოდეს, თორემ წაიშლება. ვერსიები ციფრული ხელმოწერით იწერება, როცა სერტიფიკატი დაყენებულია, თუმცა განახლების სისტემა თავად SHA-256-ს ამოწმებს და არა ხელმოწერას.</li><li><b>იმპორტის დამხმარე.</b> სხვა ბრაუზერების პროფილების წაკითხვა ცალკე lbimport.exe-ში ხდება, რომელიც მხოლოდ იმპორტზე დაწკაპებისას ჩამოიტვირთება და უარყოფილია, თუ მისი SHA-256 არ ემთხვევა.</li><li><b>ფილტრების სიები.</b> სიები HTTPS-ით ჩამოიტვირთება და მხოლოდ მონაცემებად მუშავდება, თავად მთავარი გვერდი კი არასოდეს იბლოკება.</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <a class="madeby" href="https://404friends.ge" target="_blank" rel="noopener">
+      <img src="/404friends.png" alt="404 Friends" width="34" height="34">
+      <span>ქმნის <b>404 Friends</b><small>404friends.ge</small></span>
+    </a>
+    <p>Light Browser · MIT ლიცენზია · <a href="https://github.com/ddatunashvili/light_browser" target="_blank" rel="noopener">GitHub</a> · <a href="/ka/">მთავარი</a> · <a href="/ka/releases/">ვერსიები</a> · <a href="/security/" lang="en">English</a></p>
+  </footer>
+
+  <script src="/app.js?v=10"></script>
+</body>
+</html>

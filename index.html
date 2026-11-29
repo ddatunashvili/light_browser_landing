@@ -36,7 +36,7 @@
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo.png">
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=9">
+  <link rel="stylesheet" href="/style.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,7 +52,7 @@
         "description": "Minimal, fast Windows browser with an auto-updating ad blocker, YouTube ad skipping, password manager, smart address bar and end-to-end-encrypted sync.",
         "url": "https://lightbrowser.net/",
         "image": "https://lightbrowser.net/logo.png",
-        "screenshot": "https://lightbrowser.net/screenshot.jpg",
+        "screenshot": "https://lightbrowser.net/img/hero.jpg",
         "downloadUrl": "https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe",
         "installUrl": "https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe",
         "releaseNotes": "https://lightbrowser.net/releases/",
@@ -89,7 +89,7 @@
     <a class="brand" href="/"><img src="/logo.svg" alt="" width="26" height="26"> Light Browser</a>
     <nav>
       <a href="#light">Speed</a>
-      <a href="#ads">Ad blocker</a>
+      <a href="#bench">Benchmarks</a>
       <a href="#privacy">Privacy</a>
       <a href="#ai">AI</a>
       <a href="/releases/">Releases</a>
@@ -113,35 +113,22 @@
       </div>
       <p class="hero-meta" id="hero-meta">Windows 10 / 11 · 64-bit</p>
 
-      <figure class="stage" role="img" aria-label="Illustration of the Light Browser window">
-        <div class="win shot-frame">
-          <div class="win-tabs">
-            <span class="wt on"><i class="fav f1"></i>Wikipedia<em>×</em></span>
-            <span class="wt"><i class="fav f2"></i>GitHub</span>
-            <span class="wt zz"><i class="fav f3"></i>YouTube<small>z</small></span>
-            <span class="wt-add">+</span>
-            <span class="win-ctl"><i></i><i></i><i></i></span>
-          </div>
-          <div class="win-bar">
-            <span class="wb-nav"><i></i><i></i><i></i></span>
-            <span class="wb-url"><i class="lock"></i>en.wikipedia.org/wiki/Web_browser</span>
-            <span class="wb-ad">AD <b>128</b></span>
-          </div>
-          <div class="win-page" aria-hidden="true">
-            <div class="wp-side"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="wp-main"><b></b><i class="w90"></i><i></i><i class="w80"></i><i class="w60"></i><div class="wp-img"></div><i></i><i class="w90"></i><i class="w70"></i></div>
-            <div class="wp-aside"><div class="wp-card"></div><i></i><i class="w60"></i></div>
-          </div>
+      <figure class="stage">
+        <div class="shot shot-frame">
+          <picture>
+            <source type="image/webp" srcset="/img/hero.webp">
+            <img src="/img/hero.jpg" width="1584" height="992" alt="Light Browser 1.18.0 on Windows in dark mode. GitHub Trending is open in front, next to two AI agent tabs, Hacker News and MDN, marked with purple and blue bars." fetchpriority="high" decoding="async">
+          </picture>
         </div>
-        <div class="callout c1"><span class="co-ic co-ad">AD</span>128 ads blocked</div>
-        <div class="callout c2"><span class="co-ic co-zz">z</span>YouTube is asleep · 0 MB</div>
+        <div class="callout c1" aria-hidden="true"><span class="co-ic co-ad">AD</span>Ads blocked before they load</div>
+        <div class="callout c2" aria-hidden="true"><span class="co-ic co-ai"><i></i><i></i></span>2 agents, each in its own tabs</div>
       </figure>
 
       <ul class="stats">
         <li><b id="stat-win">5.2 MB</b><span>installer</span></li>
         <li><b id="stat-linux">369 KB</b><span>Linux package</span></li>
-        <li><b>60 ms</b><span>to open</span></li>
-        <li><b>0.5 s</b><span>to the first page</span></li>
+        <li><b>166 ms</b><span>to open, cold start</span></li>
+        <li><b>741 MB</b><span>for 10 tabs (Chrome: 2.5 GB)</span></li>
         <li><b>1 µs</b><span>per ad check</span></li>
       </ul>
     </section>
@@ -151,12 +138,46 @@
         <p class="kicker">Speed</p>
         <h2>Uses less than you'd expect.</h2>
         <p class="intro">No Electron and no bundled engine. Background tabs pause after 30 seconds and free their memory after 10 minutes. Minimize the window and the engine shuts down almost entirely.</p>
-        <ul class="facts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Opens in about 60 ms</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Music keeps playing while minimized</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Restores your session without loading every tab</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>You set the memory limit</span></li></ul>
+        <ul class="facts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Opens in 0.17 s, even on a fresh profile</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Music keeps playing while minimized</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Restores your session without loading every tab</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>You set the memory limit</span></li></ul>
       </div>
       <figure class="panel reveal">
         <ol class="life"><li><i></i><b>Active</b><span>now</span></li><li><i></i><b>Paused</b><span>30 s</span></li><li><i></i><b>Unloaded</b><span>10 min</span></li><li><i></i><b>Engine off</b><span>minimized</span></li></ol>
         <div class="mem"><span style="--w:100%"></span><span style="--w:46%"></span><span style="--w:8%"></span><span style="--w:2%"></span></div>
       </figure>
+    </section>
+
+    <section id="bench" class="row stack bench">
+      <div class="row-text">
+        <p class="kicker">Benchmarks</p>
+        <h2>Side by side with Chrome and Edge.</h2>
+        <p class="intro">Same PC, fresh profiles, default settings. Memory is the private working set of every process the browser runs. Lower is better.</p>
+      </div>
+      <div class="bench-grid">
+        <figure class="bgrp reveal">
+          <figcaption><b>Startup</b><span>launch to visible window</span></figcaption>
+          <ul class="bars"><li class="me"><span class="bn">Light Browser</span><span class="bt"><i style="--w:61.9%"></i></span><b>166 <small>ms</small></b></li><li><span class="bn">Chrome</span><span class="bt"><i style="--w:91.4%"></i></span><b>245 <small>ms</small></b></li><li><span class="bn">Edge</span><span class="bt"><i style="--w:100.0%"></i></span><b>268 <small>ms</small></b></li></ul>
+        </figure>
+        <figure class="bgrp reveal">
+          <figcaption><b>One empty tab</b><span>after 30 s</span></figcaption>
+          <ul class="bars"><li class="me"><span class="bn">Light Browser</span><span class="bt"><i style="--w:82.6%"></i></span><b>109 <small>MB</small></b></li><li><span class="bn">Chrome</span><span class="bt"><i style="--w:78.0%"></i></span><b>103 <small>MB</small></b></li><li><span class="bn">Edge</span><span class="bt"><i style="--w:100.0%"></i></span><b>132 <small>MB</small></b></li></ul>
+        </figure>
+        <figure class="bgrp reveal">
+          <figcaption><b>10 tabs</b><span>60 s after the last one opened</span></figcaption>
+          <ul class="bars"><li class="me"><span class="bn">Light Browser</span><span class="bt"><i style="--w:29.5%"></i></span><b>741 <small>MB</small></b></li><li><span class="bn">Chrome</span><span class="bt"><i style="--w:100.0%"></i></span><b>2,510 <small>MB</small></b></li><li><span class="bn">Edge</span><span class="bt"><i style="--w:61.8%"></i></span><b>1,550 <small>MB</small></b></li></ul>
+        </figure>
+        <figure class="bgrp reveal">
+          <figcaption><b>Same 10 tabs, 5 minutes later</b><span>in the background</span></figcaption>
+          <ul class="bars"><li class="me"><span class="bn">Light Browser</span><span class="bt"><i style="--w:30.7%"></i></span><b>770 <small>MB</small></b></li><li><span class="bn">Chrome</span><span class="bt"><i style="--w:98.6%"></i></span><b>2,475 <small>MB</small></b></li><li><span class="bn">Edge</span><span class="bt"><i style="--w:60.5%"></i></span><b>1,518 <small>MB</small></b></li></ul>
+        </figure>
+      </div>
+      <div class="bench-notes">
+        <p class="bench-method"><b>How we measured.</b> Windows 11 Pro on an Intel i7-10700K with 32 GB of RAM. Every run starts on a new profile with default settings, and each browser gets one untimed warm-up launch first. Memory is the private working set summed over the browser's whole process tree, including Light Browser's WebView2 processes. Startup counts from launch until a window of at least 200×200 px is visible. For the 10-tab test, a new page opens in a foreground tab every 3 seconds. Each scenario ran 3 times in rotating order, and the chart shows the median. Versions: Light Browser 1.18.0 on WebView2 158, Chrome 158 and Edge 158.</p>
+        <div class="bench-caveats">
+          <p><b>Ad blocking differs.</b> Light Browser blocks ads and trackers by default, Chrome blocks nothing and Edge has Tracking Prevention set to Balanced. Much of the 10-tab lead comes from the blocker (24 processes against Chrome's 60), so this compares the browsers as they ship, not their engines.</p>
+          <p><b>Not a clean sweep.</b> With one empty tab, Light Browser is level with Chrome. Counted as committed memory (private bytes), the 10-tab gap is smaller: 1.66 GB, against 3.07 GB for Chrome and 1.83 GB for Edge.</p>
+          <p>One machine, one network, one day. Live pages change between runs.</p>
+        </div>
+      </div>
     </section>
 
     <section id="ads" class="row rev">
@@ -201,7 +222,7 @@
       <div class="row-text">
         <p class="kicker">Sync</p>
         <h2>Switch browsers in a minute.</h2>
-        <p class="intro">Bring bookmarks, history and passwords from your old browser. Sync then keeps every PC up to date, encrypted with a passphrase only you know.</p>
+        <p class="intro">Bring bookmarks, history and passwords from your old browser. Sync then keeps your Windows and Linux PCs up to date, encrypted with a passphrase only you know.</p>
       </div>
       <figure class="panel reveal">
         <p class="pl">Import from</p>
@@ -211,23 +232,32 @@
       </figure>
     </section>
 
-    <section id="ai" class="row rev">
+    <section id="ai" class="row stack">
       <div class="row-text">
         <p class="kicker">AI agents</p>
         <h2>Agents get their own tabs.</h2>
-        <p class="intro">Give Claude or any other agent its own session: a separate port, key and background tabs. Run several at once on different jobs while you keep using your own tabs. Agents never take over the tab you are on.</p>
+        <p class="intro">Give Claude or any other agent its own session, with its own port, key and background tabs. Several agents can work on different jobs at once while you keep browsing. They never take over the tab you are on.</p>
       </div>
-      <figure class="term reveal" aria-hidden="true">
-        <div class="term-bar"><i></i><i></i><i></i><span>lbai</span></div>
-        <pre><code><span class="pr">$</span> lbai -s 1 open github.com/trending
-<span class="ok">✓</span> tab 7 · background
-<span class="pr">$</span> lbai -s 2 open news.ycombinator.com
-<span class="ok">✓</span> tab 8 · background
-<span class="pr">$</span> lbai -s 2 read
-<span class="dim">Hacker News — 1. Show HN: …</span></code></pre>
-        <div class="cmds"><span>-s N</span><span>open</span><span>read</span><span>click</span><span>type</span><span>extract</span><span>flow</span><span>map</span><span>screenshot</span></div>
-        <p class="term-foot">session 2 · port 47802 · its own key and tabs</p>
+      <figure class="clip reveal">
+        <div class="clip-frame">
+          <video class="clip-v" width="1280" height="800" muted loop playsinline preload="none" poster="/img/agents-poster.webp" aria-label="Recording: two AI agents open pages in their own tabs while the user's GitHub tab stays in front.">
+            <source src="/img/agents.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>Two agents open and read pages in their own tabs, with purple and blue bars, while your GitHub tab stays in front. Recorded in Light Browser 1.18.0 and played at double speed.</figcaption>
       </figure>
+      <div class="trio ai-feats">
+        <div><h3>MCP server</h3><p>Claude Code, Claude Desktop and other MCP clients drive a session directly. The MCP button on lb://ai copies the command.</p></div>
+        <div><h3>Kept sessions</h3><p>A session can come back after a restart with the same port and key, so the agent reconnects by itself.</p></div>
+        <div><h3>Limits per agent</h3><p>Allow only certain sites, make a session read-only, or have it ask you before it pays, sends or deletes anything.</p></div>
+        <div><h3>Separate cookies</h3><p>An agent can sign in to its own accounts without touching your logins.</p></div>
+        <div><h3>Scheduled flows</h3><p>Record the steps once, then run them every few minutes, every hour or every day.</p></div>
+        <div><h3>Your tabs stay yours</h3><p>Agents only see the tabs they opened. Private tabs and internal pages are always off limits.</p></div>
+      </div>
+      <div class="mcp">
+        <p class="pl">Add a session to Claude Code</p>
+        <pre><code>claude mcp add light-browser-1 -- node "%LOCALAPPDATA%\LightBrowser\Profile\ai\lbai.mjs" mcp -s 1</code></pre>
+      </div>
     </section>
 
     <section id="features" class="more">
@@ -245,7 +275,7 @@
         <div class="mi"><h3>Updates itself</h3><p>Checks hourly, verifies with SHA-256 and installs when you are away.</p></div>
         <div class="mi"><h3>Downloads</h3><p>Speed, time left, pause and resume.</p></div>
         <div class="mi"><h3>Search your way</h3><p>Google, DuckDuckGo, Brave and more, plus shortcuts like “yt lofi”.</p></div>
-        <div class="mi"><h3>Linux too</h3><p>A native GTK4 app under 400 KB. Sync and passwords are coming.</p></div>
+        <div class="mi"><h3>Linux too</h3><p>A small native GTK4 app, now with encrypted sync and the password manager.</p></div>
       </div>
     </section>
 
@@ -255,7 +285,10 @@
         <div class="qa"><h3>Is it Chromium?</h3><p>On Windows, pages are drawn by Microsoft's WebView2, which is Chromium and already part of Windows 10 and 11. Everything around it is ours. On Linux it uses WebKitGTK.</p></div>
         <div class="qa"><h3>Why is it so small?</h3><p>The engine is not in the download. Your system already has it and keeps it updated.</p></div>
         <div class="qa"><h3>Is it really free?</h3><p>Yes. It is open source under the MIT license and shows no ads of its own.</p></div>
-        <div class="qa"><h3>Can two agents work at once?</h3><p>Yes. Start a session for each on lb://ai. Every session has its own port, key and tabs, and cannot touch your tabs or the other agent's.</p></div>
+        <div class="qa"><h3>Is the Linux version complete?</h3><p>Nearly. Linux now has encrypted sync and the password manager, on the same account as Windows. Importing from other browsers, the bookmarks bar and the AI features are Windows only for now.</p></div>
+        <div class="qa"><h3>Can two agents work at once?</h3><p>Yes. Start a session for each on lb://ai. Every session has its own port, key and tabs, and can have its own cookies too, so it cannot touch your tabs or the other agent's.</p></div>
+        <div class="qa"><h3>Does it work with Claude Code?</h3><p>Yes, and with Claude Desktop or any other MCP client. Light Browser includes an MCP server. The MCP button on lb://ai copies a ready <code>claude mcp add</code> command, and Claude then works in that session's tabs.</p></div>
+        <div class="qa"><h3>Can I limit what an agent does?</h3><p>Yes, per session. Allow only certain sites, make the session read-only, or have it ask you first before anything that looks like paying, sending or deleting.</p></div>
         <div class="qa"><h3>What leaves my PC?</h3><p>Encrypted sync data if you sign in, and the domains of sites you visit for shared suggestions unless you turn that off. Never full addresses or history.</p></div>
       </div>
     </section>
@@ -288,10 +321,10 @@
       <img src="/404friends.png" alt="404 Friends" width="34" height="34">
       <span>Made by <b>404 Friends</b><small>404friends.ge</small></span>
     </a>
-    <p>Light Browser · MIT License · <a href="https://github.com/ddatunashvili/light_browser" target="_blank" rel="noopener">GitHub</a> · <a href="/releases/">Releases</a> · <a href="/ka/" lang="ka">ქართული</a></p>
+    <p>Light Browser · MIT License · <a href="https://github.com/ddatunashvili/light_browser" target="_blank" rel="noopener">GitHub</a> · <a href="/releases/">Releases</a> · <a href="/security/">Security</a> · <a href="/ka/" lang="ka">ქართული</a></p>
     <p id="release-notes-link" hidden></p>
   </footer>
 
-  <script src="/app.js?v=9"></script>
+  <script src="/app.js?v=10"></script>
 </body>
 </html>

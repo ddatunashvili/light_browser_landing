@@ -32,4 +32,20 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://lightbrowser.net/security/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightbrowser.net/security/"/>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://lightbrowser.net/ka/security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightbrowser.net/security/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lightbrowser.net/ka/security/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightbrowser.net/security/"/>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://lightbrowser.net/ka/security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lightbrowser.net/security/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
 </urlset>

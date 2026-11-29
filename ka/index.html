@@ -36,7 +36,7 @@
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo.png">
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=9">
+  <link rel="stylesheet" href="/style.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,7 +50,7 @@
         "description": "Light Browser 5 მეგაბაიტიანი ბრაუზერია Windows-ისა და Linux-ისთვის: ჩაშენებული რეკლამის ბლოკერი, YouTube რეკლამის გარეშე, ტაბების დაძინება და დაშიფრული სინქრონიზაცია. უფასო და ღია კოდის.",
         "url": "https://lightbrowser.net/ka/",
         "image": "https://lightbrowser.net/logo.png",
-        "screenshot": "https://lightbrowser.net/screenshot.jpg",
+        "screenshot": "https://lightbrowser.net/img/hero.jpg",
         "downloadUrl": "https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe",
         "releaseNotes": "https://lightbrowser.net/ka/releases/",
         "inLanguage": ["ka", "en"],
@@ -75,7 +75,7 @@
     <a class="brand" href="/ka/"><img src="/logo.svg" alt="" width="26" height="26"> Light Browser</a>
     <nav>
       <a href="#light">სიჩქარე</a>
-      <a href="#ads">ბლოკერი</a>
+      <a href="#bench">გაზომვები</a>
       <a href="#privacy">დაცვა</a>
       <a href="#ai">AI</a>
       <a href="/ka/releases/">ვერსიები</a>
@@ -99,35 +99,22 @@
       </div>
       <p class="hero-meta" id="hero-meta">Windows 10 / 11 · 64-bit</p>
 
-      <figure class="stage" role="img" aria-label="Light Browser-ის ფანჯრის ილუსტრაცია">
-        <div class="win shot-frame">
-          <div class="win-tabs">
-            <span class="wt on"><i class="fav f1"></i>Wikipedia<em>×</em></span>
-            <span class="wt"><i class="fav f2"></i>GitHub</span>
-            <span class="wt zz"><i class="fav f3"></i>YouTube<small>z</small></span>
-            <span class="wt-add">+</span>
-            <span class="win-ctl"><i></i><i></i><i></i></span>
-          </div>
-          <div class="win-bar">
-            <span class="wb-nav"><i></i><i></i><i></i></span>
-            <span class="wb-url"><i class="lock"></i>ka.wikipedia.org/wiki/ბრაუზერი</span>
-            <span class="wb-ad">AD <b>128</b></span>
-          </div>
-          <div class="win-page" aria-hidden="true">
-            <div class="wp-side"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="wp-main"><b></b><i class="w90"></i><i></i><i class="w80"></i><i class="w60"></i><div class="wp-img"></div><i></i><i class="w90"></i><i class="w70"></i></div>
-            <div class="wp-aside"><div class="wp-card"></div><i></i><i class="w60"></i></div>
-          </div>
+      <figure class="stage">
+        <div class="shot shot-frame">
+          <picture>
+            <source type="image/webp" srcset="/img/hero.webp">
+            <img src="/img/hero.jpg" width="1584" height="992" alt="Light Browser 1.18.0 Windows-ზე, მუქ თემაში. წინ GitHub Trending-ის გვერდია, გვერდით კი ორი AI აგენტის ტაბი — Hacker News და MDN, მეწამული და ლურჯი ზოლით მონიშნული." fetchpriority="high" decoding="async">
+          </picture>
         </div>
-        <div class="callout c1"><span class="co-ic co-ad">AD</span>დაიბლოკა 128 რეკლამა</div>
-        <div class="callout c2"><span class="co-ic co-zz">z</span>YouTube-ს სძინავს · 0 MB</div>
+        <div class="callout c1" aria-hidden="true"><span class="co-ic co-ad">AD</span>რეკლამა ჩატვირთვამდე იბლოკება</div>
+        <div class="callout c2" aria-hidden="true"><span class="co-ic co-ai"><i></i><i></i></span>2 აგენტი, თითო საკუთარ ტაბებში</div>
       </figure>
 
       <ul class="stats">
         <li><b id="stat-win">5.2 MB</b><span>ინსტალერი</span></li>
         <li><b id="stat-linux">369 KB</b><span>Linux-ის პაკეტი</span></li>
-        <li><b>60 მწმ</b><span>გახსნამდე</span></li>
-        <li><b>0.5 წმ</b><span>პირველ გვერდამდე</span></li>
+        <li><b>166 მწმ</b><span>გაშვება ცივ სტარტზე</span></li>
+        <li><b>741 MB</b><span>10 ტაბზე (Chrome — 2.5 GB)</span></li>
         <li><b>1 მკწმ</b><span>ერთი შემოწმება</span></li>
       </ul>
     </section>
@@ -137,12 +124,46 @@
         <p class="kicker">სიჩქარე</p>
         <h2>რესურსს გაცილებით ნაკლებს ხარჯავს.</h2>
         <p class="intro">არც Electron, არც ჩაშენებული ძრავი. ფონური ტაბი 30 წამში ჩერდება, 10 წუთში კი მეხსიერებას ათავისუფლებს. ფანჯარას თუ ჩაკეცავთ, ძრავი თითქმის მთლიანად ითიშება.</p>
-        <ul class="facts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>იხსნება დაახლოებით 60 მილიწამში</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>ჩაკეცილ ფანჯარაში მუსიკა არ წყდება</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>წინა სესია ყველა ტაბის ჩატვირთვის გარეშე ბრუნდება</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>მეხსიერების ლიმიტს თავად ადგენთ</span></li></ul>
+        <ul class="facts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>იხსნება 0.17 წამში, ახალ პროფილზეც კი</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>ჩაკეცილ ფანჯარაში მუსიკა არ წყდება</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>წინა სესია ყველა ტაბის ჩატვირთვის გარეშე ბრუნდება</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>მეხსიერების ლიმიტს თავად ადგენთ</span></li></ul>
       </div>
       <figure class="panel reveal">
         <ol class="life"><li><i></i><b>აქტიური</b><span>ახლა</span></li><li><i></i><b>შეჩერებული</b><span>30 წმ</span></li><li><i></i><b>გადმოტვირთული</b><span>10 წთ</span></li><li><i></i><b>ძრავი გათიშულია</b><span>ჩაკეცვისას</span></li></ol>
         <div class="mem"><span style="--w:100%"></span><span style="--w:46%"></span><span style="--w:8%"></span><span style="--w:2%"></span></div>
       </figure>
+    </section>
+
+    <section id="bench" class="row stack bench">
+      <div class="row-text">
+        <p class="kicker">გაზომვები</p>
+        <h2>შევადარეთ Chrome-სა და Edge-ს.</h2>
+        <p class="intro">ერთი და იგივე კომპიუტერი, ახალი პროფილები, ნაგულისხმევი პარამეტრები. მეხსიერებაში ითვლება ბრაუზერის ყველა პროცესის პირადი სამუშაო ნაკრები. რაც ნაკლებია, მით უკეთესი.</p>
+      </div>
+      <div class="bench-grid">
+        <figure class="bgrp reveal">
+          <figcaption><b>გაშვება</b><span>ფანჯრის გამოჩენამდე</span></figcaption>
+          <ul class="bars"><li class="me"><span class="bn">Light Browser</span><span class="bt"><i style="--w:61.9%"></i></span><b>166 <small>მწმ</small></b></li><li><span class="bn">Chrome</span><span class="bt"><i style="--w:91.4%"></i></span><b>245 <small>მწმ</small></b></li><li><span class="bn">Edge</span><span class="bt"><i style="--w:100.0%"></i></span><b>268 <small>მწმ</small></b></li></ul>
+        </figure>
+        <figure class="bgrp reveal">
+          <figcaption><b>ერთი ცარიელი ტაბი</b><span>30 წამის შემდეგ</span></figcaption>
+          <ul class="bars"><li class="me"><span class="bn">Light Browser</span><span class="bt"><i style="--w:82.6%"></i></span><b>109 <small>MB</small></b></li><li><span class="bn">Chrome</span><span class="bt"><i style="--w:78.0%"></i></span><b>103 <small>MB</small></b></li><li><span class="bn">Edge</span><span class="bt"><i style="--w:100.0%"></i></span><b>132 <small>MB</small></b></li></ul>
+        </figure>
+        <figure class="bgrp reveal">
+          <figcaption><b>10 ტაბი</b><span>ბოლო ტაბის გახსნიდან 60 წამში</span></figcaption>
+          <ul class="bars"><li class="me"><span class="bn">Light Browser</span><span class="bt"><i style="--w:29.5%"></i></span><b>741 <small>MB</small></b></li><li><span class="bn">Chrome</span><span class="bt"><i style="--w:100.0%"></i></span><b>2 510 <small>MB</small></b></li><li><span class="bn">Edge</span><span class="bt"><i style="--w:61.8%"></i></span><b>1 550 <small>MB</small></b></li></ul>
+        </figure>
+        <figure class="bgrp reveal">
+          <figcaption><b>იგივე 10 ტაბი, 5 წუთის შემდეგ</b><span>ფონურ რეჟიმში</span></figcaption>
+          <ul class="bars"><li class="me"><span class="bn">Light Browser</span><span class="bt"><i style="--w:30.7%"></i></span><b>770 <small>MB</small></b></li><li><span class="bn">Chrome</span><span class="bt"><i style="--w:98.6%"></i></span><b>2 475 <small>MB</small></b></li><li><span class="bn">Edge</span><span class="bt"><i style="--w:60.5%"></i></span><b>1 518 <small>MB</small></b></li></ul>
+        </figure>
+      </div>
+      <div class="bench-notes">
+        <p class="bench-method"><b>როგორ ვზომავდით.</b> Windows 11 Pro, Intel i7-10700K პროცესორი და 32 GB ოპერატიული მეხსიერება. ყოველი გაშვება ახალ პროფილზე და ნაგულისხმევი პარამეტრებით ხდება, თითო ბრაუზერი კი წინასწარ ერთხელ, დროის აღრიცხვის გარეშე ეშვება. მეხსიერება არის ბრაუზერის ყველა პროცესის პირადი სამუშაო ნაკრების (private working set) ჯამი, Light Browser-ის შემთხვევაში WebView2-ის პროცესების ჩათვლით. გაშვების დრო ითვლება მანამ, სანამ ეკრანზე მინიმუმ 200×200 პიქსელის ფანჯარა გამოჩნდება. 10 ტაბის ტესტში ახალი გვერდი ყოველ 3 წამში იხსნება წინა პლანზე. თითო სცენარი სამჯერ გავუშვით, ბრაუზერების რიგითობის მონაცვლეობით, და დიაგრამაზე მედიანაა. ვერსიები: Light Browser 1.18.0 (WebView2 158), Chrome 158 და Edge 158.</p>
+        <div class="bench-caveats">
+          <p><b>რეკლამის ბლოკირება განსხვავდება.</b> Light Browser რეკლამასა და ტრეკერებს თავიდანვე ბლოკავს, Chrome — არაფერს, Edge-ში კი Tracking Prevention „Balanced“ რეჟიმშია. 10 ტაბზე უპირატესობის დიდი ნაწილი ბლოკერის დამსახურებაა (24 პროცესი Chrome-ის 60-ის წინააღმდეგ), ასე რომ, აქ ბრაუზერებს ისე ვადარებთ, როგორც დაყენებისთანავე მუშაობენ, და არა მათ ძრავებს.</p>
+          <p><b>ყველგან პირველები არ ვართ.</b> ერთ ცარიელ ტაბზე Light Browser Chrome-ის დონეზეა. თუ დარეზერვებულ მეხსიერებას (private bytes) დავთვლით, 10 ტაბზე სხვაობა უფრო მცირეა: 1.66 GB, Chrome-ში 3.07 GB, Edge-ში კი 1.83 GB.</p>
+          <p>ერთი კომპიუტერი, ერთი ქსელი, ერთი დღე. ცოცხალი გვერდები გაშვებიდან გაშვებამდე იცვლება.</p>
+        </div>
+      </div>
     </section>
 
     <section id="ads" class="row rev">
@@ -187,7 +208,7 @@
       <div class="row-text">
         <p class="kicker">სინქრონიზაცია</p>
         <h2>ბრაუზერის შეცვლას ერთი წუთი სჭირდება.</h2>
-        <p class="intro">გადმოიტანეთ სანიშნეები, ისტორია და პაროლები ძველი ბრაუზერიდან. შემდეგ ყველა თქვენს კომპიუტერზე ყველაფერი ავტომატურად სინქრონდება — დაშიფრული ფრაზით, რომელიც მხოლოდ თქვენ იცით.</p>
+        <p class="intro">გადმოიტანეთ სანიშნეები, ისტორია და პაროლები ძველი ბრაუზერიდან. შემდეგ ყველა თქვენს კომპიუტერზე, Windows-ზეც და Linux-ზეც, ყველაფერი ავტომატურად სინქრონდება — დაშიფრული ფრაზით, რომელიც მხოლოდ თქვენ იცით.</p>
       </div>
       <figure class="panel reveal">
         <p class="pl">იმპორტი</p>
@@ -197,23 +218,32 @@
       </figure>
     </section>
 
-    <section id="ai" class="row rev">
+    <section id="ai" class="row stack">
       <div class="row-text">
         <p class="kicker">AI აგენტები</p>
         <h2>აგენტებს — საკუთარი ტაბები.</h2>
-        <p class="intro">მიეცით Claude-ს ან სხვა აგენტს საკუთარი სესია: ცალკე პორტი, გასაღები და ფონური ტაბები. ერთდროულად რამდენიმე აგენტი სხვადასხვა საქმეს აკეთებს, თქვენ კი ჩვეულებრივ აგრძელებთ მუშაობას. აგენტი იმ ტაბს, რომელშიც ხართ, არასოდეს ეხება.</p>
+        <p class="intro">მიეცით Claude-ს ან სხვა აგენტს საკუთარი სესია — ცალკე პორტით, გასაღებით და ფონური ტაბებით. რამდენიმე აგენტს ერთდროულად შეუძლია სხვადასხვა საქმე აკეთოს, თქვენ კი ჩვეულებრივ აგრძელებთ მუშაობას. იმ ტაბს, რომელშიც ხართ, აგენტი არასოდეს დაიკავებს.</p>
       </div>
-      <figure class="term reveal" aria-hidden="true">
-        <div class="term-bar"><i></i><i></i><i></i><span>lbai</span></div>
-        <pre><code><span class="pr">$</span> lbai -s 1 open github.com/trending
-<span class="ok">✓</span> tab 7 · background
-<span class="pr">$</span> lbai -s 2 open news.ycombinator.com
-<span class="ok">✓</span> tab 8 · background
-<span class="pr">$</span> lbai -s 2 read
-<span class="dim">Hacker News — 1. Show HN: …</span></code></pre>
-        <div class="cmds"><span>-s N</span><span>open</span><span>read</span><span>click</span><span>type</span><span>extract</span><span>flow</span><span>map</span><span>screenshot</span></div>
-        <p class="term-foot">სესია 2 · პორტი 47802 · საკუთარი გასაღები და ტაბები</p>
+      <figure class="clip reveal">
+        <div class="clip-frame">
+          <video class="clip-v" width="1280" height="800" muted loop playsinline preload="none" poster="/img/agents-poster.webp" aria-label="ჩანაწერი: ორი AI აგენტი საკუთარ ტაბებში გვერდებს ხსნის, მომხმარებლის GitHub-ის ტაბი კი წინ რჩება.">
+            <source src="/img/agents.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>ორი აგენტი საკუთარ ტაბებში (მეწამული და ლურჯი ზოლით) გვერდებს ხსნის და კითხულობს, თქვენი GitHub-ის ტაბი კი მთელი ამ დროის განმავლობაში წინ რჩება. ჩაწერილია Light Browser 1.18.0-ში და ნაჩვენებია ორმაგი სიჩქარით.</figcaption>
       </figure>
+      <div class="trio ai-feats">
+        <div><h3>MCP სერვერი</h3><p>Claude Code, Claude Desktop და სხვა MCP კლიენტები სესიას პირდაპირ მართავენ. საჭირო ბრძანებას lb://ai-ზე MCP ღილაკი დააკოპირებს.</p></div>
+        <div><h3>შენახული სესიები</h3><p>ბრაუზერის გადატვირთვის შემდეგ სესია იმავე პორტითა და გასაღებით ბრუნდება, ასე რომ, აგენტი თავად უკავშირდება.</p></div>
+        <div><h3>შეზღუდვები თითო აგენტზე</h3><p>დაუშვით მხოლოდ კონკრეტული საიტები, ჩართეთ მხოლოდ წაკითხვის რეჟიმი, ან მოითხოვეთ, რომ გადახდამდე, გაგზავნამდე თუ წაშლამდე ჯერ თქვენ გკითხოთ.</p></div>
+        <div><h3>ცალკე cookie-ები</h3><p>აგენტს შეუძლია საკუთარ ანგარიშებში შევიდეს ისე, რომ თქვენს ავტორიზაციას არ შეეხოს.</p></div>
+        <div><h3>დაგეგმილი სცენარები</h3><p>ნაბიჯები ერთხელ ჩაიწერეთ და შემდეგ გაუშვით ყოველ რამდენიმე წუთში, ყოველ საათში ან ყოველდღე.</p></div>
+        <div><h3>თქვენი ტაბები თქვენია</h3><p>აგენტი მხოლოდ იმ ტაბებს ხედავს, რომლებიც თავად გახსნა. პირადი ტაბები და შიდა გვერდები მისთვის ყოველთვის დახურულია.</p></div>
+      </div>
+      <div class="mcp">
+        <p class="pl">სესიის დამატება Claude Code-ში</p>
+        <pre><code>claude mcp add light-browser-1 -- node "%LOCALAPPDATA%\LightBrowser\Profile\ai\lbai.mjs" mcp -s 1</code></pre>
+      </div>
     </section>
 
     <section id="features" class="more">
@@ -231,7 +261,7 @@
         <div class="mi"><h3>თავად ახლდება</h3><p>ახალ ვერსიას ყოველ საათში ეძებს, SHA-256-ით ამოწმებს და მაშინ აყენებს, როცა კომპიუტერთან არ ხართ.</p></div>
         <div class="mi"><h3>ჩამოტვირთვები</h3><p>სიჩქარე, დარჩენილი დრო, პაუზა და გაგრძელება.</p></div>
         <div class="mi"><h3>ძებნა, როგორც გინდათ</h3><p>Google, DuckDuckGo, Brave და სხვები, პლუს მალსახმობები, მაგალითად „yt lofi“.</p></div>
-        <div class="mi"><h3>Linux-ზეც</h3><p>ნატიური GTK4 აპი, 400 KB-ზე ნაკლები. სინქრონიზაცია და პაროლები მალე დაემატება.</p></div>
+        <div class="mi"><h3>Linux-ზეც</h3><p>პატარა ნატიური GTK4 აპი — ახლა უკვე დაშიფრული სინქრონიზაციითა და პაროლების მენეჯერით.</p></div>
       </div>
     </section>
 
@@ -241,7 +271,10 @@
         <div class="qa"><h3>ეს Chromium-ია?</h3><p>Windows-ზე გვერდებს Microsoft-ის WebView2 ხატავს — ეს Chromium-ია და Windows 10-სა და 11-ში უკვე არის. დანარჩენი ყველაფერი ჩვენ გავაკეთეთ. Linux-ზე WebKitGTK გამოიყენება.</p></div>
         <div class="qa"><h3>რატომ არის ასეთი პატარა?</h3><p>ძრავი ჩამოტვირთვაში არ შედის: ის თქვენს სისტემას უკვე აქვს და სისტემავე ანახლებს.</p></div>
         <div class="qa"><h3>მართლა უფასოა?</h3><p>დიახ. კოდი ღიაა MIT ლიცენზიით და ბრაუზერი საკუთარ რეკლამას არ აჩვენებს.</p></div>
-        <div class="qa"><h3>შეიძლება ორი აგენტი ერთდროულად მუშაობდეს?</h3><p>დიახ. lb://ai-ზე თითოეულისთვის ცალკე სესია გახსენით. ყოველ სესიას საკუთარი პორტი, გასაღები და ტაბები აქვს და ვერც თქვენს ტაბებს ეხება, ვერც სხვა აგენტისას.</p></div>
+        <div class="qa"><h3>Linux-ის ვერსიაში ყველაფერია?</h3><p>თითქმის. Linux-ზე უკვე მუშაობს დაშიფრული სინქრონიზაცია და პაროლების მენეჯერი, იმავე ანგარიშით, რაც Windows-ზე. სხვა ბრაუზერებიდან იმპორტი, სანიშნეების ზოლი და AI ფუნქციები ჯერჯერობით მხოლოდ Windows-ზეა.</p></div>
+        <div class="qa"><h3>შეიძლება ორი აგენტი ერთდროულად მუშაობდეს?</h3><p>დიახ. lb://ai-ზე თითოეულისთვის ცალკე სესია გახსენით. ყოველ სესიას საკუთარი პორტი, გასაღები და ტაბები აქვს, სურვილისამებრ კი ცალკე cookie-ებიც, ამიტომ ვერც თქვენს ტაბებს შეეხება, ვერც სხვა აგენტისას.</p></div>
+        <div class="qa"><h3>მუშაობს Claude Code-თან?</h3><p>დიახ, ისევე როგორც Claude Desktop-თან და ნებისმიერ სხვა MCP კლიენტთან. Light Browser-ში MCP სერვერი ჩაშენებულია: lb://ai-ზე MCP ღილაკი მზა <code>claude mcp add</code> ბრძანებას აკოპირებს, შემდეგ კი Claude ამ სესიის ტაბებში მუშაობს.</p></div>
+        <div class="qa"><h3>შემიძლია აგენტის შეზღუდვა?</h3><p>დიახ, თითოეულ სესიაზე ცალკე. დაუშვით მხოლოდ გარკვეული საიტები, ჩართეთ მხოლოდ წაკითხვის რეჟიმი, ან მოითხოვეთ, რომ ყველაფერზე, რაც გადახდას, გაგზავნას ან წაშლას ჰგავს, ჯერ თქვენ გკითხოთ.</p></div>
         <div class="qa"><h3>რა იგზავნება ჩემი კომპიუტერიდან?</h3><p>თუ ანგარიშში შეხვალთ, დაშიფრული სინქრონიზაციის მონაცემები. საერთო შეთავაზებებისთვის კი — იმ საიტების დომენები, რომლებსაც სტუმრობთ, თუ ამას არ გამორთავთ. სრული მისამართები და ისტორია არასოდეს.</p></div>
       </div>
     </section>
@@ -274,10 +307,10 @@
       <img src="/404friends.png" alt="404 Friends" width="34" height="34">
       <span>ქმნის <b>404 Friends</b><small>404friends.ge</small></span>
     </a>
-    <p>Light Browser · MIT ლიცენზია · <a href="https://github.com/ddatunashvili/light_browser" target="_blank" rel="noopener">GitHub</a> · <a href="/ka/releases/">ვერსიები</a> · <a href="/" lang="en">English</a></p>
+    <p>Light Browser · MIT ლიცენზია · <a href="https://github.com/ddatunashvili/light_browser" target="_blank" rel="noopener">GitHub</a> · <a href="/ka/releases/">ვერსიები</a> · <a href="/ka/security/">უსაფრთხოება</a> · <a href="/" lang="en">English</a></p>
     <p id="release-notes-link" hidden></p>
   </footer>
 
-  <script src="/app.js?v=9"></script>
+  <script src="/app.js?v=10"></script>
 </body>
 </html>
