@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Light Browser — fast, minimal browser for Windows and Linux with a built-in ad blocker</title>
-  <meta name="description" content="Light Browser is a ~2 MB native browser for Windows and Linux on the web engine your system already has. Auto-updating ad blocker that skips YouTube ads, tab sleeping, session restore, encrypted sync, smart address bar, import from Chrome, Edge, Firefox and more. Free download: Windows installer, .deb, tarball.">
+  <meta name="description" content="Light Browser is a ~5 MB native browser for Windows and Linux on the web engine your system already has. Auto-updating ad blocker that skips YouTube ads, tab sleeping, session restore, encrypted sync, smart address bar, import from Chrome, Edge, Firefox and more. Free download: Windows installer, .deb, tarball.">
   <meta name="keywords" content="light browser, lightweight browser, fast windows browser, linux browser, webkitgtk browser, deb browser, ad blocker browser, youtube ad blocker, minimal browser, webview2 browser, low memory browser, private browser, encrypted sync, password manager, free browser download, ბრაუზერი">
   <meta name="author" content="404 Friends">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://lightbrowser.net/">
   <link rel="alternate" hreflang="en" href="https://lightbrowser.net/">
   <link rel="alternate" hreflang="ka" href="https://lightbrowser.net/ka/">
@@ -19,7 +20,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ka_GE">
   <meta property="og:title" content="Light Browser — fast, minimal browser for Windows and Linux">
-  <meta property="og:description" content="~2 MB native browser with an auto-updating ad blocker, YouTube ad skipping, encrypted sync and a smart address bar. Free for Windows 10/11.">
+  <meta property="og:description" content="~5 MB native browser with an auto-updating ad blocker, YouTube ad skipping, encrypted sync and a smart address bar. Free for Windows 10/11.">
   <meta property="og:image" content="https://lightbrowser.net/og-image.png">
   <meta property="og:image:secure_url" content="https://lightbrowser.net/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -28,13 +29,14 @@
   <meta property="og:image:alt" content="Light Browser logo: a white lightning bolt on a blue gradient">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Light Browser — fast, minimal browser for Windows and Linux">
-  <meta name="twitter:description" content="~2 MB native browser with an auto-updating ad blocker, YouTube ad skipping, encrypted sync and a smart address bar.">
+  <meta name="twitter:description" content="~5 MB native browser with an auto-updating ad blocker, YouTube ad skipping, encrypted sync and a smart address bar.">
   <meta name="twitter:image" content="https://lightbrowser.net/og-image.png">
   <meta name="twitter:image:alt" content="Light Browser logo">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo.png">
-  <link rel="stylesheet" href="/style.css?v=7">
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +56,7 @@
         "downloadUrl": "https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe",
         "installUrl": "https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe",
         "releaseNotes": "https://lightbrowser.net/releases/",
-        "fileSize": "2MB",
+        "fileSize": "5MB",
         "inLanguage": ["en", "ka"],
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": true,
@@ -82,11 +84,14 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28"> Light Browser</a>
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="26" height="26"> Light Browser</a>
     <nav>
-      <a href="#features">Features</a>
-      <a href="#security">Security</a>
+      <a href="#speed">Speed</a>
+      <a href="#ads">Ad blocker</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#ai">AI</a>
       <a href="/releases/">Releases</a>
       <a class="lang" href="/ka/" lang="ka" hreflang="ka" title="ქართული">ქარ</a>
       <button id="theme-toggle" class="theme-btn" type="button" title="Switch theme" aria-label="Switch theme">
@@ -96,90 +101,171 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
-      <img class="hero-logo" src="/logo.svg" alt="Light Browser logo" width="88" height="88">
-      <h1>Browse light.<br><span>Block ads. Sync safely.</span></h1>
-      <p class="lead">A ~2 MB native browser for Windows and Linux, on the web engine your system already has: Chromium via WebView2 on Windows, WebKitGTK on Linux.
-        Auto-updating ad blocker with EasyList element hiding that skips YouTube ads, tab sleeping, lazy session restore, end-to-end-encrypted sync, one-click import from other browsers.</p>
+      <p class="eyebrow"><span id="version" class="badge">latest</span> Free and open source · MIT</p>
+      <h1>Browse light.<span>Block ads. Sync safely.</span></h1>
+      <p class="lead">A 5 MB browser for Windows and Linux that runs on the web engine your system already has. Ads are removed before they load, idle tabs go to sleep, and your passwords sync end-to-end encrypted.</p>
+      <div class="hero-cta">
+        <a id="hero-dl" class="btn primary big" href="https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe" data-win="Download for Windows" data-linux="Download for Linux (.deb)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span>Download for Windows</span></a>
+        <a class="btn text" href="#get">Other downloads <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="hero-meta" id="hero-meta">Windows 10 / 11 · 64-bit</p>
+      <figure class="shot">
+        <div class="shot-frame"><img src="/screenshot.jpg" alt="Light Browser showing Wikipedia with the ad blocker counter in the toolbar" width="1400" height="758" loading="eager" fetchpriority="high"></div>
+      </figure>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b id="stat-win">5.2 MB</b><span>Windows installer</span></div>
+        <div class="stat" role="listitem"><b id="stat-linux">370 KB</b><span>Linux package</span></div>
+        <div class="stat" role="listitem"><b>~60 ms</b><span>until the window is ready</span></div>
+        <div class="stat" role="listitem"><b>< 0.5 s</b><span>to the first page</span></div>
+        <div class="stat" role="listitem"><b>~1 µs</b><span>ad check per request</span></div>
+      </div>
+    </section>
 
-      <div class="platforms">
-        <div class="plat">
-          <div class="plat-h"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 11 4.4v7.1H3zm0 13 8 1.1v-7H3zm9 1.2L22 21v-8.4h-10zm0-15.4v7.2h10V3z"/></svg><span>Windows 10 / 11</span></div>
-          <a id="download" class="btn primary" href="https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>Download installer</a>
-          <a id="portable" class="btn ghost small" href="https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser.exe">Portable .exe</a>
-          <p class="plat-meta" id="details">64-bit</p>
-        </div>
-        <div class="plat">
-          <div class="plat-h"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.6 0-4 2-4 4.6 0 1.4-.6 2.3-1.4 3.5C5.4 11.9 4 13.8 4 16c0 .6.1 1.1.3 1.6-.8.4-1.3 1-1.3 1.7 0 1 1.1 1.7 2.5 1.7.9 0 1.7-.3 2.2-.8.9.5 2.1.8 3.3.8h2c1.2 0 2.4-.3 3.3-.8.5.5 1.3.8 2.2.8 1.4 0 2.5-.7 2.5-1.7 0-.7-.5-1.3-1.3-1.7.2-.5.3-1 .3-1.6 0-2.2-1.4-4.1-2.6-5.9C16.6 8.9 16 8 16 6.6 16 4 14.6 2 12 2zm-1.5 4.2c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1zm3 0c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1zM12 9.2c.9 0 2.2.6 2.2 1.1 0 .6-1.3 1.5-2.2 1.5s-2.2-.9-2.2-1.5c0-.5 1.3-1.1 2.2-1.1z"/></svg><span>Linux</span></div>
-          <a id="deb" class="btn primary" href="https://github.com/ddatunashvili/light_browser/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>Download .deb</a>
-          <a id="tgz" class="btn ghost small" href="https://github.com/ddatunashvili/light_browser/releases/latest">Tarball (.tar.gz)</a>
-          <p class="plat-meta" id="linux-details">Ubuntu 24.04+ · Debian 12+ · amd64</p>
+    <section id="speed" class="block">
+      <header class="sh">
+        <p class="kicker">Speed</p>
+        <h2>Small on disk. Quiet in the background.</h2>
+        <p class="intro">No Electron and no bundled engine. Light Browser is a thin C++ shell over WebView2 on Windows and WebKitGTK on Linux, so the heavy part is already on your PC and the system keeps it patched.</p>
+      </header>
+      <div class="bento">
+        <article class="tile wide reveal"><h3>Tab sleeping and deep sleep</h3><p>Background tabs suspend after 30 seconds and unload after 10 minutes idle. Minimize for a few minutes and the whole engine shuts down, leaving a few MB. Anything playing audio or video is left alone: minimize with YouTube or music on and it keeps playing. A page opened in the background holds back its images and autoplay until you look at it, while web apps like Gmail still finish loading in full.</p><ol class="life"><li><b>Active</b><span>rendering</span></li><li><b>Suspended</b><span>after 30 s</span></li><li><b>Unloaded</b><span>after 10 min</span></li><li><b>Engine off</b><span>while minimized</span></li></ol></article>
+        <article class="tile reveal"><p class="big-num">60<small>ms</small></p><h3>Faster from the first click</h3><p>The window is ready in about 60 ms and your first page loads in under half a second, about twice as fast as before. Light Browser opens connections early to the sites you visit most and to your search engine while you type, but only from its own pages, never from websites, and never in private tabs. While minimized it uses almost no CPU.</p></article>
+        <article class="tile reveal"><h3>Tiny native shell</h3><p>~5 MB C++ app. No Electron, no bundled engine. On Windows it renders with Chromium via Microsoft Edge WebView2; on Linux with the system WebKitGTK engine. Same ad blocker, same pages, same settings.</p></article>
+        <article class="tile reveal"><h3>Picks up where you left off</h3><p>Your last session comes back as sleeping placeholders. Only the tab you look at loads, so startup costs one page, not twenty.</p></article>
+        <article class="tile reveal"><h3>No white flash</h3><p>While a page loads or redirects, the empty view stays the browser's own dark grey instead of flashing white. The ⋮ menu and every right-click menu are dark too.</p></article>
+      </div>
+    </section>
+
+    <section id="ads" class="block split">
+      <div class="split-text">
+        <header class="sh">
+          <p class="kicker">Ad blocker</p>
+          <h2>Ads are removed before they load.</h2>
+          <p class="intro">Brave's open-source adblock-rust engine runs the full EasyList syntax next to our own host and URL rules. The filter lists refresh themselves every few hours, no release needed.</p>
+        </header>
+        <div class="list">
+          <article class="item"><h3>Ad blocker that keeps itself current</h3><p>Our own host and URL blocking, now joined by Brave's open-source adblock-rust engine, so the full EasyList syntax works: rules for scripts or images only, wildcards and exceptions that keep sites working. Filter lists refresh automatically, the compiled engine is cached so startup stays instant, and a check takes about a microsecond per request.</p></article>
+          <article class="item"><h3>YouTube, Spotify, Twitch</h3><p>YouTube ads are removed at the source: ad placements are stripped from every player response before the player sees them, so no ad loads and nothing has to be skipped. The "ad blockers are not allowed" dialog is dismissed, and Spotify and Twitch ads play silently. Only ads are ever skipped: the video you opened is never muted, sped up or jumped to the end, so mixes and playlists play through as they should. Turn the <strong>AD</strong> switch off for youtube.com and the player is left entirely alone.</p></article>
         </div>
       </div>
+      <figure class="mock reveal" aria-label="Illustration of the AD menu">
+        <div class="mock-head"><span class="mock-ad">AD</span><span>youtube.com</span></div>
+        <div class="mock-row"><span>Block ads on this site</span><span class="tg on" aria-hidden="true"></span></div>
+        <div class="mock-row"><span>Pop-ups and redirects</span><span class="tg on" aria-hidden="true"></span></div>
+        <div class="mock-row"><span>AdGuard extension<small>optional · about 200 MB</small></span><span class="tg" aria-hidden="true"></span></div>
+        <div class="mock-foot"><span class="dot"></span>Filters refreshed 2 h ago</div>
+      </figure>
+      <div class="list cols3 split-full">
+        <article class="item"><h3>Pop-up and redirect blocker</h3><p>Sites that open another site in a new tab when you click an overlay, or send you elsewhere from a script, can be stopped for one site or everywhere from the <strong>AD</strong> menu. Real links, buttons and forms still work; back, forward and reload are never touched.</p></article>
+        <article class="item"><h3>AdGuard, if you want it</h3><p>The built-in blocker already runs Brave's full EasyList engine, so the open-source AdGuard extension is now optional: one switch in Settings or the AD menu adds it for a little extra coverage. It is off by default because its process uses about 200 MB of memory, and Light Browser stays light without it.</p></article>
+        <article class="item"><h3>Who is on this page</h3><p>A toolbar button counts the third parties on the current page. Click it and the tracker tree pops up right under it: red blocked, green allowed service, grey plain third party.</p></article>
+      </div>
+    </section>
 
-      <p class="meta">
-        <span id="version" class="badge">latest</span>
-        <a href="/releases/">What's new</a>
-      </p>
+    <section id="privacy" class="block">
+      <header class="sh">
+        <p class="kicker">Privacy</p>
+        <h2>Seven levels of privacy, one click apart.</h2>
+        <p class="intro">Pick a level for new tabs or open any single tab in one. Each level includes everything before it.</p>
+      </header>
+      <ol class="ladder reveal">
+          <li style="--i:0"><b>Normal</b><span>Trackers, tracking parameters and CNAME-cloaked trackers blocked.</span></li>
+          <li style="--i:1"><b>Private</b><span>Temporary cookies, storage and cache. No history.</span></li>
+          <li style="--i:2"><b>Shadow</b><span>Every site gets its own sealed environment.</span></li>
+          <li style="--i:3"><b>Mask</b><span>A standard device, so masked users look alike.</span></li>
+          <li style="--i:4"><b>Ghost</b><span>A fresh identity per tab, UTC time zone, relay-only WebRTC.</span></li>
+          <li style="--i:5"><b>Disposable</b><span>Ghost, destroyed the moment the tab closes.</span></li>
+          <li style="--i:6"><b>Ghost Internet</b><span>All of it in one switch.</span></li>
+      </ol>
+      <div class="list cols3">
+        <article class="item"><h3>Shadow and Ghost</h3><p>Shadow gives every site its own isolated environment, so sites cannot see each other. Ghost adds a fresh temporary identity per tab (<code>GHOST #A71F</code>) that vanishes when the tab closes.</p></article>
+        <article class="item"><h3>Mask: one standard device</h3><p>Canvas, WebGL, audio, fonts, screen, CPU, memory, time zone, WebRTC and client hints are standardised, not randomised, so masked users blend in with each other.</p></article>
+        <article class="item"><h3>Privacy dashboard</h3><p>Per site: trackers, cookies and scripts blocked, fingerprint attempts, cleaned tracking URLs, third-party requests, an identity-exposure gauge and a tracker relationship graph. Buttons: Hide me, Erase trail, Destroy identity.</p></article>
+        <article class="item"><h3>Personas</h3><p>Named identities such as Work, Personal or Anonymous, each with its own cookies, storage, history and permissions, running side by side.</p></article>
+        <article class="item"><h3>Hide my IP: Tor built in</h3><p>One click downloads Tor from torproject.org and routes every tab through it. New circuit on demand, status in the toolbar. Anonymous, free, volunteer-run; slower, and some sites block it.</p></article>
+        <article class="item"><h3>Free proxy pool</h3><p>Public proxy lists are fetched, health-checked and rotated automatically; the fastest ones win. Marked untrusted on purpose: strangers run them, so use it for casual browsing, never for logins. Or enter your own proxy.</p></article>
+      </div>
+    </section>
 
-      <figure class="shot">
-        <img src="/screenshot.jpg" alt="Light Browser showing Wikipedia with the ad blocker counter in the toolbar" width="1400" height="758" loading="eager">
+    <section id="sync" class="block split rev">
+      <div class="split-text">
+        <header class="sh">
+          <p class="kicker">Your stuff</p>
+          <h2>Bring everything. Lose nothing.</h2>
+          <p class="intro">Import from the browser you use now, then let sync carry passwords, bookmarks, settings and extensions to your other PCs. It is encrypted with your passphrase before it leaves the machine.</p>
+        </header>
+        <div class="list">
+          <article class="item"><h3>Encrypted sync, automatic</h3><p>Sign in on a new PC and everything is there: passwords, autofill, bookmarks, settings and your Chrome Web Store extensions. Changes flow between devices on their own every couple of minutes. Encrypted on your PC with your passphrase; the server only ever sees ciphertext.</p></article>
+          <article class="item"><h3>Password manager</h3><p>Saved logins in one place: search, sort, select and delete in bulk, edit in place, spot duplicates, copy, and generate strong passwords. Imports keep every login, even two for the same site. Autofill signs you in, and names, addresses and e-mails have their own Autofill page. With several accounts saved for one site it fills the one you last signed in with, and offers the rest in a list rather than guessing. The list works on strict sign-in pages too, Google included, and on the ones that ask for your address first it appears on the e-mail field.</p></article>
+        </div>
+      </div>
+      <figure class="spec reveal">
+        <p class="spec-l">Imports from</p>
+        <ul class="chips"><li>Chrome</li><li>Edge</li><li>Brave</li><li>Opera</li><li>Opera GX</li><li>Vivaldi</li><li>Yandex</li><li>Firefox</li></ul>
+        <p class="spec-l">Sync encryption</p>
+        <p class="spec-v">AES-256-GCM<br>PBKDF2-SHA256 · 210,000 rounds<br>server sees ciphertext only</p>
+      </figure>
+      <div class="list cols3 split-full">
+        <article class="item"><h3>Import everything</h3><p>Bookmarks, history, saved logins and autofill from Chrome, Edge, Brave, Opera and Opera GX, Vivaldi, Yandex and Firefox, including their Beta and Developer installs. Firefox passwords decrypt through its own key store.</p></article>
+        <article class="item"><h3>Save passwords the right way</h3><p>After a sign-in that worked, a small bar offers to save or update the login. Nothing is stored until you say so, and "never for this site" is remembered.</p></article>
+        <article class="item"><h3>Extensions and the Chrome Web Store</h3><p>Open any extension on the Chrome Web Store and click <strong>Add to Light Browser</strong>: it is downloaded from Google and installed after you confirm. Extensions also load from a folder, a <code>.zip</code> or a <code>.crx</code>. Each one shows its live CPU and memory, colored green, amber or red, on the Extensions and Resources pages, so a heavy extension cannot hide.</p></article>
+      </div>
+    </section>
+
+    <section id="ai" class="block split">
+      <div class="split-text">
+        <header class="sh">
+          <p class="kicker">AI connection</p>
+          <h2>Let an agent drive your tabs.</h2>
+          <p class="intro">Connect Claude or another agent through a local endpoint with a one-time key. It opens pages, reads them, clicks and types, and saves what it worked out as flows it can replay in one command.</p>
+        </header>
+        <div class="list"><article class="item"><h3>AI Connection</h3><p>Let an AI agent such as Claude drive your tabs. Click <strong>AI</strong> in the toolbar, then <strong>Connect</strong>, and paste the short prompt. The agent gets a tiny command-line tool to open pages, read them, click, type and take screenshots. It can save what it worked out as a named, reusable flow per site, remember elements by label, scrape lists across pages into CSV, and run the same job over many pages in parallel tabs, so repeat tasks take one command and very few tokens. You can record flows yourself with the Record button. Only this PC can connect, the key changes every time, and private tabs stay invisible to it.</p></article></div>
+      </div>
+      <figure class="term reveal">
+        <div class="term-bar"><i></i><i></i><i></i><span>lbai</span></div>
+        <pre><code><span class="pr">&gt;</span> node lbai.mjs help
+<span class="cmds"><span>tabs</span> <span>open</span> <span>navigate</span> <span>snapshot</span> <span>click</span> <span>type</span> <span>select</span> <span>read</span> <span>extract</span> <span>flow</span> <span>map</span> <span>parallel</span> <span>screenshot</span> <span>eval</span></span></code></pre>
+        <figcaption>127.0.0.1 only · new key every time · private tabs stay invisible</figcaption>
       </figure>
     </section>
 
-    <section id="features" class="features">
-      <h2>Why it's fast</h2>
-      <div class="grid">
-        <article><h3>Tiny native shell</h3><p>~5 MB C++ app. No Electron, no bundled engine. On Windows it renders with Chromium via Microsoft Edge WebView2; on Linux with the system WebKitGTK engine. Same ad blocker, same pages, same settings.</p></article>
-        <article><h3>Linux too</h3><p>A native GTK4 + libadwaita build, 800 KB. Install the <code>.deb</code> on Ubuntu or Debian, or unpack the tarball. Sync and passwords are still Windows-only for now.</p></article>
-        <article><h3>Ad blocker that keeps itself current</h3><p>Our own host and URL blocking, now joined by Brave's open-source adblock-rust engine, so the full EasyList syntax works: rules for scripts or images only, wildcards and exceptions that keep sites working. Filter lists refresh automatically, the compiled engine is cached so startup stays instant, and a check takes about a microsecond per request.</p></article>
-        <article><h3>AdGuard, if you want it</h3><p>The built-in blocker already runs Brave's full EasyList engine, so the open-source AdGuard extension is now optional: one switch in Settings or the AD menu adds it for a little extra coverage. It is off by default because its process uses about 200 MB of memory, and Light Browser stays light without it.</p></article>
-        <article><h3>Pop-up and redirect blocker</h3><p>Sites that open another site in a new tab when you click an overlay, or send you elsewhere from a script, can be stopped for one site or everywhere from the <strong>AD</strong> menu. Real links, buttons and forms still work; back, forward and reload are never touched.</p></article>
-        <article><h3>YouTube, Spotify, Twitch</h3><p>YouTube ads are removed at the source: ad placements are stripped from every player response before the player sees them, so no ad loads and nothing has to be skipped. The "ad blockers are not allowed" dialog is dismissed, and Spotify and Twitch ads play silently. Only ads are ever skipped: the video you opened is never muted, sped up or jumped to the end, so mixes and playlists play through as they should. Turn the <strong>AD</strong> switch off for youtube.com and the player is left entirely alone.</p></article>
-        <article><h3>The address finishes itself</h3><p>Type <code>you</code> and the bar completes it to <code>youtube.com</code>, with the guessed part selected: Enter goes straight there, the next key replaces it, Backspace removes it. Completions come from the sites you actually open — history, bookmarks, this session — and from the shared pool, never from the middle of an address and never while you are deleting.</p></article>
-        <article><h3>Smart address bar</h3><p>Ranked suggestions from your bookmarks and history, plus popular sites and pages other Light Browser users visit, grouped by kind: video, music, dev, news and more. Click or arrow-select.</p></article>
-        <article><h3>Tab sleeping and deep sleep</h3><p>Background tabs suspend after 30 seconds and unload after 10 minutes idle. Minimize for a few minutes and the whole engine shuts down, leaving a few MB. Anything playing audio or video is left alone: minimize with YouTube or music on and it keeps playing. A page opened in the background holds back its images and autoplay until you look at it, while web apps like Gmail still finish loading in full.</p></article>
-        <article><h3>Faster from the first click</h3><p>The window is ready in about 60 ms and your first page loads in under half a second, about twice as fast as before. Light Browser opens connections early to the sites you visit most and to your search engine while you type, but only from its own pages, never from websites, and never in private tabs. While minimized it uses almost no CPU.</p></article>
-        <article><h3>No white flash</h3><p>While a page loads or redirects, the empty view stays the browser's own dark grey instead of flashing white. The ⋮ menu and every right-click menu are dark too.</p></article>
-        <article><h3>Engine switches</h3><p>Settings has an Engine section that tunes the Chromium engine underneath. The recommended switches are on out of the box: GPU rasterization, zero-copy, parallel downloads, no hyperlink pings and no Privacy Sandbox ad APIs. Instant scrolling, HTTP/3 off, hardware video decoding off, autoplay blocking and strict WebRTC are there when you want them, and advanced users can add their own Chromium flags. Changes apply after one click on Restart.</p></article>
-        <article><h3>Import everything</h3><p>Bookmarks, history, saved logins and autofill from Chrome, Edge, Brave, Opera and Opera GX, Vivaldi, Yandex and Firefox, including their Beta and Developer installs. Firefox passwords decrypt through its own key store.</p></article>
-        <article><h3>Encrypted sync, automatic</h3><p>Sign in on a new PC and everything is there: passwords, autofill, bookmarks, settings and your Chrome Web Store extensions. Changes flow between devices on their own every couple of minutes. Encrypted on your PC with your passphrase; the server only ever sees ciphertext.</p></article>
-        <article><h3>Password manager</h3><p>Saved logins in one place: search, sort, select and delete in bulk, edit in place, spot duplicates, copy, and generate strong passwords. Imports keep every login, even two for the same site. Autofill signs you in, and names, addresses and e-mails have their own Autofill page. With several accounts saved for one site it fills the one you last signed in with, and offers the rest in a list rather than guessing. The list works on strict sign-in pages too, Google included, and on the ones that ask for your address first it appears on the e-mail field.</p></article>
-        <article><h3>Downloads with speed and time left</h3><p>The Downloads page shows the current speed and the time remaining for every running download. A download started from a blank tab keeps going after that tab is gone.</p></article>
-        <article><h3>Tabs that show more</h3><p>Every tab carries its site icon, the close button only appears on the active or hovered tab and lights up before you click it, and dropping selected text or a link onto the tab strip opens it in a new tab. The strip stays at the top until you ask for the side list: turn it on in Settings, always or from a tab count you pick. A middle-click or Ctrl+click opens the link behind the page you are reading instead of jumping to it. Dragging a tab carries it with the pointer; pulled out of the strip it becomes a floating tab you can drop into a window of its own.</p></article>
-        <article><h3>Resource monitor</h3><p>See live CPU, memory, GPU and GPU-memory use with a per-process breakdown, and cap memory so background tabs suspend when you go over.</p></article>
-        <article><h3>Dark mode for every website</h3><p>One switch in the ⋮ menu, or on the Settings page, and sites that have no dark theme of their own are darkened as they are drawn — images and video keep their real colours. Sites that do have one simply get it. Every open tab changes at once, with no reload and no restart.</p></article>
-        <article><h3>Dark throughout</h3><p>Light Browser is dark everywhere: the window and title bar, every menu, and its own pages such as Settings, History and Downloads. Websites are told you prefer dark, so sites with a dark theme use it.</p></article>
-        <article><h3>Developer ready</h3><p>Full Chromium DevTools with <kbd>F12</kbd> or right-click → Inspect. Google search straight from the address bar. Cloudflare DNS over HTTPS by default.</p></article>
-        <article><h3>Responsive view</h3><p>The phone button next to <code>{ }</code> opens a device toolbar like the one in Chrome's DevTools: pick iPhone, Pixel, Galaxy, iPad or a laptop, or choose Responsive and type any width × height. The page is shown at that size, centred and scaled to fit, with touch input and a rotate button.</p></article>
-        <article><h3>Privacy Engine: seven levels</h3><p>Normal, Private, Shadow, Mask, Ghost, Disposable, Ghost Internet. Pick a level for new tabs or open any tab in one. Incognito hides your history; Ghost hides your browser identity.</p></article>
-        <article><h3>Shadow and Ghost</h3><p>Shadow gives every site its own isolated environment, so sites cannot see each other. Ghost adds a fresh temporary identity per tab (<code>GHOST #A71F</code>) that vanishes when the tab closes.</p></article>
-        <article><h3>Mask: one standard device</h3><p>Canvas, WebGL, audio, fonts, screen, CPU, memory, time zone, WebRTC and client hints are standardised, not randomised, so masked users blend in with each other.</p></article>
-        <article><h3>Privacy dashboard</h3><p>Per site: trackers, cookies and scripts blocked, fingerprint attempts, cleaned tracking URLs, third-party requests, an identity-exposure gauge and a tracker relationship graph. Buttons: Hide me, Erase trail, Destroy identity.</p></article>
-        <article><h3>Personas</h3><p>Named identities such as Work, Personal or Anonymous, each with its own cookies, storage, history and permissions, running side by side.</p></article>
-        <article><h3>Hide my IP: Tor built in</h3><p>One click downloads Tor from torproject.org and routes every tab through it. New circuit on demand, status in the toolbar. Anonymous, free, volunteer-run; slower, and some sites block it.</p></article>
-        <article><h3>Free proxy pool</h3><p>Public proxy lists are fetched, health-checked and rotated automatically; the fastest ones win. Marked untrusted on purpose: strangers run them, so use it for casual browsing, never for logins. Or enter your own proxy.</p></article>
-        <article><h3>Move tabs around</h3><p>Drag tabs to reorder them, or pull one out of the strip to give it its own window. Every privacy level has a color, shown as a small badge on the tab. And however full the strip gets, the dotted grip next to the minimize button always moves the window: drag it anywhere, or double-click it to maximize.</p></article>
-        <article><h3>Extensions and the Chrome Web Store</h3><p>Open any extension on the Chrome Web Store and click <strong>Add to Light Browser</strong>: it is downloaded from Google and installed after you confirm. Extensions also load from a folder, a <code>.zip</code> or a <code>.crx</code>. Each one shows its live CPU and memory, colored green, amber or red, on the Extensions and Resources pages, so a heavy extension cannot hide.</p></article>
-        <article><h3>Extensions in Private tabs</h3><p>AdGuard, Google Translate and your other extensions now work in Private and Shadow tabs too. Those tabs run on a temporary profile that is wiped when they close. Choose per extension, or switch it off in Settings; Mask and Ghost tabs never load extensions.</p></article>
-        <article><h3>AI Connection</h3><p>Let an AI agent such as Claude drive your tabs. Click <strong>AI</strong> in the toolbar, then <strong>Connect</strong>, and paste the short prompt. The agent gets a tiny command-line tool to open pages, read them, click, type and take screenshots. It can save what it worked out as a named, reusable flow per site, remember elements by label, scrape lists across pages into CSV, and run the same job over many pages in parallel tabs, so repeat tasks take one command and very few tokens. You can record flows yourself with the Record button. Only this PC can connect, the key changes every time, and private tabs stay invisible to it.</p></article>
-        <article><h3>Save passwords the right way</h3><p>After a sign-in that worked, a small bar offers to save or update the login. Nothing is stored until you say so, and "never for this site" is remembered.</p></article>
-        <article><h3>Who is on this page</h3><p>A toolbar button counts the third parties on the current page. Click it and the tracker tree pops up right under it: red blocked, green allowed service, grey plain third party.</p></article>
-        <article><h3>Search from the page</h3><p>Select any text and right-click to search Google for it. Right-click an image to search it with Google Lens. Both open in a new tab.</p></article>
-        <article><h3>Tabs that stay out of your way</h3><p>Pin tabs, color them into groups, and with ten or more tabs the strip turns into a vertical list. Hover a tab to see its RAM; a red dot marks heavy tabs and one click frees them.</p></article>
-        <article><h3>Picks up where you left off</h3><p>Your last session comes back as sleeping placeholders. Only the tab you look at loads, so startup costs one page, not twenty.</p></article>
-        <article><h3>Search your way</h3><p>Google, Bing, DuckDuckGo, Brave, Yandex, Ecosia or your own engine. Keywords jump straight to a site: <kbd>yt lofi</kbd>, <kbd>w rust</kbd>, <kbd>gh webview2</kbd>.</p></article>
-        <article><h3>Find, download, permissions</h3><p>Find in page with a live match count, a download manager with pause and resume, and site permissions you decide once and can revoke in Settings.</p></article>
-        <article><h3>Settings page and first-run wizard</h3><p>Every option on one page (<kbd>Ctrl</kbd>+<kbd>,</kbd>), with memory and engine settings already tuned: the RAM limit starts at 40% of your PC's memory. A three-step welcome confirms that limit, picks a search engine and imports from your old browser.</p></article>
-        <article><h3>Survives crashes</h3><p>A dead page shows a reload button instead of a blank tab, a hung one is marked, and if the engine itself dies the browser rebuilds it and reloads your tab.</p></article>
-        <article><h3>You stay signed in</h3><p>Closing the browser, letting it sleep, a Windows shutdown, an engine crash and an update all wait for the engine to finish writing its profile before the process goes away, so cookies and sign-ins are never left half-written. Clearing every site's data is still one item in the menu &mdash; it just asks first now.</p></article>
-        <article><h3>Auto-update, in the background</h3><p>Checked hourly. A new version downloads and verifies itself quietly and installs when you are idle or close the browser. See the <a href="/releases/">release history</a>.</p></article>
+    <section id="features" class="block">
+      <header class="sh">
+        <p class="kicker">Everything else</p>
+        <h2>The details add up.</h2>
+      </header>
+      <div class="list cols3 dense">
+        <article class="item"><h3>The address finishes itself</h3><p>Type <code>you</code> and the bar completes it to <code>youtube.com</code>, with the guessed part selected: Enter goes straight there, the next key replaces it, Backspace removes it. Completions come from the sites you actually open — history, bookmarks, this session — and from the shared pool, never from the middle of an address and never while you are deleting.</p></article>
+        <article class="item"><h3>Smart address bar</h3><p>Ranked suggestions from your bookmarks and history, plus popular sites and pages other Light Browser users visit, grouped by kind: video, music, dev, news and more. Click or arrow-select.</p></article>
+        <article class="item"><h3>Tabs that show more</h3><p>Every tab carries its site icon, the close button only appears on the active or hovered tab and lights up before you click it, and dropping selected text or a link onto the tab strip opens it in a new tab. The strip stays at the top until you ask for the side list: turn it on in Settings, always or from a tab count you pick. A middle-click or Ctrl+click opens the link behind the page you are reading instead of jumping to it. Dragging a tab carries it with the pointer; pulled out of the strip it becomes a floating tab you can drop into a window of its own.</p></article>
+        <article class="item"><h3>Tabs that stay out of your way</h3><p>Pin tabs, color them into groups, and with ten or more tabs the strip turns into a vertical list. Hover a tab to see its RAM; a red dot marks heavy tabs and one click frees them.</p></article>
+        <article class="item"><h3>Move tabs around</h3><p>Drag tabs to reorder them, or pull one out of the strip to give it its own window. Every privacy level has a color, shown as a small badge on the tab. And however full the strip gets, the dotted grip next to the minimize button always moves the window: drag it anywhere, or double-click it to maximize.</p></article>
+        <article class="item"><h3>Dark mode for every website</h3><p>One switch in the ⋮ menu, or on the Settings page, and sites that have no dark theme of their own are darkened as they are drawn — images and video keep their real colours. Sites that do have one simply get it. Every open tab changes at once, with no reload and no restart.</p></article>
+        <article class="item"><h3>Dark throughout</h3><p>Light Browser is dark everywhere: the window and title bar, every menu, and its own pages such as Settings, History and Downloads. Websites are told you prefer dark, so sites with a dark theme use it.</p></article>
+        <article class="item"><h3>Downloads with speed and time left</h3><p>The Downloads page shows the current speed and the time remaining for every running download. A download started from a blank tab keeps going after that tab is gone.</p></article>
+        <article class="item"><h3>Search from the page</h3><p>Select any text and right-click to search Google for it. Right-click an image to search it with Google Lens. Both open in a new tab.</p></article>
+        <article class="item"><h3>Search your way</h3><p>Google, Bing, DuckDuckGo, Brave, Yandex, Ecosia or your own engine. Keywords jump straight to a site: <kbd>yt lofi</kbd>, <kbd>w rust</kbd>, <kbd>gh webview2</kbd>.</p></article>
+        <article class="item"><h3>Find, download, permissions</h3><p>Find in page with a live match count, a download manager with pause and resume, and site permissions you decide once and can revoke in Settings.</p></article>
+        <article class="item"><h3>Settings page and first-run wizard</h3><p>Every option on one page (<kbd>Ctrl</kbd>+<kbd>,</kbd>), with memory and engine settings already tuned: the RAM limit starts at 40% of your PC's memory. A three-step welcome confirms that limit, picks a search engine and imports from your old browser.</p></article>
+        <article class="item"><h3>Survives crashes</h3><p>A dead page shows a reload button instead of a blank tab, a hung one is marked, and if the engine itself dies the browser rebuilds it and reloads your tab.</p></article>
+        <article class="item"><h3>You stay signed in</h3><p>Closing the browser, letting it sleep, a Windows shutdown, an engine crash and an update all wait for the engine to finish writing its profile before the process goes away, so cookies and sign-ins are never left half-written. Clearing every site's data is still one item in the menu &mdash; it just asks first now.</p></article>
+        <article class="item"><h3>Auto-update, in the background</h3><p>Checked hourly. A new version downloads and verifies itself quietly and installs when you are idle or close the browser. See the <a href="/releases/">release history</a>.</p></article>
+        <article class="item"><h3>Developer ready</h3><p>Full Chromium DevTools with <kbd>F12</kbd> or right-click → Inspect. Google search straight from the address bar. Cloudflare DNS over HTTPS by default.</p></article>
+        <article class="item"><h3>Responsive view</h3><p>The phone button next to <code>{ }</code> opens a device toolbar like the one in Chrome's DevTools: pick iPhone, Pixel, Galaxy, iPad or a laptop, or choose Responsive and type any width × height. The page is shown at that size, centred and scaled to fit, with touch input and a rotate button.</p></article>
+        <article class="item"><h3>Linux too</h3><p>A native GTK4 + libadwaita build, 800 KB. Install the <code>.deb</code> on Ubuntu or Debian, or unpack the tarball. Sync and passwords are still Windows-only for now.</p></article>
+        <article class="item"><h3>Engine switches</h3><p>Settings has an Engine section that tunes the Chromium engine underneath. The recommended switches are on out of the box: GPU rasterization, zero-copy, parallel downloads, no hyperlink pings and no Privacy Sandbox ad APIs. Instant scrolling, HTTP/3 off, hardware video decoding off, autoplay blocking and strict WebRTC are there when you want them, and advanced users can add their own Chromium flags. Changes apply after one click on Restart.</p></article>
+        <article class="item"><h3>Resource monitor</h3><p>See live CPU, memory, GPU and GPU-memory use with a per-process breakdown, and cap memory so background tabs suspend when you go over.</p></article>
+        <article class="item"><h3>Extensions in Private tabs</h3><p>AdGuard, Google Translate and your other extensions now work in Private and Shadow tabs too. Those tabs run on a temporary profile that is wiped when they close. Choose per extension, or switch it off in Settings; Mask and Ghost tabs never load extensions.</p></article>
       </div>
     </section>
 
-    <section id="security" class="security">
-      <h2>Security and privacy</h2>
+    <section id="security" class="block security">
+      <header class="sh">
+        <p class="kicker">Security</p>
+        <h2>Security and privacy, in writing</h2>
+      </header>
       <ul>
         <li><b>Tracker protection on every level.</b> Ad, analytics, social, crypto-mining and fingerprinting hosts are blocked from EasyList, EasyPrivacy, Fanboy's social, NoCoin and hosts lists refreshed daily. Third-party cookies never go to trackers, referrers are trimmed to the origin across sites, tracking parameters like <code>utm_</code>, <code>fbclid</code> and <code>gclid</code> are removed, and CNAME-cloaked trackers are caught through DNS over HTTPS.</li>
         <li><b>Auto-update.</b> The browser checks GitHub Releases on startup and every hour. A new version is downloaded and SHA-256-verified in the background, then installed when you are idle or when the browser closes.</li>
@@ -194,20 +280,50 @@
 Get-Content LightBrowser-Setup.exe.sha256</code></pre>
     </section>
 
-    <section class="shortcuts">
-      <h2>Shortcuts</h2>
-      <table>
-        <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd> / <kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>New tab / close tab</td></tr>
-        <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Address bar</td></tr>
-        <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Reopen closed tab</td></tr>
-        <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Bookmark page (or the star in the address bar)</td></tr>
-        <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Password manager</td></tr>
-        <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Resource monitor</td></tr>
-        <tr><td><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd></td><td>Zoom in / out / reset</td></tr>
-        <tr><td><kbd>F12</kbd></td><td>Inspect (DevTools)</td></tr>
-        <tr><td><kbd>F11</kbd></td><td>Fullscreen</td></tr>
-        <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Clear cache</td></tr>
-      </table>
+    <section class="block faq">
+      <header class="sh"><h2>Questions people ask</h2></header>
+      <div class="qas">
+        <div class="qa"><h3>Is it just Chromium?</h3><p>On Windows the pages are drawn by Microsoft Edge WebView2, which is Chromium and ships with Windows 10 and 11. Light Browser is the window, tabs, ad blocker, privacy engine, sync and everything else around it. On Linux it uses the system WebKitGTK.</p></div>
+        <div class="qa"><h3>Why is it so small?</h3><p>Because the engine is not inside the download. The installer carries the browser itself, about 5 MB on Windows and under 400 KB on Linux.</p></div>
+        <div class="qa"><h3>What leaves my PC?</h3><p>Synced data, encrypted with your passphrase first. If you leave shared suggestions on, the domain of a site and its meta keywords, never addresses, titles or history. Turn it off in Settings.</p></div>
+        <div class="qa"><h3>What can the AI connection see?</h3><p>Only what you connect it to, on this PC. Every session uses a new key, web pages cannot reach the endpoint, and private-family tabs and lb:// pages are never exposed.</p></div>
+      </div>
+    </section>
+
+    <section class="block shortcuts">
+      <header class="sh"><h2>Shortcuts</h2></header>
+      <div class="keys">
+        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>T</kbd> / <kbd>Ctrl</kbd>+<kbd>W</kbd></span><span>New tab / close tab</span></div>
+        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>L</kbd></span><span>Address bar</span></div>
+        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span><span>Reopen closed tab</span></div>
+        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>D</kbd></span><span>Bookmark page (or the star in the address bar)</span></div>
+        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span><span>Password manager</span></div>
+        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></span><span>Resource monitor</span></div>
+        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd></span><span>Zoom in / out / reset</span></div>
+        <div class="key"><span><kbd>F12</kbd></span><span>Inspect (DevTools)</span></div>
+        <div class="key"><span><kbd>F11</kbd></span><span>Fullscreen</span></div>
+        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></span><span>Clear cache</span></div>
+      </div>
+    </section>
+
+    <section id="get" class="get">
+      <h2>Get Light Browser</h2>
+      <p class="intro">Free, open source, and it keeps itself up to date.</p>
+      <div class="platforms">
+        <div class="plat">
+          <div class="plat-h"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 11 4.4v7.1H3zm0 13 8 1.1v-7H3zm9 1.2L22 21v-8.4h-10zm0-15.4v7.2h10V3z"/></svg><span>Windows 10 / 11</span></div>
+          <a id="download" class="btn primary" href="https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>Download installer</a>
+          <a id="portable" class="btn ghost small" href="https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser.exe">Portable .exe</a>
+          <p class="plat-meta" id="details">64-bit</p>
+        </div>
+        <div class="plat">
+          <div class="plat-h"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.6 0-4 2-4 4.6 0 1.4-.6 2.3-1.4 3.5C5.4 11.9 4 13.8 4 16c0 .6.1 1.1.3 1.6-.8.4-1.3 1-1.3 1.7 0 1 1.1 1.7 2.5 1.7.9 0 1.7-.3 2.2-.8.9.5 2.1.8 3.3.8h2c1.2 0 2.4-.3 3.3-.8.5.5 1.3.8 2.2.8 1.4 0 2.5-.7 2.5-1.7 0-.7-.5-1.3-1.3-1.7.2-.5.3-1 .3-1.6 0-2.2-1.4-4.1-2.6-5.9C16.6 8.9 16 8 16 6.6 16 4 14.6 2 12 2zm-1.5 4.2c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1zm3 0c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1zM12 9.2c.9 0 2.2.6 2.2 1.1 0 .6-1.3 1.5-2.2 1.5s-2.2-.9-2.2-1.5c0-.5 1.3-1.1 2.2-1.1z"/></svg><span>Linux</span></div>
+          <a id="deb" class="btn primary" href="https://github.com/ddatunashvili/light_browser/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>Download .deb</a>
+          <a id="tgz" class="btn ghost small" href="https://github.com/ddatunashvili/light_browser/releases/latest">Tarball (.tar.gz)</a>
+          <p class="plat-meta" id="linux-details">Ubuntu 24.04+ · Debian 12+ · amd64</p>
+        </div>
+      </div>
+      <p class="meta"><a href="/releases/">What's new →</a></p>
     </section>
   </main>
 
@@ -220,6 +336,6 @@ Get-Content LightBrowser-Setup.exe.sha256</code></pre>
     <p id="release-notes-link" hidden><a href="/releases/">Release notes</a></p>
   </footer>
 
-  <script src="/app.js?v=7"></script>
+  <script src="/app.js?v=8"></script>
 </body>
 </html>

@@ -34,6 +34,15 @@
   var CACHE_TTL = 15 * 60 * 1000; // 15 min: stays well under GitHub's unauthenticated rate limit
 
   var $ = function (id) { return document.getElementById(id); };
+  var IS_LINUX = /Linux/i.test(navigator.platform || navigator.userAgent) && !/Android/i.test(navigator.userAgent);
+  function heroForOs() {
+    var hero = $('hero-dl');
+    if (!hero || !IS_LINUX) return;
+    hero.href = 'https://github.com/ddatunashvili/light_browser/releases/latest';
+    var label = hero.querySelector('span');
+    if (label && hero.dataset.linux) label.textContent = hero.dataset.linux;
+    if ($('hero-meta')) $('hero-meta').textContent = 'Ubuntu 24.04+ · Debian 12+ · amd64';
+  }
   var lang = (document.documentElement.lang || 'en').slice(0, 2);
   var T = lang === 'ka' ? { released: 'გამოვიდა', latest: 'უახლესი ვერსია', locale: 'ka-GE' }
                         : { released: 'released', latest: 'latest release', locale: 'en-US' };
@@ -68,6 +77,7 @@
     if (setup && setup.size) parts.push(fmtSize(setup.size));
     if (rel.published_at) parts.push(T.released + ' ' + fmtDate(rel.published_at));
     if ($('details')) $('details').textContent = parts.join(' · ');
+    if (setup && setup.size && $('stat-win')) $('stat-win').textContent = fmtSize(setup.size);
 
     if (setup && setup.browser_download_url && $('download')) {
       $('download').href = setup.browser_download_url;
@@ -81,6 +91,21 @@
     if ($('linux-details')) {
       if (deb || tgz) $('linux-details').textContent = 'Ubuntu 24.04+ · Debian 12+ · amd64' + (deb && deb.size ? ' · ' + fmtSize(deb.size) : '');
       else $('linux-details').textContent = 'Linux build coming with the next release';
+    }
+    if (deb && deb.size && $('stat-linux')) $('stat-linux').textContent = fmtSize(deb.size);
+
+    // Hero button: one download for the visitor's OS, with size and version underneath.
+    var hero = $('hero-dl');
+    if (hero) {
+      var asset = IS_LINUX ? deb : setup;
+      if (asset && asset.browser_download_url) {
+        hero.href = asset.browser_download_url;
+        hero.setAttribute('download', asset.name);
+      }
+      var hm = [IS_LINUX ? 'Ubuntu 24.04+ · Debian 12+ · amd64' : 'Windows 10 / 11 · 64-bit'];
+      if (asset && asset.size) hm.push(fmtSize(asset.size));
+      hm.push('v' + ver);
+      if ($('hero-meta')) $('hero-meta').textContent = hm.join(' · ');
     }
     if (sum && sum.browser_download_url && $('checksum')) {
       $('checksum').href = sum.browser_download_url;
@@ -122,6 +147,44 @@
       });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
-  else load();
+  function start() { heroForOs(); load(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+
+// Page motion: header hairline once scrolled, screenshot flattens as it comes up,
+// sections fade in once. All of it is skipped with prefers-reduced-motion.
+(function () {
+  var root = document.documentElement;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function init() {
+    var top = document.querySelector('.top');
+    var frame = document.querySelector('.shot-frame');
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var y = window.scrollY;
+        if (top) top.classList.toggle('scrolled', y > 8);
+        if (frame && !reduced) frame.style.setProperty('--tilt', Math.max(0, 8 - y / 40).toFixed(2) + 'deg');
+      });
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (reduced || !('IntersectionObserver' in window)) return;
+    root.classList.add('js');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      // anything already on screen shows at once instead of blinking out and back
+      if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in');
+      io.observe(el);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
