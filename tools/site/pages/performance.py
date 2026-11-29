@@ -88,8 +88,10 @@ def perf_extra(lang):
         out.append(f'      <div class="shots2">\n{figs}\n      </div>')
     tables = d.get("site_tables") or []
     for t in tables:
-        th = "".join(f'<th{" class=\"num\"" if i else ""}>{c}</th>' for i, c in enumerate(t.get("cols_" + lang, t.get("cols_en", []))))
-        rows = "".join("<tr" + (' class="total"' if r.get("total") else "") + ">" + "".join(f'<td{" class=\"num\"" if i else ""}>{v}</td>' for i, v in enumerate(r["cells"])) + "</tr>" for r in t["rows"])
+        th = "".join(f'<th>{c}</th>' for c in t.get("cols_" + lang, t.get("cols_en", [])))
+        import re as _re
+        isnum = lambda v: bool(_re.fullmatch(r"[\d.,\s%]+(MB|GB|KB|ms|მწმ|s|წმ)?", str(v).strip()))
+        rows = "".join("<tr" + (' class="total"' if r.get("total") else "") + ">" + "".join(f'<td{" class=\"num\"" if i and isnum(v) else ""}>{v}</td>' for i, v in enumerate(r.get("cells_ka", r["cells"]) if lang == "ka" else r["cells"])) + "</tr>" for r in t["rows"])
         out.append(f'      <h3 class="tbl-h">{t.get("title_" + lang, t.get("title_en", ""))}</h3>\n      <div class="tbl-wrap"><table class="data"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>\n      <p class="tbl-cap">{t.get("cap_" + lang, t.get("cap_en", ""))}</p>')
     return "\n".join(out)
 

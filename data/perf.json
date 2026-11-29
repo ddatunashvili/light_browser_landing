@@ -1,0 +1,2427 @@
+{
+  "title": "Light Browser performance evidence",
+  "date": "2026-11-30",
+  "machine": {
+    "cpu": "Intel Core i7-10700K @ 3.80 GHz (8 cores / 16 threads)",
+    "ramGB": 32,
+    "gpu": "NVIDIA GeForce RTX 3060 Ti (+ Intel UHD 630)",
+    "os": "Windows 11 Pro 26H2, build 26300.9974",
+    "node": "v22.22.3",
+    "note": "Ordinary desktop; the owner's other apps kept running, no other benchmark or build ran at the same time"
+  },
+  "versions": {
+    "lightBrowser": "1.18.0",
+    "webView2Runtime": "158.0.4370.45",
+    "chrome": "158.0.8127.88",
+    "edge": "158.0.4370.45"
+  },
+  "pages": [
+    "https://en.wikipedia.org/wiki/Web_browser",
+    "https://github.com/microsoft/vscode",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    "https://www.bbc.com/",
+    "https://www.youtube.com/",
+    "https://www.reddit.com/",
+    "https://www.nytimes.com/",
+    "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array",
+    "https://www.amazon.com/",
+    "https://www.cnn.com/"
+  ],
+  "browsers": {
+    "lb": {
+      "name": "Light Browser",
+      "version": "1.18.0",
+      "coldStartMs": {
+        "median": 166,
+        "runs": [
+          165,
+          181,
+          166
+        ],
+        "source": "bench/results.json (2026-11-29), launch to main window visible"
+      },
+      "memoryByTabs": {
+        "tabs1": {
+          "medianPwsMB": 153.8,
+          "runs": [
+            152.9,
+            154.4,
+            153.8
+          ],
+          "processes": 7
+        },
+        "tabs5": {
+          "medianPwsMB": 402.9,
+          "runs": [
+            410.2,
+            332.8,
+            402.9
+          ],
+          "processes": 12
+        },
+        "tabs10": {
+          "medianPwsMB": 630.8,
+          "runs": [
+            630.8,
+            578.5,
+            642
+          ],
+          "processes": 22,
+          "medianPrivateBytesMB": 1609
+        },
+        "perAdditionalTabMB": {
+          "median": 52.7,
+          "runs": [
+            52.7,
+            47.2,
+            54
+          ],
+          "method": "least-squares slope of private working set over 1, 5 and 10 tabs, per run; median of 3 runs"
+        }
+      },
+      "cpu10TabsPct": {
+        "median": 0.64,
+        "runs": [
+          0.64,
+          1.31,
+          0.63
+        ],
+        "method": "10 s window starting 60 s after tab 10 opened, sum over the tree, % of all 16 logical CPUs"
+      },
+      "idleCpu1TabPct": {
+        "median": 0.76,
+        "runs": [
+          0.97,
+          0.69,
+          0.76
+        ],
+        "pwsMB": 153,
+        "processes": 7,
+        "method": "1 tab (Wikipedia \"Web browser\"), 30 s after launch, CPU time over 60 s, sum over the tree, % of all 16 logical CPUs"
+      },
+      "processTable10Tabs": {
+        "run": 0,
+        "totalPwsMB": 630.8,
+        "totalPrivateBytesMB": 1612.7,
+        "totalCpuPct": 0.64,
+        "processes": 22,
+        "byRole": {
+          "gpu": {
+            "n": 1,
+            "pwsMB": 236.8,
+            "cpuPct": 0.49
+          },
+          "renderer": {
+            "n": 15,
+            "pwsMB": 269.2,
+            "cpuPct": 0.13
+          },
+          "browser": {
+            "n": 1,
+            "pwsMB": 57.7,
+            "cpuPct": 0
+          },
+          "shell": {
+            "n": 1,
+            "pwsMB": 40.4,
+            "cpuPct": 0.01
+          },
+          "utility": {
+            "n": 3,
+            "pwsMB": 24.6,
+            "cpuPct": 0.01
+          },
+          "crashpad-handler": {
+            "n": 1,
+            "pwsMB": 2.1,
+            "cpuPct": 0
+          }
+        },
+        "procs": [
+          {
+            "name": "msedgewebview2.exe",
+            "role": "gpu",
+            "pwsMB": 236.8,
+            "privateBytesMB": 452.3,
+            "cpuPct": 0.49
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 118.9,
+            "privateBytesMB": 136.2,
+            "cpuPct": 0.13
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "browser",
+            "pwsMB": 57.7,
+            "privateBytesMB": 66.7,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 41.5,
+            "privateBytesMB": 89.9,
+            "cpuPct": 0
+          },
+          {
+            "name": "LightBrowser.exe",
+            "role": "shell",
+            "pwsMB": 40.4,
+            "privateBytesMB": 43.3,
+            "cpuPct": 0.01
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 22,
+            "privateBytesMB": 32.6,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 17,
+            "privateBytesMB": 45.4,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "utility",
+            "pwsMB": 16.2,
+            "privateBytesMB": 21.5,
+            "cpuPct": 0.01,
+            "subType": "network.mojom.NetworkService"
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 15.5,
+            "privateBytesMB": 50.7,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 13.3,
+            "privateBytesMB": 48.3,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 11.9,
+            "privateBytesMB": 35.5,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 11.6,
+            "privateBytesMB": 20.6,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 7.5,
+            "privateBytesMB": 26.2,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "utility",
+            "pwsMB": 5.1,
+            "privateBytesMB": 9.6,
+            "cpuPct": 0,
+            "subType": "storage.mojom.StorageService"
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "utility",
+            "pwsMB": 3.3,
+            "privateBytesMB": 8,
+            "cpuPct": 0,
+            "subType": "audio.mojom.AudioService"
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 3,
+            "privateBytesMB": 94.2,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 2.3,
+            "privateBytesMB": 57.2,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "crashpad-handler",
+            "pwsMB": 2.1,
+            "privateBytesMB": 3.4,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 1.6,
+            "privateBytesMB": 148.1,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 1.6,
+            "privateBytesMB": 19.3,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 0.8,
+            "privateBytesMB": 110.5,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "role": "renderer",
+            "pwsMB": 0.7,
+            "privateBytesMB": 93.2,
+            "cpuPct": 0
+          }
+        ],
+        "note": "the run whose 10-tab total is closest to the 3-run median; CPU % over a 10 s window, % of the whole machine (16 logical CPUs) like Task Manager"
+      },
+      "webView2Runtime": "158.0.4370.45",
+      "adsTrackersBlocked10Pages": {
+        "median": 95,
+        "runs": [
+          94,
+          97,
+          95
+        ],
+        "screenshotRun": 58,
+        "screenshotRunAfter5min": 58,
+        "method": "toolbar \"AD n\" counter (requests blocked this session) read from the window ~60 s after the 10th page opened; fresh profile, default filters, no consent banners clicked"
+      },
+      "screenshotRun": {
+        "at60s": {
+          "totalPwsMB": 625,
+          "processes": 23,
+          "cpuPct": 1.23,
+          "byRole": {
+            "gpu": {
+              "n": 1,
+              "pwsMB": 263.8,
+              "cpuPct": 0.68
+            },
+            "renderer": {
+              "n": 16,
+              "pwsMB": 230.9,
+              "cpuPct": 0.52
+            },
+            "browser": {
+              "n": 1,
+              "pwsMB": 61.2,
+              "cpuPct": 0.02
+            },
+            "shell": {
+              "n": 1,
+              "pwsMB": 40.1,
+              "cpuPct": 0
+            },
+            "utility": {
+              "n": 3,
+              "pwsMB": 26.9,
+              "cpuPct": 0.01
+            },
+            "crashpad-handler": {
+              "n": 1,
+              "pwsMB": 2.1,
+              "cpuPct": 0
+            }
+          }
+        },
+        "after5minBackground": {
+          "totalPwsMB": 397.3,
+          "processes": 24,
+          "cpuPct": 0.27,
+          "byRole": {
+            "gpu": {
+              "n": 1,
+              "pwsMB": 134.9,
+              "cpuPct": 0.04
+            },
+            "browser": {
+              "n": 1,
+              "pwsMB": 61.6,
+              "cpuPct": 0
+            },
+            "shell": {
+              "n": 1,
+              "pwsMB": 43.1,
+              "cpuPct": 0
+            },
+            "renderer": {
+              "n": 17,
+              "pwsMB": 129.6,
+              "cpuPct": 0.23
+            },
+            "utility": {
+              "n": 3,
+              "pwsMB": 26,
+              "cpuPct": 0
+            },
+            "crashpad-handler": {
+              "n": 1,
+              "pwsMB": 2.1,
+              "cpuPct": 0
+            }
+          },
+          "procs": [
+            {
+              "name": "msedgewebview2.exe",
+              "role": "gpu",
+              "pwsMB": 134.9,
+              "privateBytesMB": 377.3,
+              "cpuPct": 0.04
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "browser",
+              "pwsMB": 61.6,
+              "privateBytesMB": 71.9,
+              "cpuPct": 0
+            },
+            {
+              "name": "LightBrowser.exe",
+              "role": "shell",
+              "pwsMB": 43.1,
+              "privateBytesMB": 45.9,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 39.5,
+              "privateBytesMB": 81.3,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 25.4,
+              "privateBytesMB": 36.2,
+              "cpuPct": 0.23
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "utility",
+              "pwsMB": 17.7,
+              "privateBytesMB": 23.1,
+              "cpuPct": 0,
+              "subType": "network.mojom.NetworkService"
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 16.4,
+              "privateBytesMB": 42.5,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 7.1,
+              "privateBytesMB": 88.1,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "utility",
+              "pwsMB": 5.2,
+              "privateBytesMB": 9.8,
+              "cpuPct": 0,
+              "subType": "storage.mojom.StorageService"
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 5,
+              "privateBytesMB": 106.6,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 4.3,
+              "privateBytesMB": 59.1,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 4.2,
+              "privateBytesMB": 101.8,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 4.1,
+              "privateBytesMB": 113.1,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 3.9,
+              "privateBytesMB": 135.2,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 3.3,
+              "privateBytesMB": 52,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "utility",
+              "pwsMB": 3.1,
+              "privateBytesMB": 7.7,
+              "cpuPct": 0,
+              "subType": "audio.mojom.AudioService"
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 2.9,
+              "privateBytesMB": 31.7,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 2.9,
+              "privateBytesMB": 48,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 2.4,
+              "privateBytesMB": 26.4,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 2.4,
+              "privateBytesMB": 19.7,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 2.2,
+              "privateBytesMB": 24.1,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "crashpad-handler",
+              "pwsMB": 2.1,
+              "privateBytesMB": 3.4,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 1.8,
+              "privateBytesMB": 21.6,
+              "cpuPct": 0
+            },
+            {
+              "name": "msedgewebview2.exe",
+              "role": "renderer",
+              "pwsMB": 1.8,
+              "privateBytesMB": 30.9,
+              "cpuPct": 0
+            }
+          ]
+        },
+        "note": "separate run used for the screenshots; lb://resources was opened as an 11th tab after the 60 s measurement, so the 5-minute numbers include that page and cnn.com is in the background"
+      },
+      "install": {
+        "installedMB": 10.3,
+        "installedFiles": 4,
+        "installedPath": "%LOCALAPPDATA%\\Programs\\Light Browser (LightBrowser.exe 6.0 MB, uninstaller 4.2 MB, filters 64 KB)",
+        "installerBytes": 5491552,
+        "downloadLabel": "5.2 MB (complete installer)",
+        "installerSource": "GitHub release v1.18.0 asset LightBrowser-Setup.exe (releases.json)",
+        "sharedRuntime": {
+          "name": "Microsoft Edge WebView2 Runtime 158.0.4370.45",
+          "installedMB": 1151.8,
+          "note": "Ships with Windows 11 and is shared by every WebView2 app (Teams, Outlook, Widgets...). Not downloaded or installed by Light Browser on Windows 11; on a machine without it the installer would need it."
+        },
+        "aboutPage": {
+          "requestsSeen": 987,
+          "requestsBlocked": 58,
+          "adblockRules": "174506 hosts, 3441 patterns",
+          "note": "lb://about in the screenshot run, ~6.5 min after launch with the 10 pages plus lb://resources open"
+        }
+      }
+    },
+    "chrome": {
+      "name": "Google Chrome",
+      "version": "158.0.8127.88",
+      "coldStartMs": {
+        "median": 245,
+        "runs": [
+          245,
+          246,
+          241
+        ],
+        "source": "bench/results.json (2026-11-29), launch to main window visible"
+      },
+      "memoryByTabs": {
+        "tabs1": {
+          "medianPwsMB": 166.2,
+          "runs": [
+            166.2,
+            171.6,
+            161
+          ],
+          "processes": 8
+        },
+        "tabs5": {
+          "medianPwsMB": 668.8,
+          "runs": [
+            677.5,
+            653.6,
+            668.8
+          ],
+          "processes": 17
+        },
+        "tabs10": {
+          "medianPwsMB": 2522.4,
+          "runs": [
+            2643.8,
+            2421.1,
+            2522.4
+          ],
+          "processes": 60,
+          "medianPrivateBytesMB": 3267.1
+        },
+        "perAdditionalTabMB": {
+          "median": 266.8,
+          "runs": [
+            280.1,
+            254.2,
+            266.8
+          ],
+          "method": "least-squares slope of private working set over 1, 5 and 10 tabs, per run; median of 3 runs"
+        }
+      },
+      "cpu10TabsPct": {
+        "median": 4.73,
+        "runs": [
+          5.2,
+          4.73,
+          2.78
+        ],
+        "method": "10 s window starting 60 s after tab 10 opened, sum over the tree, % of all 16 logical CPUs"
+      },
+      "idleCpu1TabPct": {
+        "median": 0.7,
+        "runs": [
+          0.66,
+          1.11,
+          0.7
+        ],
+        "pwsMB": 174.9,
+        "processes": 8,
+        "method": "1 tab (Wikipedia \"Web browser\"), 30 s after launch, CPU time over 60 s, sum over the tree, % of all 16 logical CPUs"
+      },
+      "processTable10Tabs": {
+        "run": 2,
+        "totalPwsMB": 2522.4,
+        "totalPrivateBytesMB": 3267.1,
+        "totalCpuPct": 2.78,
+        "processes": 60,
+        "byRole": {
+          "renderer": {
+            "n": 52,
+            "pwsMB": 1936.3,
+            "cpuPct": 1.65
+          },
+          "gpu": {
+            "n": 1,
+            "pwsMB": 255,
+            "cpuPct": 0.33
+          },
+          "browser": {
+            "n": 1,
+            "pwsMB": 197.9,
+            "cpuPct": 0.39
+          },
+          "utility": {
+            "n": 5,
+            "pwsMB": 131.2,
+            "cpuPct": 0.41
+          },
+          "crashpad-handler": {
+            "n": 1,
+            "pwsMB": 2,
+            "cpuPct": 0
+          }
+        },
+        "procs": [
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 358.1,
+            "privateBytesMB": 381.2,
+            "cpuPct": 1.16
+          },
+          {
+            "name": "chrome.exe",
+            "role": "gpu",
+            "pwsMB": 255,
+            "privateBytesMB": 421.7,
+            "cpuPct": 0.33
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 224.6,
+            "privateBytesMB": 238.5,
+            "cpuPct": 0.25
+          },
+          {
+            "name": "chrome.exe",
+            "role": "browser",
+            "pwsMB": 197.9,
+            "privateBytesMB": 211.1,
+            "cpuPct": 0.39
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 156,
+            "privateBytesMB": 171.4,
+            "cpuPct": 0.02
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 144.4,
+            "privateBytesMB": 159.5,
+            "cpuPct": 0.01
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 137.7,
+            "privateBytesMB": 149.5,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 124.7,
+            "privateBytesMB": 137.2,
+            "cpuPct": 0.18
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 82,
+            "privateBytesMB": 93.5,
+            "cpuPct": 0.01
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 67.4,
+            "privateBytesMB": 77.5,
+            "cpuPct": 0.01
+          },
+          {
+            "name": "chrome.exe",
+            "role": "utility",
+            "pwsMB": 62.6,
+            "privateBytesMB": 70.7,
+            "cpuPct": 0.08,
+            "subType": "media.mojom.CdmServiceBroker"
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 45.5,
+            "privateBytesMB": 55.3,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "utility",
+            "pwsMB": 42.5,
+            "privateBytesMB": 49,
+            "cpuPct": 0.33,
+            "subType": "network.mojom.NetworkService"
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 42.2,
+            "privateBytesMB": 51.1,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 40.9,
+            "privateBytesMB": 52.4,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 33.5,
+            "privateBytesMB": 43.4,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 21.9,
+            "privateBytesMB": 32.3,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 19.8,
+            "privateBytesMB": 28.5,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 18.8,
+            "privateBytesMB": 27.4,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 18.4,
+            "privateBytesMB": 27,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 16.3,
+            "privateBytesMB": 24.9,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 16.1,
+            "privateBytesMB": 24.7,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 15.9,
+            "privateBytesMB": 25.1,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 15.7,
+            "privateBytesMB": 25.2,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 15.3,
+            "privateBytesMB": 24.3,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 14.7,
+            "privateBytesMB": 22.4,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "utility",
+            "pwsMB": 14,
+            "privateBytesMB": 58.8,
+            "cpuPct": 0,
+            "subType": "video_capture.mojom.VideoCaptureService"
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 12.8,
+            "privateBytesMB": 21.6,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 12.7,
+            "privateBytesMB": 21.6,
+            "cpuPct": 0.01
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 12.6,
+            "privateBytesMB": 20.5,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 12.5,
+            "privateBytesMB": 21.7,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 12.3,
+            "privateBytesMB": 20.3,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 11.9,
+            "privateBytesMB": 20.7,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 11.9,
+            "privateBytesMB": 20.3,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 11.7,
+            "privateBytesMB": 20.8,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 11.7,
+            "privateBytesMB": 20.7,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 11.6,
+            "privateBytesMB": 20.2,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 11.2,
+            "privateBytesMB": 20.1,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 11.1,
+            "privateBytesMB": 20,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 11,
+            "privateBytesMB": 18.8,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 11,
+            "privateBytesMB": 18.9,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 10.5,
+            "privateBytesMB": 18.2,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 10.3,
+            "privateBytesMB": 19.4,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 9.7,
+            "privateBytesMB": 17.6,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 9.6,
+            "privateBytesMB": 18.3,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 9,
+            "privateBytesMB": 16.8,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 8.8,
+            "privateBytesMB": 16.6,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 8.8,
+            "privateBytesMB": 16.6,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 8.7,
+            "privateBytesMB": 16.7,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "utility",
+            "pwsMB": 8.6,
+            "privateBytesMB": 15.1,
+            "cpuPct": 0,
+            "subType": "storage.mojom.StorageService"
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 8.6,
+            "privateBytesMB": 17.7,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 8.6,
+            "privateBytesMB": 16.6,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 8.4,
+            "privateBytesMB": 17.3,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 8.3,
+            "privateBytesMB": 16.2,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 8.3,
+            "privateBytesMB": 16.3,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 8.2,
+            "privateBytesMB": 16.2,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 8.1,
+            "privateBytesMB": 15.9,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "renderer",
+            "pwsMB": 6.5,
+            "privateBytesMB": 14.1,
+            "cpuPct": 0
+          },
+          {
+            "name": "chrome.exe",
+            "role": "utility",
+            "pwsMB": 3.5,
+            "privateBytesMB": 8.7,
+            "cpuPct": 0,
+            "subType": "audio.mojom.AudioService"
+          },
+          {
+            "name": "chrome.exe",
+            "role": "crashpad-handler",
+            "pwsMB": 2,
+            "privateBytesMB": 3,
+            "cpuPct": 0
+          }
+        ],
+        "note": "the run whose 10-tab total is closest to the 3-run median; CPU % over a 10 s window, % of the whole machine (16 logical CPUs) like Task Manager"
+      },
+      "install": {
+        "installedMB": 525.2,
+        "installedFiles": 273,
+        "installedPath": "C:\\Program Files\\Google\\Chrome\\Application (158.0.8127.88)",
+        "installerBytes": 173715888,
+        "stubInstallerBytes": 13036976,
+        "downloadLabel": "13.0 MB stub, 173.7 MB offline",
+        "installerSource": "HTTP Content-Length of dl.google.com ChromeSetup.exe (stub, downloads the rest) and ChromeStandaloneSetup64.exe (offline), fetched 2026-11-30"
+      }
+    },
+    "edge": {
+      "name": "Microsoft Edge",
+      "version": "158.0.4370.45",
+      "coldStartMs": {
+        "median": 268,
+        "runs": [
+          306,
+          262,
+          268
+        ],
+        "source": "bench/results.json (2026-11-29), launch to main window visible"
+      },
+      "memoryByTabs": {
+        "tabs1": {
+          "medianPwsMB": 179.9,
+          "runs": [
+            182.9,
+            179.9,
+            178
+          ],
+          "processes": 9
+        },
+        "tabs5": {
+          "medianPwsMB": 589.7,
+          "runs": [
+            563.1,
+            600.9,
+            589.7
+          ],
+          "processes": 15
+        },
+        "tabs10": {
+          "medianPwsMB": 1500.8,
+          "runs": [
+            1350.6,
+            1500.8,
+            1515.2
+          ],
+          "processes": 27,
+          "medianPrivateBytesMB": 1932.7
+        },
+        "perAdditionalTabMB": {
+          "median": 148.1,
+          "runs": [
+            130.9,
+            148.1,
+            150.1
+          ],
+          "method": "least-squares slope of private working set over 1, 5 and 10 tabs, per run; median of 3 runs"
+        }
+      },
+      "cpu10TabsPct": {
+        "median": 5.6,
+        "runs": [
+          5.83,
+          5.26,
+          5.6
+        ],
+        "method": "10 s window starting 60 s after tab 10 opened, sum over the tree, % of all 16 logical CPUs"
+      },
+      "idleCpu1TabPct": {
+        "median": 0.8,
+        "runs": [
+          0.8,
+          0.75,
+          1.01
+        ],
+        "pwsMB": 182.6,
+        "processes": 9,
+        "method": "1 tab (Wikipedia \"Web browser\"), 30 s after launch, CPU time over 60 s, sum over the tree, % of all 16 logical CPUs"
+      },
+      "processTable10Tabs": {
+        "run": 1,
+        "totalPwsMB": 1500.8,
+        "totalPrivateBytesMB": 1932.7,
+        "totalCpuPct": 5.26,
+        "processes": 27,
+        "byRole": {
+          "gpu": {
+            "n": 1,
+            "pwsMB": 226,
+            "cpuPct": 1.75
+          },
+          "renderer": {
+            "n": 17,
+            "pwsMB": 1061,
+            "cpuPct": 2.29
+          },
+          "browser": {
+            "n": 1,
+            "pwsMB": 93,
+            "cpuPct": 0.48
+          },
+          "utility": {
+            "n": 7,
+            "pwsMB": 118.7,
+            "cpuPct": 0.74
+          },
+          "crashpad-handler": {
+            "n": 1,
+            "pwsMB": 2.1,
+            "cpuPct": 0
+          }
+        },
+        "procs": [
+          {
+            "name": "msedge.exe",
+            "role": "gpu",
+            "pwsMB": 226,
+            "privateBytesMB": 370.3,
+            "cpuPct": 1.75
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 222.1,
+            "privateBytesMB": 238.5,
+            "cpuPct": 2.08
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 197,
+            "privateBytesMB": 212,
+            "cpuPct": 0.18
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 157,
+            "privateBytesMB": 174.9,
+            "cpuPct": 0.03
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 98.7,
+            "privateBytesMB": 111.5,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "browser",
+            "pwsMB": 93,
+            "privateBytesMB": 103.4,
+            "cpuPct": 0.48
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 83.4,
+            "privateBytesMB": 95.1,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 71.6,
+            "privateBytesMB": 82.5,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "utility",
+            "pwsMB": 62.6,
+            "privateBytesMB": 70.1,
+            "cpuPct": 0.07,
+            "subType": "media.mojom.CdmServiceBroker"
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 46.2,
+            "privateBytesMB": 56.5,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 42.4,
+            "privateBytesMB": 55.4,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 30.1,
+            "privateBytesMB": 40.8,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 25.2,
+            "privateBytesMB": 36.7,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "utility",
+            "pwsMB": 21.9,
+            "privateBytesMB": 27.7,
+            "cpuPct": 0.26,
+            "subType": "network.mojom.NetworkService"
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 21.6,
+            "privateBytesMB": 32.4,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 15.7,
+            "privateBytesMB": 26.6,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "utility",
+            "pwsMB": 14,
+            "privateBytesMB": 57,
+            "cpuPct": 0,
+            "subType": "video_capture.mojom.VideoCaptureService"
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 13.3,
+            "privateBytesMB": 23.3,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 10.2,
+            "privateBytesMB": 19.8,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 9.4,
+            "privateBytesMB": 18.8,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 9.3,
+            "privateBytesMB": 18.5,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "renderer",
+            "pwsMB": 7.8,
+            "privateBytesMB": 16.8,
+            "cpuPct": 0
+          },
+          {
+            "name": "msedge.exe",
+            "role": "utility",
+            "pwsMB": 7.6,
+            "privateBytesMB": 12.8,
+            "cpuPct": 0.41,
+            "subType": "media.mojom.MediaFoundationServiceBroker"
+          },
+          {
+            "name": "msedge.exe",
+            "role": "utility",
+            "pwsMB": 5.9,
+            "privateBytesMB": 11.5,
+            "cpuPct": 0,
+            "subType": "storage.mojom.StorageService"
+          },
+          {
+            "name": "msedge.exe",
+            "role": "utility",
+            "pwsMB": 3.6,
+            "privateBytesMB": 8.6,
+            "cpuPct": 0,
+            "subType": "edge_search_indexer.mojom.SearchIndexerInterfaceBroker"
+          },
+          {
+            "name": "msedge.exe",
+            "role": "utility",
+            "pwsMB": 3.1,
+            "privateBytesMB": 7.8,
+            "cpuPct": 0,
+            "subType": "audio.mojom.AudioService"
+          },
+          {
+            "name": "msedge.exe",
+            "role": "crashpad-handler",
+            "pwsMB": 2.1,
+            "privateBytesMB": 3.4,
+            "cpuPct": 0
+          }
+        ],
+        "note": "the run whose 10-tab total is closest to the 3-run median; CPU % over a 10 s window, % of the whole machine (16 logical CPUs) like Task Manager"
+      },
+      "install": {
+        "installedMB": 1176.7,
+        "installedFiles": 932,
+        "installedPath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application (158.0.4370.45)",
+        "installerBytes": 294813696,
+        "stubInstallerBytes": 1841880,
+        "downloadLabel": "1.8 MB stub, 294.8 MB offline MSI",
+        "installerSource": "MicrosoftEdgeSetup stub Content-Length, and edgeupdates.microsoft.com enterprise MSI 158.0.4370.45 x64 SizeInBytes, fetched 2026-11-30",
+        "note": "Edge comes preinstalled with Windows"
+      }
+    }
+  },
+  "images": [
+    {
+      "file": "img/perf/lb-10tabs-window.png",
+      "bytes": 750116
+    },
+    {
+      "file": "img/perf/lb-10tabs-window.webp",
+      "bytes": 139400
+    },
+    {
+      "file": "img/perf/lb-about.png",
+      "bytes": 81349
+    },
+    {
+      "file": "img/perf/lb-about.webp",
+      "bytes": 45360
+    },
+    {
+      "file": "img/perf/lb-resources-5min.png",
+      "bytes": 103413
+    },
+    {
+      "file": "img/perf/lb-resources-5min.webp",
+      "bytes": 63340
+    },
+    {
+      "file": "img/perf/lb-resources-60s.png",
+      "bytes": 103145
+    },
+    {
+      "file": "img/perf/lb-resources-60s.webp",
+      "bytes": 63236
+    },
+    {
+      "file": "img/perf/lb-resources-full.png",
+      "bytes": 167258
+    },
+    {
+      "file": "img/perf/lb-resources-full.webp",
+      "bytes": 101426
+    },
+    {
+      "file": "img/perf/lb-resources-processes.png",
+      "bytes": 58300
+    },
+    {
+      "file": "img/perf/lb-resources-processes.webp",
+      "bytes": 34860
+    },
+    {
+      "file": "img/perf/lb-tabstrip.png",
+      "bytes": 15706
+    },
+    {
+      "file": "img/perf/lb-tabstrip.webp",
+      "bytes": 10126
+    }
+  ],
+  "method": [
+    "Every run uses a brand-new profile. Chrome/Edge: --user-data-dir=<new temp dir> --no-first-run --no-default-browser-check. Light Browser: --instance=t-perf-<random> (own profile folder, settings preset to firstRunDone, autoUpdate off, shareSites off; everything else default: ad blocker on, background tab freezing, unload after 10 min, no RAM limit) and LB_PROFILE_DIR pointed at an empty temp folder so account sync is isolated. Profiles deleted after each run.",
+    "Process tree: the launched PID (checked by creation time) and its descendants, plus processes whose command line names that run's profile; only the browser's own image names (LightBrowser.exe + msedgewebview2.exe, chrome.exe, msedge.exe + identity_helper.exe). Nothing was matched or closed by image name.",
+    "Memory = private working set (perf counter Process\\Working Set - Private) per process, summed. Private bytes recorded too.",
+    "CPU % = change in kernel+user CPU time over the window divided by wall time x 16 logical CPUs (share of the whole machine, same scale as Task Manager).",
+    "Tabs: launch with page 1, then every 3 s run the exe again with the same profile and the next URL (the running window opens it in a new foreground tab). Memory per added tab: measure 60 s after tab 1, after tab 5 and after tab 10 (CPU over a 10 s window at each point); least-squares slope over (1, 5, 10) per run, median of 3 runs. Browsers rotated round-robin.",
+    "Idle CPU: one tab (Wikipedia 'Web browser'), wait 30 s, then CPU over 60 s. Median of 3 runs.",
+    "Ads blocked: Light Browser's toolbar counter ('AD n', requests blocked this session) read from the window ~60 s after the 10th page opened.",
+    "Screenshots: Win32 PrintWindow(PW_RENDERFULLCONTENT) of the test instance's own window only (PID + creation time verified), window forced to 1440x900 (1440x1900 for the full resource monitor). No screen capture.",
+    "Cold start: reused from bench/results.json (2026-11-29, launchwait.exe: CreateProcess to main window visible, median of 3, after one warm-up launch)."
+  ],
+  "caveats": [
+    "Ad blocking differs: Light Browser blocks ads and trackers by default, Chrome blocks nothing, Edge's Tracking Prevention (Balanced) blocks some trackers. Much of Light Browser's 10-tab advantage comes from loading fewer ad frames and scripts, not only from the engine. This compares the products as shipped.",
+    "Light Browser's engine is the WebView2 runtime (same Chromium build as Edge 158). It is shared with Windows and other apps, so the small install size does not mean the engine is small. Its processes are counted in every memory number here.",
+    "Background tab freezing lets Windows trim frozen renderers out of RAM; private bytes (committed memory) narrows the gap. See privateBytesMB.",
+    "Live pages vary between runs (ads, A/B tests, front pages); medians of 3 reduce but do not remove this.",
+    "Single machine, single network, fresh profiles with empty caches; a long-used profile with extensions will differ.",
+    "The 5-minute resource monitor screenshot comes from a separate run in which lb://resources was opened as an 11th tab after the 60 s measurement, so cnn.com was in the background too."
+  ],
+  "site_images": [
+    {
+      "src": "/img/perf/lb-resources-60s.png",
+      "webp": "/img/perf/lb-resources-60s.webp",
+      "w": 1424,
+      "h": 892,
+      "alt_en": "Light Browser resource monitor (lb://resources) with 10 tabs open, about 60 seconds after loading",
+      "alt_ka": "Light Browser-ის რესურსების მონიტორი (lb://resources) 10 გახსნილი ჩანართით, ჩატვირთვიდან დაახლოებით 60 წამში",
+      "cap_en": "lb://resources about 60 s after the 10 pages loaded: CPU, private memory, GPU and process count for the whole browser.",
+      "cap_ka": "lb://resources 10 გვერდის ჩატვირთვიდან ~60 წამში: მთელი ბრაუზერის CPU, პირადი მეხსიერება, GPU და პროცესების რაოდენობა."
+    },
+    {
+      "src": "/img/perf/lb-resources-5min.png",
+      "webp": "/img/perf/lb-resources-5min.webp",
+      "w": 1424,
+      "h": 892,
+      "alt_en": "Light Browser resource monitor after the same 10 tabs sat in the background for 5 minutes",
+      "alt_ka": "Light Browser-ის რესურსების მონიტორი, როცა იგივე 10 ჩანართი 5 წუთი ფონზე იყო",
+      "cap_en": "The same window 5 minutes later. Background tabs are frozen and Windows trims their memory, so private memory drops.",
+      "cap_ka": "იგივე ფანჯარა 5 წუთის შემდეგ. ფონური ჩანართები გაყინულია და Windows მათ მეხსიერებას ათავისუფლებს, ამიტომ პირადი მეხსიერება მცირდება."
+    },
+    {
+      "src": "/img/perf/lb-resources-processes.png",
+      "webp": "/img/perf/lb-resources-processes.webp",
+      "w": 1105,
+      "h": 907,
+      "alt_en": "Per-process table in the Light Browser resource monitor with 10 tabs open",
+      "alt_ka": "პროცესების ცხრილი Light Browser-ის რესურსების მონიტორში 10 გახსნილი ჩანართით",
+      "cap_en": "The Processes section of lb://resources ~60 s after the 10 pages loaded: every engine process with its type, CPU and memory. Frozen background renderers hold only a few MB.",
+      "cap_ka": "lb://resources-ის „პროცესების“ განყოფილება 10 გვერდის ჩატვირთვიდან ~60 წამში: ძრავის ყველა პროცესი თავისი ტიპით, CPU-თი და მეხსიერებით. გაყინული ფონური რენდერერები მხოლოდ რამდენიმე MB-ს იკავებს."
+    },
+    {
+      "src": "/img/perf/lb-resources-full.png",
+      "webp": "/img/perf/lb-resources-full.webp",
+      "w": 1424,
+      "h": 1892,
+      "alt_en": "Full Light Browser resource monitor page with 10 tabs open",
+      "alt_ka": "Light Browser-ის რესურსების მონიტორის სრული გვერდი 10 გახსნილი ჩანართით",
+      "cap_en": "The whole lb://resources page in a 1440x1900 window: totals, memory limit, RAM saver, extensions and the process list.",
+      "cap_ka": "მთელი lb://resources გვერდი 1440x1900 ფანჯარაში: ჯამები, მეხსიერების ლიმიტი, RAM saver, გაფართოებები და პროცესების სია."
+    },
+    {
+      "src": "/img/perf/lb-10tabs-window.png",
+      "webp": "/img/perf/lb-10tabs-window.webp",
+      "w": 1424,
+      "h": 892,
+      "alt_en": "Light Browser window with the 10 benchmark pages open in tabs",
+      "alt_ka": "Light Browser-ის ფანჯარა ტესტის 10 გვერდით ჩანართებში",
+      "cap_en": "The test window: Wikipedia, GitHub, MDN, BBC, YouTube, Reddit, NYTimes, Stack Overflow, Amazon and CNN, fresh profile, ad blocker on by default.",
+      "cap_ka": "სატესტო ფანჯარა: Wikipedia, GitHub, MDN, BBC, YouTube, Reddit, NYTimes, Stack Overflow, Amazon და CNN, სუფთა პროფილი, რეკლამის ბლოკერი ჩართულია ნაგულისხმევად."
+    },
+    {
+      "src": "/img/perf/lb-tabstrip.png",
+      "webp": "/img/perf/lb-tabstrip.webp",
+      "w": 1424,
+      "h": 90,
+      "alt_en": "Light Browser tab strip and toolbar with 10 tabs",
+      "alt_ka": "Light Browser-ის ჩანართების ზოლი და ხელსაწყოთა პანელი 10 ჩანართით",
+      "cap_en": "Tab strip and toolbar with the 10 pages. The badge on the ad blocker icon counts requests blocked this session.",
+      "cap_ka": "ჩანართების ზოლი და პანელი 10 გვერდით. რეკლამის ბლოკერის ხატულაზე რიცხვი ამ სესიაში დაბლოკილ მოთხოვნებს აჩვენებს."
+    },
+    {
+      "src": "/img/perf/lb-about.png",
+      "webp": "/img/perf/lb-about.webp",
+      "w": 1424,
+      "h": 892,
+      "alt_en": "Light Browser About page showing version 1.18.0",
+      "alt_ka": "Light Browser-ის „შესახებ“ გვერდი ვერსიით 1.18.0",
+      "cap_en": "lb://about of the build that was measured.",
+      "cap_ka": "გაზომილი ვერსიის lb://about გვერდი."
+    }
+  ],
+  "site_tables": [
+    {
+      "id": "procs-lb",
+      "title_en": "Light Browser 1.18.0: processes with 10 tabs",
+      "title_ka": "Light Browser 1.18.0: პროცესები 10 ჩანართით",
+      "cols_en": [
+        "Process",
+        "Role",
+        "Private memory (MB)",
+        "CPU %"
+      ],
+      "cols_ka": [
+        "პროცესი",
+        "როლი",
+        "პირადი მეხსიერება (MB)",
+        "CPU %"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "msedgewebview2.exe",
+            "GPU process",
+            "236.8",
+            "0.49"
+          ],
+          "cells_ka": [
+            "msedgewebview2.exe",
+            "GPU პროცესი",
+            "236.8",
+            "0.49"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedgewebview2.exe",
+            "Renderer (pages)",
+            "118.9",
+            "0.13"
+          ],
+          "cells_ka": [
+            "msedgewebview2.exe",
+            "რენდერერი (გვერდები)",
+            "118.9",
+            "0.13"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedgewebview2.exe",
+            "Browser process",
+            "57.7",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedgewebview2.exe",
+            "ბრაუზერის მთავარი პროცესი",
+            "57.7",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedgewebview2.exe",
+            "Renderer (pages)",
+            "41.5",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedgewebview2.exe",
+            "რენდერერი (გვერდები)",
+            "41.5",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "LightBrowser.exe",
+            "Shell (LightBrowser.exe)",
+            "40.4",
+            "0.01"
+          ],
+          "cells_ka": [
+            "LightBrowser.exe",
+            "გარსი (LightBrowser.exe)",
+            "40.4",
+            "0.01"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedgewebview2.exe",
+            "Renderer (pages)",
+            "22.0",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedgewebview2.exe",
+            "რენდერერი (გვერდები)",
+            "22.0",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedgewebview2.exe",
+            "Renderer (pages)",
+            "17.0",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedgewebview2.exe",
+            "რენდერერი (გვერდები)",
+            "17.0",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedgewebview2.exe",
+            "Utility",
+            "16.2",
+            "0.01"
+          ],
+          "cells_ka": [
+            "msedgewebview2.exe",
+            "დამხმარე (utility)",
+            "16.2",
+            "0.01"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedgewebview2.exe",
+            "Renderer (pages)",
+            "15.5",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedgewebview2.exe",
+            "რენდერერი (გვერდები)",
+            "15.5",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedgewebview2.exe",
+            "Renderer (pages)",
+            "13.3",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedgewebview2.exe",
+            "რენდერერი (გვერდები)",
+            "13.3",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedgewebview2.exe",
+            "Renderer (pages)",
+            "11.9",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedgewebview2.exe",
+            "რენდერერი (გვერდები)",
+            "11.9",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedgewebview2.exe",
+            "Renderer (pages)",
+            "11.6",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedgewebview2.exe",
+            "რენდერერი (გვერდები)",
+            "11.6",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "10 more processes",
+            "",
+            "28.0",
+            "0.00"
+          ],
+          "total": false,
+          "cells_ka": [
+            "კიდევ 10 პროცესი",
+            "",
+            "28.0",
+            "0.00"
+          ]
+        },
+        {
+          "cells": [
+            "Total (22 processes)",
+            "",
+            "630.8",
+            "0.64"
+          ],
+          "total": true,
+          "cells_ka": [
+            "სულ (22 პროცესი)",
+            "",
+            "630.8",
+            "0.64"
+          ]
+        }
+      ],
+      "cap_en": "Measured 2026-11-30, 60 s after the 10th page opened, fresh profile. Private working set per process; CPU averaged over 10 s as a share of all 16 logical CPUs (like Task Manager). Largest 12 processes shown; run closest to the 3-run median.",
+      "cap_ka": "გაზომილია 2026-11-30, მე-10 გვერდის გახსნიდან 60 წამში, სუფთა პროფილით. თითო პროცესის პირადი სამუშაო ნაკრები; CPU 10 წამის საშუალო, 16 ლოგიკური ბირთვის წილად (როგორც Task Manager-ში). ნაჩვენებია 12 ყველაზე დიდი პროცესი; აღებულია 3 გაშვების მედიანასთან ყველაზე ახლო გაშვება."
+    },
+    {
+      "id": "procs-chrome",
+      "title_en": "Google Chrome 158.0.8127.88: processes with 10 tabs",
+      "title_ka": "Google Chrome 158.0.8127.88: პროცესები 10 ჩანართით",
+      "cols_en": [
+        "Process",
+        "Role",
+        "Private memory (MB)",
+        "CPU %"
+      ],
+      "cols_ka": [
+        "პროცესი",
+        "როლი",
+        "პირადი მეხსიერება (MB)",
+        "CPU %"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "chrome.exe",
+            "Renderer (pages)",
+            "358.1",
+            "1.16"
+          ],
+          "cells_ka": [
+            "chrome.exe",
+            "რენდერერი (გვერდები)",
+            "358.1",
+            "1.16"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "chrome.exe",
+            "GPU process",
+            "255.0",
+            "0.33"
+          ],
+          "cells_ka": [
+            "chrome.exe",
+            "GPU პროცესი",
+            "255.0",
+            "0.33"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "chrome.exe",
+            "Renderer (pages)",
+            "224.6",
+            "0.25"
+          ],
+          "cells_ka": [
+            "chrome.exe",
+            "რენდერერი (გვერდები)",
+            "224.6",
+            "0.25"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "chrome.exe",
+            "Browser process",
+            "197.9",
+            "0.39"
+          ],
+          "cells_ka": [
+            "chrome.exe",
+            "ბრაუზერის მთავარი პროცესი",
+            "197.9",
+            "0.39"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "chrome.exe",
+            "Renderer (pages)",
+            "156.0",
+            "0.02"
+          ],
+          "cells_ka": [
+            "chrome.exe",
+            "რენდერერი (გვერდები)",
+            "156.0",
+            "0.02"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "chrome.exe",
+            "Renderer (pages)",
+            "144.4",
+            "0.01"
+          ],
+          "cells_ka": [
+            "chrome.exe",
+            "რენდერერი (გვერდები)",
+            "144.4",
+            "0.01"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "chrome.exe",
+            "Renderer (pages)",
+            "137.7",
+            "0.00"
+          ],
+          "cells_ka": [
+            "chrome.exe",
+            "რენდერერი (გვერდები)",
+            "137.7",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "chrome.exe",
+            "Renderer (pages)",
+            "124.7",
+            "0.18"
+          ],
+          "cells_ka": [
+            "chrome.exe",
+            "რენდერერი (გვერდები)",
+            "124.7",
+            "0.18"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "chrome.exe",
+            "Renderer (pages)",
+            "82.0",
+            "0.01"
+          ],
+          "cells_ka": [
+            "chrome.exe",
+            "რენდერერი (გვერდები)",
+            "82.0",
+            "0.01"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "chrome.exe",
+            "Renderer (pages)",
+            "67.4",
+            "0.01"
+          ],
+          "cells_ka": [
+            "chrome.exe",
+            "რენდერერი (გვერდები)",
+            "67.4",
+            "0.01"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "chrome.exe",
+            "Utility",
+            "62.6",
+            "0.08"
+          ],
+          "cells_ka": [
+            "chrome.exe",
+            "დამხმარე (utility)",
+            "62.6",
+            "0.08"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "chrome.exe",
+            "Renderer (pages)",
+            "45.5",
+            "0.00"
+          ],
+          "cells_ka": [
+            "chrome.exe",
+            "რენდერერი (გვერდები)",
+            "45.5",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "48 more processes",
+            "",
+            "666.5",
+            "0.34"
+          ],
+          "total": false,
+          "cells_ka": [
+            "კიდევ 48 პროცესი",
+            "",
+            "666.5",
+            "0.34"
+          ]
+        },
+        {
+          "cells": [
+            "Total (60 processes)",
+            "",
+            "2522.4",
+            "2.78"
+          ],
+          "total": true,
+          "cells_ka": [
+            "სულ (60 პროცესი)",
+            "",
+            "2522.4",
+            "2.78"
+          ]
+        }
+      ],
+      "cap_en": "Measured 2026-11-30, 60 s after the 10th page opened, fresh profile. Private working set per process; CPU averaged over 10 s as a share of all 16 logical CPUs (like Task Manager). Largest 12 processes shown; run closest to the 3-run median.",
+      "cap_ka": "გაზომილია 2026-11-30, მე-10 გვერდის გახსნიდან 60 წამში, სუფთა პროფილით. თითო პროცესის პირადი სამუშაო ნაკრები; CPU 10 წამის საშუალო, 16 ლოგიკური ბირთვის წილად (როგორც Task Manager-ში). ნაჩვენებია 12 ყველაზე დიდი პროცესი; აღებულია 3 გაშვების მედიანასთან ყველაზე ახლო გაშვება."
+    },
+    {
+      "id": "procs-edge",
+      "title_en": "Microsoft Edge 158.0.4370.45: processes with 10 tabs",
+      "title_ka": "Microsoft Edge 158.0.4370.45: პროცესები 10 ჩანართით",
+      "cols_en": [
+        "Process",
+        "Role",
+        "Private memory (MB)",
+        "CPU %"
+      ],
+      "cols_ka": [
+        "პროცესი",
+        "როლი",
+        "პირადი მეხსიერება (MB)",
+        "CPU %"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "msedge.exe",
+            "GPU process",
+            "226.0",
+            "1.75"
+          ],
+          "cells_ka": [
+            "msedge.exe",
+            "GPU პროცესი",
+            "226.0",
+            "1.75"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedge.exe",
+            "Renderer (pages)",
+            "222.1",
+            "2.08"
+          ],
+          "cells_ka": [
+            "msedge.exe",
+            "რენდერერი (გვერდები)",
+            "222.1",
+            "2.08"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedge.exe",
+            "Renderer (pages)",
+            "197.0",
+            "0.18"
+          ],
+          "cells_ka": [
+            "msedge.exe",
+            "რენდერერი (გვერდები)",
+            "197.0",
+            "0.18"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedge.exe",
+            "Renderer (pages)",
+            "157.0",
+            "0.03"
+          ],
+          "cells_ka": [
+            "msedge.exe",
+            "რენდერერი (გვერდები)",
+            "157.0",
+            "0.03"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedge.exe",
+            "Renderer (pages)",
+            "98.7",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedge.exe",
+            "რენდერერი (გვერდები)",
+            "98.7",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedge.exe",
+            "Browser process",
+            "93.0",
+            "0.48"
+          ],
+          "cells_ka": [
+            "msedge.exe",
+            "ბრაუზერის მთავარი პროცესი",
+            "93.0",
+            "0.48"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedge.exe",
+            "Renderer (pages)",
+            "83.4",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedge.exe",
+            "რენდერერი (გვერდები)",
+            "83.4",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedge.exe",
+            "Renderer (pages)",
+            "71.6",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedge.exe",
+            "რენდერერი (გვერდები)",
+            "71.6",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedge.exe",
+            "Utility",
+            "62.6",
+            "0.07"
+          ],
+          "cells_ka": [
+            "msedge.exe",
+            "დამხმარე (utility)",
+            "62.6",
+            "0.07"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedge.exe",
+            "Renderer (pages)",
+            "46.2",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedge.exe",
+            "რენდერერი (გვერდები)",
+            "46.2",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedge.exe",
+            "Renderer (pages)",
+            "42.4",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedge.exe",
+            "რენდერერი (გვერდები)",
+            "42.4",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "msedge.exe",
+            "Renderer (pages)",
+            "30.1",
+            "0.00"
+          ],
+          "cells_ka": [
+            "msedge.exe",
+            "რენდერერი (გვერდები)",
+            "30.1",
+            "0.00"
+          ],
+          "total": false
+        },
+        {
+          "cells": [
+            "15 more processes",
+            "",
+            "170.7",
+            "0.67"
+          ],
+          "total": false,
+          "cells_ka": [
+            "კიდევ 15 პროცესი",
+            "",
+            "170.7",
+            "0.67"
+          ]
+        },
+        {
+          "cells": [
+            "Total (27 processes)",
+            "",
+            "1500.8",
+            "5.26"
+          ],
+          "total": true,
+          "cells_ka": [
+            "სულ (27 პროცესი)",
+            "",
+            "1500.8",
+            "5.26"
+          ]
+        }
+      ],
+      "cap_en": "Measured 2026-11-30, 60 s after the 10th page opened, fresh profile. Private working set per process; CPU averaged over 10 s as a share of all 16 logical CPUs (like Task Manager). Largest 12 processes shown; run closest to the 3-run median.",
+      "cap_ka": "გაზომილია 2026-11-30, მე-10 გვერდის გახსნიდან 60 წამში, სუფთა პროფილით. თითო პროცესის პირადი სამუშაო ნაკრები; CPU 10 წამის საშუალო, 16 ლოგიკური ბირთვის წილად (როგორც Task Manager-ში). ნაჩვენებია 12 ყველაზე დიდი პროცესი; აღებულია 3 გაშვების მედიანასთან ყველაზე ახლო გაშვება."
+    },
+    {
+      "id": "extra-stats",
+      "title_en": "More measured numbers",
+      "title_ka": "სხვა გაზომილი მონაცემები",
+      "cols_en": [
+        "Metric",
+        "Light Browser",
+        "Chrome",
+        "Edge"
+      ],
+      "cols_ka": [
+        "მაჩვენებელი",
+        "Light Browser",
+        "Chrome",
+        "Edge"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Idle CPU, 1 tab, 60 s (median of 3)",
+            "0.76 %",
+            "0.70 %",
+            "0.80 %"
+          ],
+          "total": false,
+          "cells_ka": [
+            "უმოქმედო CPU, 1 ჩანართი, 60 წმ (3-ის მედიანა)",
+            "0.76 %",
+            "0.70 %",
+            "0.80 %"
+          ]
+        },
+        {
+          "cells": [
+            "Memory per added tab (median of 3)",
+            "52.7 MB",
+            "266.8 MB",
+            "148.1 MB"
+          ],
+          "total": false,
+          "cells_ka": [
+            "მეხსიერება ყოველ დამატებით ჩანართზე (3-ის მედიანა)",
+            "52.7 MB",
+            "266.8 MB",
+            "148.1 MB"
+          ]
+        },
+        {
+          "cells": [
+            "Memory with 10 tabs (median of 3)",
+            "631 MB",
+            "2522 MB",
+            "1501 MB"
+          ],
+          "total": false,
+          "cells_ka": [
+            "მეხსიერება 10 ჩანართით (3-ის მედიანა)",
+            "631 MB",
+            "2522 MB",
+            "1501 MB"
+          ]
+        },
+        {
+          "cells": [
+            "Processes with 10 tabs (median)",
+            "22",
+            "60",
+            "27"
+          ],
+          "total": false,
+          "cells_ka": [
+            "პროცესები 10 ჩანართით (მედიანა)",
+            "22",
+            "60",
+            "27"
+          ]
+        },
+        {
+          "cells": [
+            "Cold start to window (median of 3)",
+            "166 ms",
+            "245 ms",
+            "268 ms"
+          ],
+          "total": false,
+          "cells_ka": [
+            "ცივი გაშვება ფანჯრამდე (3-ის მედიანა)",
+            "166 მწმ",
+            "245 მწმ",
+            "268 მწმ"
+          ]
+        },
+        {
+          "cells": [
+            "Installed size on disk",
+            "10.3 MB (+ WebView2 runtime shared with Windows, 1152 MB)",
+            "525.2 MB",
+            "1176.7 MB"
+          ],
+          "total": false,
+          "cells_ka": [
+            "დაინსტალირებული ზომა დისკზე",
+            "10.3 MB (+ Windows-თან საერთო WebView2 runtime, 1152 MB)",
+            "525.2 MB",
+            "1176.7 MB"
+          ]
+        },
+        {
+          "cells": [
+            "Installer download",
+            "5.2 MB (complete installer)",
+            "13.0 MB stub, 173.7 MB offline",
+            "1.8 MB stub, 294.8 MB offline MSI"
+          ],
+          "total": false,
+          "cells_ka": [
+            "ინსტალერის ჩამოტვირთვა",
+            "5.2 MB (სრული ინსტალერი)",
+            "13.0 MB მცირე ჩამტვირთავი, 173.7 MB ოფლაინ",
+            "1.8 MB მცირე ჩამტვირთავი, 294.8 MB ოფლაინ MSI"
+          ]
+        },
+        {
+          "cells": [
+            "Ad/tracker requests blocked, 10 pages",
+            "95",
+            "none (no blocker)",
+            "not counted (Tracking Prevention: Balanced)"
+          ],
+          "total": false,
+          "cells_ka": [
+            "დაბლოკილი რეკლამა/ტრეკერის მოთხოვნები, 10 გვერდი",
+            "95",
+            "არცერთი (ბლოკერი არ აქვს)",
+            "არ ითვლება (Tracking Prevention: Balanced)"
+          ]
+        }
+      ],
+      "cap_en": "One machine (i7-10700K, 32 GB, Windows 11 26300), fresh profiles, 2026-11-30 (cold start from 2026-11-29). Light Browser runs on the WebView2 runtime that ships with Windows (about 1.15 GB, shared with other apps), so its own install is small. Edge blocks some trackers by default; Chrome blocks none.",
+      "cap_ka": "ერთი კომპიუტერი (i7-10700K, 32 GB, Windows 11 26300), სუფთა პროფილები, 2026-11-30 (ცივი გაშვება 2026-11-29-დან). Light Browser მუშაობს Windows-თან ერთად მოწოდებულ WebView2 runtime-ზე (დაახლ. 1.15 GB, სხვა აპებთან საერთო), ამიტომ მისი საკუთარი ინსტალაცია პატარაა. Edge ნაგულისხმევად ბლოკავს ზოგიერთ ტრეკერს, Chrome — არცერთს."
+    }
+  ]
+}
