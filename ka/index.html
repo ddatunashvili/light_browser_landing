@@ -199,20 +199,20 @@
 
     <section id="ai" class="row rev">
       <div class="row-text">
-        <p class="kicker">AI</p>
-        <h2>AI აგენტი თქვენს ბრაუზერში.</h2>
-        <p class="intro">დააკავშირეთ Claude ან სხვა აგენტი — ის თავად გახსნის გვერდებს, წაიკითხავს, დააწკაპებს და ფორმებს შეავსებს. დაკავშირება მხოლოდ თქვენივე კომპიუტერიდანაა შესაძლებელი, პრივატული ტაბები კი აგენტისთვის უხილავია.</p>
+        <p class="kicker">AI აგენტები</p>
+        <h2>აგენტებს — საკუთარი ტაბები.</h2>
+        <p class="intro">მიეცით Claude-ს ან სხვა აგენტს საკუთარი სესია: ცალკე პორტი, გასაღები და ფონური ტაბები. ერთდროულად რამდენიმე აგენტი სხვადასხვა საქმეს აკეთებს, თქვენ კი ჩვეულებრივ აგრძელებთ მუშაობას. აგენტი იმ ტაბს, რომელშიც ხართ, არასოდეს ეხება.</p>
       </div>
       <figure class="term reveal" aria-hidden="true">
         <div class="term-bar"><i></i><i></i><i></i><span>lbai</span></div>
-        <pre><code><span class="pr">$</span> lbai open wikipedia.org
-<span class="ok">✓</span> tab 3 ready
-<span class="pr">$</span> lbai read
-<span class="dim">Web browser — a web browser is an application for…</span>
-<span class="pr">$</span> lbai click "Talk"
-<span class="ok">✓</span> done</code></pre>
-        <div class="cmds"><span>open</span><span>read</span><span>click</span><span>type</span><span>extract</span><span>flow</span><span>map</span><span>screenshot</span></div>
-        <p class="term-foot">მხოლოდ ლოკალურად · ყოველ სესიაზე ახალი გასაღები</p>
+        <pre><code><span class="pr">$</span> lbai -s 1 open github.com/trending
+<span class="ok">✓</span> tab 7 · background
+<span class="pr">$</span> lbai -s 2 open news.ycombinator.com
+<span class="ok">✓</span> tab 8 · background
+<span class="pr">$</span> lbai -s 2 read
+<span class="dim">Hacker News — 1. Show HN: …</span></code></pre>
+        <div class="cmds"><span>-s N</span><span>open</span><span>read</span><span>click</span><span>type</span><span>extract</span><span>flow</span><span>map</span><span>screenshot</span></div>
+        <p class="term-foot">სესია 2 · პორტი 47802 · საკუთარი გასაღები და ტაბები</p>
       </figure>
     </section>
 
@@ -241,6 +241,7 @@
         <div class="qa"><h3>ეს Chromium-ია?</h3><p>Windows-ზე გვერდებს Microsoft-ის WebView2 ხატავს — ეს Chromium-ია და Windows 10-სა და 11-ში უკვე არის. დანარჩენი ყველაფერი ჩვენ გავაკეთეთ. Linux-ზე WebKitGTK გამოიყენება.</p></div>
         <div class="qa"><h3>რატომ არის ასეთი პატარა?</h3><p>ძრავი ჩამოტვირთვაში არ შედის: ის თქვენს სისტემას უკვე აქვს და სისტემავე ანახლებს.</p></div>
         <div class="qa"><h3>მართლა უფასოა?</h3><p>დიახ. კოდი ღიაა MIT ლიცენზიით და ბრაუზერი საკუთარ რეკლამას არ აჩვენებს.</p></div>
+        <div class="qa"><h3>შეიძლება ორი აგენტი ერთდროულად მუშაობდეს?</h3><p>დიახ. lb://ai-ზე თითოეულისთვის ცალკე სესია გახსენით. ყოველ სესიას საკუთარი პორტი, გასაღები და ტაბები აქვს და ვერც თქვენს ტაბებს ეხება, ვერც სხვა აგენტისას.</p></div>
         <div class="qa"><h3>რა იგზავნება ჩემი კომპიუტერიდან?</h3><p>თუ ანგარიშში შეხვალთ, დაშიფრული სინქრონიზაციის მონაცემები. საერთო შეთავაზებებისთვის კი — იმ საიტების დომენები, რომლებსაც სტუმრობთ, თუ ამას არ გამორთავთ. სრული მისამართები და ისტორია არასოდეს.</p></div>
       </div>
     </section>

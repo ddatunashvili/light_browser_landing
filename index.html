@@ -213,20 +213,20 @@
 
     <section id="ai" class="row rev">
       <div class="row-text">
-        <p class="kicker">AI</p>
-        <h2>Let an AI agent use your browser.</h2>
-        <p class="intro">Connect Claude or another agent and it can open pages, read them, click and fill in forms for you. Only your own PC can connect, and private tabs stay hidden from it.</p>
+        <p class="kicker">AI agents</p>
+        <h2>Agents get their own tabs.</h2>
+        <p class="intro">Give Claude or any other agent its own session: a separate port, key and background tabs. Run several at once on different jobs while you keep using your own tabs. Agents never take over the tab you are on.</p>
       </div>
       <figure class="term reveal" aria-hidden="true">
         <div class="term-bar"><i></i><i></i><i></i><span>lbai</span></div>
-        <pre><code><span class="pr">$</span> lbai open wikipedia.org
-<span class="ok">✓</span> tab 3 ready
-<span class="pr">$</span> lbai read
-<span class="dim">Web browser — a web browser is an application for…</span>
-<span class="pr">$</span> lbai click "Talk"
-<span class="ok">✓</span> done</code></pre>
-        <div class="cmds"><span>open</span><span>read</span><span>click</span><span>type</span><span>extract</span><span>flow</span><span>map</span><span>screenshot</span></div>
-        <p class="term-foot">local only · new key every session</p>
+        <pre><code><span class="pr">$</span> lbai -s 1 open github.com/trending
+<span class="ok">✓</span> tab 7 · background
+<span class="pr">$</span> lbai -s 2 open news.ycombinator.com
+<span class="ok">✓</span> tab 8 · background
+<span class="pr">$</span> lbai -s 2 read
+<span class="dim">Hacker News — 1. Show HN: …</span></code></pre>
+        <div class="cmds"><span>-s N</span><span>open</span><span>read</span><span>click</span><span>type</span><span>extract</span><span>flow</span><span>map</span><span>screenshot</span></div>
+        <p class="term-foot">session 2 · port 47802 · its own key and tabs</p>
       </figure>
     </section>
 
@@ -255,6 +255,7 @@
         <div class="qa"><h3>Is it Chromium?</h3><p>On Windows, pages are drawn by Microsoft's WebView2, which is Chromium and already part of Windows 10 and 11. Everything around it is ours. On Linux it uses WebKitGTK.</p></div>
         <div class="qa"><h3>Why is it so small?</h3><p>The engine is not in the download. Your system already has it and keeps it updated.</p></div>
         <div class="qa"><h3>Is it really free?</h3><p>Yes. It is open source under the MIT license and shows no ads of its own.</p></div>
+        <div class="qa"><h3>Can two agents work at once?</h3><p>Yes. Start a session for each on lb://ai. Every session has its own port, key and tabs, and cannot touch your tabs or the other agent's.</p></div>
         <div class="qa"><h3>What leaves my PC?</h3><p>Encrypted sync data if you sign in, and the domains of sites you visit for shared suggestions unless you turn that off. Never full addresses or history.</p></div>
       </div>
     </section>
