@@ -31,7 +31,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo.png">
-  <link rel="stylesheet" href="/style.css?v=8">
+  <link rel="stylesheet" href="/style.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,8 +55,8 @@
   <header class="top">
     <a class="brand" href="/ka/"><img src="/logo.svg" alt="" width="28" height="28"> Light Browser</a>
     <nav>
-      <a href="/ka/#features">შესაძლებლობები</a>
-      <a href="/ka/#security">უსაფრთხოება</a>
+      <a href="/ka/#light">სიჩქარე</a>
+      <a href="/ka/#privacy">დაცვა</a>
       <a href="/ka/releases/" aria-current="page">ვერსიები</a>
       <a class="lang" href="/releases/" lang="en" hreflang="en" title="English">EN</a>
       <button id="theme-toggle" class="theme-btn" type="button" title="თემის შეცვლა" aria-label="თემის შეცვლა">
@@ -69,12 +69,11 @@
   <main class="page">
     <section class="page-head">
       <h1>ვერსიები და განახლებები</h1>
-      <p class="lead">Light Browser გაშვებისას ამოწმებს განახლებებს და SHA-256 შემოწმების შემდეგ ჩუმად აყენებს მათ.
-        ამ გვერდზე ყველა ვერსიაა თავისი შენიშვნებითა და ჩამოსატვირთი ფაილებით.</p>
+      <p class="lead">Light Browser განახლებებს თავად ეძებს, SHA-256-ით ამოწმებს და ჩუმად აყენებს. აქ ნახავთ ყველა ვერსიას, მის ცვლილებებსა და ფაილებს.</p>
       <div class="cta">
         <a id="download" class="btn primary" href="https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
-          უახლესის ჩამოტვირთვა
+          უახლესი ვერსიის ჩამოტვირთვა
         </a>
         <a id="portable" class="btn ghost" href="https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser.exe">პორტატული .exe</a>
         <a id="deb" class="btn ghost" href="https://github.com/ddatunashvili/light_browser/releases/latest">Linux .deb</a>
@@ -84,31 +83,31 @@
     </section>
 
     <section class="howto">
-      <h2>როგორ მუშაობს განახლება</h2>
+      <h2>როგორ ახლდება ბრაუზერი</h2>
       <ul>
-        <li><b>ავტომატურად.</b> გაშვებისას (არაუმეტეს 6 საათში ერთხელ) ბრაუზერი GitHub-იდან კითხულობს უახლეს ვერსიას. თუ ის უფრო ახალია, ინსტალერი იტვირთება, მისი checksum მოწმდება, ინსტალირდება და ბრაუზერი ხელახლა ეშვება.</li>
-        <li><b>ხელით.</b> გახსენით <code>⋮</code> მენიუ → <b>About</b> → <b>Check for updates</b>, ან ჩამოტვირთეთ ნებისმიერი ვერსია ქვემოთ და გაუშვით არსებულ ინსტალაციაზე.</li>
-        <li><b>რეკლამის ფილტრები</b> ცალკე ახლდება, დღეში ერთხელ, ბრაუზერის ახალი ვერსიის გარეშე. <code>⋮</code> → <b>Update ad filters now</b> აიძულებს განახლებას.</li>
-        <li><b>პორტატული</b> ვერსია თავად არ ახლდება; ჩამოტვირთეთ ახალი <code>LightBrowser.exe</code> და ჩაანაცვლეთ ძველი.</li>
-        <li><b>Linux.</b> ყოველ ვერსიას მოყვება <code>.deb</code> (Ubuntu 24.04+ / Debian 12+) და არქივი. აპლიკაცია შეტყობინებას აჩვენებს, როცა ახალი ვერსია არსებობს; დააყენეთ ახალი <code>.deb</code> <code>sudo apt install ./lightbrowser_*.deb</code>-ით.</li>
+        <li><b>ავტომატურად.</b> ბრაუზერი გაშვებისას (მაქსიმუმ 6 საათში ერთხელ) GitHub-ზე ახალ ვერსიას ეძებს. თუ იპოვა, ჩამოტვირთავს, საკონტროლო ჯამით შეამოწმებს, დააყენებს და თავიდან გაეშვება.</li>
+        <li><b>ხელით.</b> გახსენით <code>⋮</code> მენიუ → <b>About</b> → <b>Check for updates</b>. ან ქვემოთ ჩამოტვირთეთ სასურველი ვერსია და ძველზე დააყენეთ.</li>
+        <li><b>რეკლამის ფილტრები</b> ცალკე, დღეში ერთხელ ახლდება — ახალი ვერსია ამისთვის საჭირო არ არის. დაუყოვნებლივ განახლება: <code>⋮</code> → <b>Update ad filters now</b>.</li>
+        <li><b>პორტატული ვერსია</b> თავად არ ახლდება: ჩამოტვირთეთ ახალი <code>LightBrowser.exe</code> და ძველი ჩაანაცვლეთ.</li>
+        <li><b>Linux.</b> ყოველ ვერსიას აქვს <code>.deb</code> (Ubuntu 24.04+ / Debian 12+) და არქივი. ახალი ვერსიის გამოსვლისას აპი შეგატყობინებთ. დასაყენებლად: <code>sudo apt install ./lightbrowser_*.deb</code>.</li>
       </ul>
     </section>
 
     <section id="releases" class="releases" aria-live="polite">
-      <p class="muted">ვერსიები იტვირთება GitHub-იდან…</p>
-      <noscript><p>JavaScript გამორთულია. ვერსიები იხილეთ <a href="https://github.com/ddatunashvili/light_browser/releases">GitHub-ზე</a>.</p></noscript>
+      <p class="muted">ვერსიების სია იტვირთება…</p>
+      <noscript><p>JavaScript გამორთულია. ვერსიები ნახეთ <a href="https://github.com/ddatunashvili/light_browser/releases">GitHub-ზე</a>.</p></noscript>
     </section>
   </main>
 
   <footer>
     <a class="madeby" href="https://404friends.ge" target="_blank" rel="noopener">
       <img src="/404friends.png" alt="404 Friends" width="34" height="34">
-      <span>შექმნილია <b>404 Friends</b>-ის მიერ<small>404friends.ge</small></span>
+      <span>ქმნის <b>404 Friends</b><small>404friends.ge</small></span>
     </a>
     <p>Light Browser · MIT ლიცენზია · <a href="https://github.com/ddatunashvili/light_browser" target="_blank" rel="noopener">GitHub</a> · <a href="/ka/">მთავარი</a> · <a href="/releases/" lang="en">English</a></p>
   </footer>
 
-  <script src="/app.js?v=8"></script>
-  <script src="/releases.js?v=7"></script>
+  <script src="/app.js?v=9"></script>
+  <script src="/releases.js?v=9"></script>
 </body>
 </html>

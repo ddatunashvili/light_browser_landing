@@ -8,12 +8,12 @@
   var CACHE_TTL = 15 * 60 * 1000;
   var lang = (document.documentElement.lang || 'en').slice(0, 2);
   var T = lang === 'ka' ? {
-    latest: 'უახლესი', pre: 'წინასწარი', installer: 'Windows ინსტალერი', portable: 'Windows პორტატული', checksum: 'checksum', deb: 'Linux .deb (Ubuntu/Debian)', tgz: 'Linux არქივი (.tar.gz)',
-    downloads: 'ჩამოტვირთვა', released: 'გამოვიდა', noNotes: 'ამ ვერსიას შენიშვნები არ აქვს.', checksums: 'Checksums', other: 'სხვა ფაილები', win: 'Windows', lin: 'Linux', helper: 'იმპორტის დამხმარე, ბრაუზერი თავად ტვირთავს საჭიროებისას',
-    error: 'ვერსიების სია ვერ ჩაიტვირთა. იხილეთ GitHub-ზე.', empty: 'ვერსიები ჯერ არ არის.', locale: 'ka-GE'
+    latest: 'უახლესი', pre: 'წინასწარი', installer: 'Windows ინსტალერი', portable: 'Windows პორტატული', checksum: 'საკონტროლო ჯამი', deb: 'Linux .deb (Ubuntu/Debian)', tgz: 'Linux არქივი (.tar.gz)',
+    downloads: 'ჩამოტვირთვა', released: 'გამოვიდა', noNotes: 'ამ ვერსიას შენიშვნები არ აქვს.', checksums: 'საკონტროლო ჯამები', other: 'სხვა ფაილები', win: 'Windows', lin: 'Linux', helper: 'იმპორტის დამხმარე, ბრაუზერი თავად ტვირთავს საჭიროებისას',
+    error: 'ვერსიების სია ვერ ჩაიტვირთა. ნახეთ GitHub-ზე.', empty: 'ვერსიები ჯერ არ არის.', locale: 'ka-GE'
   } : {
-    latest: 'Latest', pre: 'Pre-release', installer: 'Windows installer', portable: 'Windows portable', checksum: 'checksum', deb: 'Linux .deb (Ubuntu/Debian)', tgz: 'Linux tarball (.tar.gz)',
-    downloads: 'downloads', released: 'released', noNotes: 'No notes for this release.', checksums: 'Checksums', other: 'Other files', win: 'Windows', lin: 'Linux', helper: 'import helper, the browser downloads it itself when needed',
+    latest: 'Latest', pre: 'Pre-release', installer: 'Windows installer', portable: 'Windows portable', checksum: 'საკონტროლო ჯამი', deb: 'Linux .deb (Ubuntu/Debian)', tgz: 'Linux tarball (.tar.gz)',
+    downloads: 'downloads', released: 'released', noNotes: 'No notes for this release.', checksums: 'საკონტროლო ჯამები', other: 'Other files', win: 'Windows', lin: 'Linux', helper: 'import helper, the browser downloads it itself when needed',
     error: 'Could not load the release list. See GitHub.', empty: 'No releases yet.', locale: 'en-US'
   };
 

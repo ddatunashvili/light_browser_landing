@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Light Browser — სწრაფი, მინიმალური ბრაუზერი Windows-ისა და Linux-ისთვის ჩაშენებული რეკლამის ბლოკერით</title>
-  <meta name="description" content="Light Browser არის ~5 MB ზომის ნატიური ბრაუზერი Windows-ისა და Linux-ისთვის იმ ვებ-ძრავზე, რომელიც თქვენს სისტემას უკვე აქვს. ავტომატურად განახლებადი რეკლამის ბლოკერი, YouTube-ის რეკლამების გამოტოვება, ტაბების დაძინება, ბოლოდან ბოლომდე დაშიფრული სინქრონიზაცია, ჭკვიანი მისამართების ველი, იმპორტი Chrome, Edge, Firefox-იდან. უფასო ჩამოტვირთვა.">
+  <title>Light Browser — მსუბუქი და სწრაფი ბრაუზერი Windows-ისა და Linux-ისთვის</title>
+  <meta name="description" content="Light Browser 5 მეგაბაიტიანი ბრაუზერია Windows-ისა და Linux-ისთვის: ჩაშენებული რეკლამის ბლოკერი, YouTube რეკლამის გარეშე, ტაბების დაძინება და დაშიფრული სინქრონიზაცია. უფასო და ღია კოდის.">
   <meta name="keywords" content="ბრაუზერი, სწრაფი ბრაუზერი, მსუბუქი ბრაუზერი, linux ბრაუზერი, რეკლამის ბლოკერი, youtube რეკლამის ბლოკერი, windows ბრაუზერი, უფასო ბრაუზერი, light browser, lightweight browser, ad blocker browser, ქართული ბრაუზერი">
   <meta name="author" content="404 Friends">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://lightbrowser.net/ka/">
   <link rel="alternate" hreflang="en" href="https://lightbrowser.net/">
   <link rel="alternate" hreflang="ka" href="https://lightbrowser.net/ka/">
@@ -19,8 +19,8 @@
   <meta property="og:site_name" content="Light Browser">
   <meta property="og:locale" content="ka_GE">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="Light Browser — სწრაფი, მინიმალური ბრაუზერი Windows-ისა და Linux-ისთვის">
-  <meta property="og:description" content="~5 MB ნატიური ბრაუზერი ავტომატურად განახლებადი რეკლამის ბლოკერით, YouTube-ის რეკლამების გამოტოვებით, დაშიფრული სინქრონიზაციითა და ჭკვიანი მისამართების ველით. უფასო Windows 10/11-ისთვის.">
+  <meta property="og:title" content="Light Browser — მსუბუქი და სწრაფი ბრაუზერი">
+  <meta property="og:description" content="5 მეგაბაიტიანი ბრაუზერი ჩაშენებული რეკლამის ბლოკერით, ტაბების დაძინებით და დაშიფრული სინქრონიზაციით. უფასოა Windows-ისა და Linux-ისთვის.">
   <meta property="og:image" content="https://lightbrowser.net/og-image.png">
   <meta property="og:image:secure_url" content="https://lightbrowser.net/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -28,15 +28,15 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Light Browser-ის ლოგო: თეთრი ელვა ლურჯ გრადიენტზე">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Light Browser — სწრაფი, მინიმალური ბრაუზერი Windows-ისა და Linux-ისთვის">
-  <meta name="twitter:description" content="~5 MB ნატიური ბრაუზერი ავტომატურად განახლებადი რეკლამის ბლოკერით, YouTube-ის რეკლამების გამოტოვებით და დაშიფრული სინქრონიზაციით.">
+  <meta name="twitter:title" content="Light Browser — მსუბუქი და სწრაფი ბრაუზერი">
+  <meta name="twitter:description" content="5 მეგაბაიტიანი ბრაუზერი ჩაშენებული რეკლამის ბლოკერით, ტაბების დაძინებით და დაშიფრული სინქრონიზაციით. უფასოა Windows-ისა და Linux-ისთვის.">
   <meta name="twitter:image" content="https://lightbrowser.net/og-image.png">
   <meta name="twitter:image:alt" content="Light Browser-ის ლოგო">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo.png">
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=8">
+  <link rel="stylesheet" href="/style.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,7 +47,7 @@
         "name": "Light Browser",
         "operatingSystem": "Windows 10, Windows 11, Linux",
         "applicationCategory": "BrowserApplication",
-        "description": "მინიმალური, სწრაფი Windows ბრაუზერი ავტომატურად განახლებადი რეკლამის ბლოკერით, YouTube-ის რეკლამების გამოტოვებით, პაროლების მენეჯერით, ჭკვიანი მისამართების ველითა და ბოლოდან ბოლომდე დაშიფრული სინქრონიზაციით.",
+        "description": "Light Browser 5 მეგაბაიტიანი ბრაუზერია Windows-ისა და Linux-ისთვის: ჩაშენებული რეკლამის ბლოკერი, YouTube რეკლამის გარეშე, ტაბების დაძინება და დაშიფრული სინქრონიზაცია. უფასო და ღია კოდის.",
         "url": "https://lightbrowser.net/ka/",
         "image": "https://lightbrowser.net/logo.png",
         "screenshot": "https://lightbrowser.net/screenshot.jpg",
@@ -70,13 +70,13 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">შინაარსზე გადასვლა</a>
+  <a class="skip" href="#main">მთავარ ნაწილზე გადასვლა</a>
   <header class="top">
     <a class="brand" href="/ka/"><img src="/logo.svg" alt="" width="26" height="26"> Light Browser</a>
     <nav>
-      <a href="#speed">სიჩქარე</a>
+      <a href="#light">სიჩქარე</a>
       <a href="#ads">ბლოკერი</a>
-      <a href="#privacy">კონფიდენციალურობა</a>
+      <a href="#privacy">დაცვა</a>
       <a href="#ai">AI</a>
       <a href="/ka/releases/">ვერსიები</a>
       <a class="lang" href="/" lang="en" hreflang="en" title="English">EN</a>
@@ -84,244 +84,199 @@
         <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
         <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       </button>
+      <a class="btn primary nav-dl" href="#get">ჩამოტვირთვა</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero">
-      <p class="eyebrow"><span id="version" class="badge">უახლესი</span> უფასო და ღია კოდის · MIT</p>
-      <h1>იბრაუზერე მსუბუქად.<span>დაბლოკე რეკლამა. დაასინქრონე უსაფრთხოდ.</span></h1>
-      <p class="lead">5 MB ზომის ბრაუზერი Windows-ისა და Linux-ისთვის, რომელიც თქვენს სისტემაში უკვე არსებულ ვებ-ძრავზე მუშაობს. რეკლამა ჩატვირთვამდე იშლება, უმოქმედო ტაბები იძინებს, პაროლები კი ბოლოდან ბოლომდე დაშიფრულად სინქრონიზდება.</p>
+      <p class="eyebrow"><span id="version" class="badge">უახლესი</span><span>უფასო და ღია კოდის</span></p>
+      <h1>5 მეგაბაიტიანი ბრაუზერი.</h1>
+      <p class="lead">Light Browser მუშაობს ვებ-ძრავზე, რომელიც Windows-სა და Linux-ში უკვე ჩაშენებულია. ამიტომ წამში ირთვება, რეკლამას ჩატვირთვამდე ბლოკავს და გამოუყენებელ ტაბებს აძინებს.</p>
       <div class="hero-cta">
-        <a id="hero-dl" class="btn primary big" href="https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe" data-win="ჩამოტვირთვა Windows-ისთვის" data-linux="ჩამოტვირთვა Linux-ისთვის (.deb)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span>ჩამოტვირთვა Windows-ისთვის</span></a>
-        <a class="btn text" href="#get">სხვა ვერსიები <span aria-hidden="true">↓</span></a>
+        <a id="hero-dl" class="btn primary big" href="https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe" data-linux="ჩამოტვირთვა Linux-ისთვის"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span>ჩამოტვირთვა Windows-ისთვის</span></a>
+        <a class="btn ghost big" href="#get">Linux და სხვა ფაილები</a>
       </div>
       <p class="hero-meta" id="hero-meta">Windows 10 / 11 · 64-bit</p>
-      <figure class="shot">
-        <div class="shot-frame"><img src="/screenshot.jpg" alt="Light Browser-ში გახსნილი Wikipedia, ინსტრუმენტთა პანელზე რეკლამის ბლოკერის მრიცხველით" width="1400" height="758" loading="eager" fetchpriority="high"></div>
-      </figure>
-      <div class="stats" role="list">
-        <div class="stat" role="listitem"><b id="stat-win">5.2 MB</b><span>Windows ინსტალერი</span></div>
-        <div class="stat" role="listitem"><b id="stat-linux">370 KB</b><span>Linux პაკეტი</span></div>
-        <div class="stat" role="listitem"><b>~60 მწ</b><span>ფანჯრის მზადყოფნამდე</span></div>
-        <div class="stat" role="listitem"><b>< 0.5 წმ</b><span>პირველ გვერდამდე</span></div>
-        <div class="stat" role="listitem"><b>~1 მკწ</b><span>რეკლამის შემოწმება მოთხოვნაზე</span></div>
-      </div>
-    </section>
 
-    <section id="speed" class="block">
-      <header class="sh">
-        <p class="kicker">სიჩქარე</p>
-        <h2>პატარა დისკზე. მშვიდი ფონზე.</h2>
-        <p class="intro">არც Electron, არც ჩაშენებული ძრავი. Light Browser არის თხელი C++ გარსი WebView2-ზე Windows-ში და WebKitGTK-ზე Linux-ში, ამიტომ მძიმე ნაწილი უკვე თქვენს კომპიუტერზეა და მას სისტემა ანახლებს.</p>
-      </header>
-      <div class="bento">
-        <article class="tile wide reveal"><h3>ტაბების დაძინება და ღრმა ძილი</h3><p>ფონური ტაბები 30 წამში ჩერდება და 10 წუთი უმოქმედობის შემდეგ მეხსიერებიდან იტვირთება. ჩაკეცეთ ფანჯარა რამდენიმე წუთით და მთელი ძრავი ითიშება — რჩება მხოლოდ რამდენიმე MB. აუდიოს ან ვიდეოს დაკვრისას არაფერი ჩერდება: ჩაკეცეთ ფანჯარა YouTube-ით ან მუსიკით და დაკვრა გაგრძელდება. ფონურ ტაბში გახსნილი გვერდი სურათებსა და ავტომატურ დაკვრას მანამ იკავებს, სანამ მას არ შეხედავთ, ხოლო ვებ-აპლიკაციები, მაგალითად Gmail, მაინც ბოლომდე იტვირთება.</p><ol class="life"><li><b>აქტიური</b><span>რენდერდება</span></li><li><b>შეჩერებული</b><span>30 წმ-ის შემდეგ</span></li><li><b>გადმოტვირთული</b><span>10 წთ-ის შემდეგ</span></li><li><b>ძრავი გამორთულია</b><span>ჩაკეცვისას</span></li></ol></article>
-        <article class="tile reveal"><p class="big-num">60<small>ms</small></p><h3>სწრაფი პირველივე დაწკაპუნებიდან</h3><p>ფანჯარა დაახლოებით 60 მილიწამში მზადაა, პირველი გვერდი კი ნახევარ წამზე ნაკლებში იტვირთება, დაახლოებით ორჯერ უფრო სწრაფად, ვიდრე ადრე. Light Browser წინასწარ ამყარებს კავშირს იმ საიტებთან, რომლებსაც ყველაზე ხშირად სტუმრობთ, და ძიების სისტემასთან აკრეფისას, მაგრამ მხოლოდ საკუთარი გვერდებიდან, არასოდეს ვებსაიტებიდან და არასოდეს private ტაბებში. ჩაკეცილ მდგომარეობაში თითქმის არ იყენებს პროცესორს.</p></article>
-        <article class="tile reveal"><h3>პატარა ნატიური გარსი</h3><p>~5 MB C++ აპლიკაცია. არც Electron, არც ჩაშენებული ძრავი. Windows-ზე რენდერინგს Chromium აკეთებს Microsoft Edge WebView2-ის მეშვეობით, Linux-ზე — სისტემური WebKitGTK ძრავი. იგივე რეკლამის ბლოკერი, იგივე გვერდები, იგივე პარამეტრები.</p></article>
-        <article class="tile reveal"><h3>იქიდან აგრძელებს, სადაც გაჩერდით</h3><p>ბოლო სესია მძინარე ჩანაცვლებებად ბრუნდება. მხოლოდ ის ტაბი იტვირთება, რომელსაც უყურებთ — გაშვება ერთი გვერდი ღირს, არა ოცი.</p></article>
-        <article class="tile reveal"><h3>თეთრი ციმციმის გარეშე</h3><p>გვერდის ჩატვირთვისა თუ გადამისამართებისას ცარიელი ხედი ბრაუზერის საკუთარ მუქ ნაცრისფერს ინარჩუნებს და თეთრად არ აციმციმდება. ⋮ მენიუ და მარჯვენა ღილაკის ყველა მენიუც მუქია.</p></article>
-      </div>
-    </section>
-
-    <section id="ads" class="block split">
-      <div class="split-text">
-        <header class="sh">
-          <p class="kicker">რეკლამის ბლოკერი</p>
-          <h2>რეკლამა ჩატვირთვამდე ქრება.</h2>
-          <p class="intro">Brave-ის ღია კოდის adblock-rust ძრავი EasyList-ის სრულ სინტაქსს ჩვენს ჰოსტებისა და URL-ების წესებთან ერთად ამუშავებს. ფილტრების სიები თავისით ახლდება ყოველ რამდენიმე საათში, ახალი ვერსიის გარეშე.</p>
-        </header>
-        <div class="list">
-          <article class="item"><h3>რეკლამის ბლოკერი, რომელიც თავად ახლდება</h3><p>ჩვენს ჰოსტებისა და URL-ების ბლოკირებას ახლა Brave-ის ღია კოდის adblock-rust ძრავიც ემატება, ასე რომ EasyList-ის სრული სინტაქსი მუშაობს: წესები მხოლოდ სკრიპტებისთვის ან სურათებისთვის, შაბლონები და გამონაკლისები, რომლებიც საიტებს გამართულად ამუშავებს. ფილტრების სიები ავტომატურად ახლდება, კომპილირებული ძრავი ინახება, ამიტომ გაშვება მყისიერი რჩება, ხოლო თითო მოთხოვნის შემოწმებას დაახლოებით ერთი მიკროწამი სჭირდება.</p></article>
-          <article class="item"><h3>YouTube, Spotify, Twitch</h3><p>YouTube-ის რეკლამები წყაროშივე იშლება: რეკლამის განთავსებები ყოველი პლეერის პასუხიდან ამოიჭრება მანამ, სანამ პლეერი მას დაინახავს, ამიტომ რეკლამა საერთოდ არ იტვირთება და არაფრის გამოტოვება არ სჭირდება. „რეკლამის ბლოკერები აკრძალულია“ ფანჯარა იხურება, Spotify-სა და Twitch-ის რეკლამები კი უხმოდ უკრავს. გამოტოვება მხოლოდ რეკლამას ეხება: გახსნილ ვიდეოს ხმას არ უთიშავს, არ აჩქარებს და ბოლოში არ გადაახტუნებს, ამიტომ მიქსები და პლეილისტები ბოლომდე უკრავს. თუ <strong>AD</strong>-ს youtube.com-ისთვის გამორთავთ, პლეერს საერთოდ არაფერი ეხება.</p></article>
+      <figure class="stage" role="img" aria-label="Light Browser-ის ფანჯრის ილუსტრაცია">
+        <div class="win shot-frame">
+          <div class="win-tabs">
+            <span class="wt on"><i class="fav f1"></i>Wikipedia<em>×</em></span>
+            <span class="wt"><i class="fav f2"></i>GitHub</span>
+            <span class="wt zz"><i class="fav f3"></i>YouTube<small>z</small></span>
+            <span class="wt-add">+</span>
+            <span class="win-ctl"><i></i><i></i><i></i></span>
+          </div>
+          <div class="win-bar">
+            <span class="wb-nav"><i></i><i></i><i></i></span>
+            <span class="wb-url"><i class="lock"></i>ka.wikipedia.org/wiki/ბრაუზერი</span>
+            <span class="wb-ad">AD <b>128</b></span>
+          </div>
+          <div class="win-page" aria-hidden="true">
+            <div class="wp-side"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="wp-main"><b></b><i class="w90"></i><i></i><i class="w80"></i><i class="w60"></i><div class="wp-img"></div><i></i><i class="w90"></i><i class="w70"></i></div>
+            <div class="wp-aside"><div class="wp-card"></div><i></i><i class="w60"></i></div>
+          </div>
         </div>
-      </div>
-      <figure class="mock reveal" aria-label="AD მენიუს ილუსტრაცია">
-        <div class="mock-head"><span class="mock-ad">AD</span><span>youtube.com</span></div>
-        <div class="mock-row"><span>რეკლამის ბლოკირება ამ საიტზე</span><span class="tg on" aria-hidden="true"></span></div>
-        <div class="mock-row"><span>პოპაპები და გადამისამართებები</span><span class="tg on" aria-hidden="true"></span></div>
-        <div class="mock-row"><span>AdGuard გაფართოება<small>არჩევითი · დაახლ. 200 MB</small></span><span class="tg" aria-hidden="true"></span></div>
-        <div class="mock-foot"><span class="dot"></span>ფილტრები განახლდა 2 სთ-ის წინ</div>
+        <div class="callout c1"><span class="co-ic co-ad">AD</span>დაიბლოკა 128 რეკლამა</div>
+        <div class="callout c2"><span class="co-ic co-zz">z</span>YouTube-ს სძინავს · 0 MB</div>
       </figure>
-      <div class="list cols3 split-full">
-        <article class="item"><h3>პოპაპებისა და გადამისამართებების ბლოკერი</h3><p>საიტები, რომლებიც ზედაპირზე დაწკაპებისას სხვა საიტს ახალ ტაბში ხსნიან ან სკრიპტით სხვაგან გადაგიყვანენ, შეიძლება შეჩერდეს ერთი საიტისთვის ან ყველგან <strong>AD</strong> მენიუდან. ნამდვილი ბმულები, ღილაკები და ფორმები ისევ მუშაობს; უკან, წინ და განახლება არასდროს იბლოკება.</p></article>
-        <article class="item"><h3>AdGuard, თუ გსურთ</h3><p>ჩაშენებული ბლოკერი უკვე იყენებს Brave-ის EasyList-ის სრულ ძრავს, ამიტომ ღია კოდის AdGuard გაფართოება ახლა არჩევითია: ერთი ჩამრთველი პარამეტრებში ან AD მენიუში მას დამატებითი დაფარვისთვის ჩართავს. ნაგულისხმევად გამორთულია, რადგან მისი პროცესი დაახლოებით 200 MB მეხსიერებას იყენებს, ხოლო Light Browser მის გარეშეც მსუბუქი რჩება.</p></article>
-        <article class="item"><h3>ვინ არის ამ გვერდზე</h3><p>ხელსაწყოთა ზოლის ღილაკი ითვლის მესამე მხარეებს მიმდინარე გვერდზე. დააწკაპუნეთ და ტრეკერების ხე პირდაპირ მის ქვეშ გამოჩნდება: წითელი დაბლოკილი, მწვანე დაშვებული სერვისი, ნაცრისფერი ჩვეულებრივი მესამე მხარე.</p></article>
-      </div>
-    </section>
 
-    <section id="privacy" class="block">
-      <header class="sh">
-        <p class="kicker">კონფიდენციალურობა</p>
-        <h2>კონფიდენციალურობის შვიდი დონე, ერთი დაწკაპუნებით.</h2>
-        <p class="intro">აირჩიეთ დონე ახალი ტაბებისთვის ან გახსენით ნებისმიერი ტაბი რომელიმე დონეში. ყოველი დონე წინა დონეების ყველაფერს მოიცავს.</p>
-      </header>
-      <ol class="ladder reveal">
-          <li style="--i:0"><b>Normal</b><span>ტრეკერები, თვალთვალის პარამეტრები და CNAME-ით შენიღბული ტრეკერები იბლოკება.</span></li>
-          <li style="--i:1"><b>Private</b><span>დროებითი cookie-ები, საცავი და ქეში. ისტორიის გარეშე.</span></li>
-          <li style="--i:2"><b>Shadow</b><span>თითოეული საიტი საკუთარ იზოლირებულ გარემოში.</span></li>
-          <li style="--i:3"><b>Mask</b><span>სტანდარტული მოწყობილობა, ამიტომ Mask მომხმარებლები ერთნაირად გამოიყურებიან.</span></li>
-          <li style="--i:4"><b>Ghost</b><span>ახალი იდენტობა ყოველ ტაბზე, UTC დროის სარტყელი, WebRTC მხოლოდ relay-ით.</span></li>
-          <li style="--i:5"><b>Disposable</b><span>Ghost, რომელიც ტაბის დახურვისთანავე ნადგურდება.</span></li>
-          <li style="--i:6"><b>Ghost Internet</b><span>ყველაფერი ერთი ჩამრთველით.</span></li>
-      </ol>
-      <div class="list cols3">
-        <article class="item"><h3>Shadow და Ghost</h3><p>Shadow თითოეულ საიტს საკუთარ იზოლირებულ გარემოს აძლევს, ასე რომ საიტები ერთმანეთს ვერ ხედავენ. Ghost ყოველ ტაბს ახალ დროებით იდენტობას ამატებს (<code>GHOST #A71F</code>), რომელიც ტაბის დახურვისას ქრება.</p></article>
-        <article class="item"><h3>Mask: ერთი სტანდარტული მოწყობილობა</h3><p>Canvas, WebGL, აუდიო, შრიფტები, ეკრანი, CPU, მეხსიერება, დროის სარტყელი, WebRTC და client hints სტანდარტიზებულია და არა შემთხვევითი, რათა ნიღბიანი მომხმარებლები ერთმანეთს ჰგავდნენ.</p></article>
-        <article class="item"><h3>კონფიდენციალურობის დაფა</h3><p>თითო საიტისთვის: დაბლოკილი ტრეკერები, ქუქიები და სკრიპტები, fingerprint-ის მცდელობები, გასუფთავებული ბმულები, მესამე მხარის მოთხოვნები, იდენტობის გამჟღავნების მაჩვენებელი და ტრეკერების კავშირების გრაფი. ღილაკები: Hide me, Erase trail, Destroy identity.</p></article>
-        <article class="item"><h3>პერსონები</h3><p>დასახელებული იდენტობები — Work, Personal, Anonymous — თითოეულს საკუთარი ქუქიები, საცავი, ისტორია და ნებართვები აქვს და პარალელურად მუშაობს.</p></article>
-        <article class="item"><h3>IP-ის დამალვა: ჩაშენებული Tor</h3><p>ერთი დაწკაპუნებით Tor ჩამოიტვირთება torproject.org-იდან და ყველა ტაბი მასში გაივლის. ახალი წრედი მოთხოვნისთანავე, სტატუსი ხელსაწყოთა ზოლში. ანონიმური, უფასო, მოხალისეების ქსელი; უფრო ნელია და ზოგი საიტი ბლოკავს.</p></article>
-        <article class="item"><h3>უფასო პროქსების პული</h3><p>საჯარო პროქსების სიები ავტომატურად იტვირთება, მოწმდება და იცვლება; იმარჯვებს ყველაზე სწრაფი. განზრახ არის მონიშნული როგორც არასანდო: მათ უცხო ადამიანები მართავენ, ამიტომ გამოიყენეთ მხოლოდ ჩვეულებრივი დათვალიერებისთვის, არასდროს ავტორიზაციისთვის. ან შეიყვანეთ საკუთარი პროქსი.</p></article>
-      </div>
-    </section>
-
-    <section id="sync" class="block split rev">
-      <div class="split-text">
-        <header class="sh">
-          <p class="kicker">თქვენი მონაცემები</p>
-          <h2>წამოიღეთ ყველაფერი. არაფერი დაკარგოთ.</h2>
-          <p class="intro">გადმოიტანეთ მონაცემები ახლანდელი ბრაუზერიდან, შემდეგ კი სინქრონიზაცია პაროლებს, სანიშნეებს, პარამეტრებსა და გაფართოებებს სხვა კომპიუტერებზე გადაიტანს. ყველაფერი თქვენი საიდუმლო ფრაზით იშიფრება, სანამ კომპიუტერს დატოვებს.</p>
-        </header>
-        <div class="list">
-          <article class="item"><h3>დაშიფრული სინქრონიზაცია, ავტომატურად</h3><p>შედით ახალ კომპიუტერზე და ყველაფერი ადგილზე დაგხვდებათ: პაროლები, ავტოშევსება, სანიშნეები, პარამეტრები და Chrome Web Store-ის გაფართოებები. ცვლილებები მოწყობილობებს შორის თავისით გადადის ყოველ რამდენიმე წუთში. იშიფრება თქვენს კომპიუტერზე თქვენივე საიდუმლო ფრაზით; სერვერი მხოლოდ დაშიფრულ მონაცემებს ხედავს.</p></article>
-          <article class="item"><h3>პაროლების მენეჯერი</h3><p>შენახული პაროლები ერთ ადგილას: ძებნა, დახარისხება, ჯგუფური მონიშვნა და წაშლა, ადგილზევე რედაქტირება, დუბლიკატების აღნიშვნა, კოპირება და ძლიერი პაროლების გენერაცია. იმპორტი ყველა პაროლს ინახავს, ერთი საიტის ორ ჩანაწერსაც კი. ავტოშევსება თავად შეგიყვანთ, ხოლო სახელებს, მისამართებსა და ელფოსტას საკუთარი ავტოშევსების გვერდი აქვს. თუ ერთი საიტისთვის რამდენიმე ანგარიში გაქვთ შენახული, ივსება ის, რომლითაც ბოლოს შეხვედით, დანარჩენი კი სიაში გეთავაზებათ — არჩევანი თქვენია. სია მუშაობს მკაცრ ავტორიზაციის გვერდებზეც, Google-ის ჩათვლით, და იქ, სადაც ჯერ მისამართს ითხოვენ, ელფოსტის ველზე გამოდის.</p></article>
-        </div>
-      </div>
-      <figure class="spec reveal">
-        <p class="spec-l">იმპორტი</p>
-        <ul class="chips"><li>Chrome</li><li>Edge</li><li>Brave</li><li>Opera</li><li>Opera GX</li><li>Vivaldi</li><li>Yandex</li><li>Firefox</li></ul>
-        <p class="spec-l">სინქრონიზაციის დაშიფვრა</p>
-        <p class="spec-v">AES-256-GCM<br>PBKDF2-SHA256 · 210 000 რაუნდი<br>სერვერი მხოლოდ დაშიფრულს ხედავს</p>
-      </figure>
-      <div class="list cols3 split-full">
-        <article class="item"><h3>ყველაფრის იმპორტი</h3><p>სანიშნეები, ისტორია, შენახული პაროლები და ავტოშევსება Chrome, Edge, Brave, Opera, Vivaldi და Firefox-იდან. Firefox-ის პაროლები მისივე გასაღებების საცავით იშიფრება. Opera GX, Yandex და ამ ბრაუზერების Beta/Developer ვერსიებიც იკითხება.</p></article>
-        <article class="item"><h3>პაროლების სწორად შენახვა</h3><p>წარმატებული ავტორიზაციის შემდეგ პატარა ზოლი გთავაზობთ პაროლის შენახვას ან განახლებას. არაფერი ინახება თქვენი თანხმობის გარეშე, ხოლო „არასდროს ამ საიტისთვის“ იმახსოვრება.</p></article>
-        <article class="item"><h3>გაფართოებები და Chrome Web Store</h3><p>გახსენით ნებისმიერი გაფართოება Chrome Web Store-ში და დააჭირეთ <strong>Add to Light Browser</strong>-ს: ის Google-იდან ჩამოიტვირთება და თქვენი დადასტურების შემდეგ დაყენდება. გაფართოებები ასევე იტვირთება საქაღალდიდან, <code>.zip</code>-იდან ან <code>.crx</code>-იდან. თითოეული თავის CPU-სა და მეხსიერებას რეალურ დროში აჩვენებს მწვანე, ყვითელი ან წითელი ფერით გაფართოებებისა და რესურსების გვერდებზე, ასე რომ მძიმე გაფართოება ვერ დაიმალება.</p></article>
-      </div>
-    </section>
-
-    <section id="ai" class="block split">
-      <div class="split-text">
-        <header class="sh">
-          <p class="kicker">AI კავშირი</p>
-          <h2>მიეცით აგენტს ტაბების მართვა.</h2>
-          <p class="intro">დააკავშირეთ Claude ან სხვა აგენტი ლოკალური კავშირით და ერთჯერადი გასაღებით. ის ხსნის და კითხულობს გვერდებს, აწკაპუნებს, კრეფს და ნასწავლს სცენარებად ინახავს, რომლებსაც ერთი ბრძანებით იმეორებს.</p>
-        </header>
-        <div class="list"><article class="item"><h3>AI კავშირი</h3><p>მიეცით AI აგენტს, მაგალითად Claude-ს, თქვენი ტაბების მართვის საშუალება. დააჭირეთ <strong>AI</strong>-ს ხელსაწყოთა ზოლში, შემდეგ <strong>Connect</strong>-ს და ჩასვით მოკლე prompt. აგენტი იღებს პატარა ბრძანების ხაზის ხელსაწყოს გვერდების გასახსნელად, წასაკითხად, დასაწკაპუნებლად, ტექსტის ასაკრეფად და სქრინშოტებისთვის. მას შეუძლია გამოთვლილი მოქმედებები შეინახოს თითოეული საიტისთვის დასახელებულ, ხელახლა გამოსაყენებელ სცენარად, დაიმახსოვროს ელემენტები სახელით, რამდენიმე გვერდიდან სიები CSV-ში ამოიღოს და ერთი და იგივე სამუშაო ბევრ გვერდზე პარალელურ ტაბებში გაუშვას, ასე რომ განმეორებითი დავალება ერთ ბრძანებას და ძალიან ცოტა ტოკენს მოითხოვს. სცენარების ჩაწერა თქვენც შეგიძლიათ Record ღილაკით. დაკავშირება მხოლოდ ამ კომპიუტერიდან შეიძლება, გასაღები ყოველ ჯერზე იცვლება, ხოლო private ტაბებს აგენტი ვერ ხედავს.</p></article></div>
-      </div>
-      <figure class="term reveal">
-        <div class="term-bar"><i></i><i></i><i></i><span>lbai</span></div>
-        <pre><code><span class="pr">&gt;</span> node lbai.mjs help
-<span class="cmds"><span>tabs</span> <span>open</span> <span>navigate</span> <span>snapshot</span> <span>click</span> <span>type</span> <span>select</span> <span>read</span> <span>extract</span> <span>flow</span> <span>map</span> <span>parallel</span> <span>screenshot</span> <span>eval</span></span></code></pre>
-        <figcaption>მხოლოდ 127.0.0.1 · ყოველ ჯერზე ახალი გასაღები · private ტაბები უხილავია</figcaption>
-      </figure>
-    </section>
-
-    <section id="features" class="block">
-      <header class="sh">
-        <p class="kicker">დანარჩენი</p>
-        <h2>დეტალები, რომლებიც ერთად ბევრს ნიშნავს.</h2>
-      </header>
-      <div class="list cols3 dense">
-        <article class="item"><h3>მისამართი თავად სრულდება</h3><p>აკრიფეთ <code>you</code> და ველი თავად ავსებს <code>youtube.com</code>-ს, შემოთავაზებული ნაწილი მონიშნულია: Enter პირდაპირ გადაგიყვანთ, შემდეგი ასო შეაცვლის, Backspace კი წაშლის. შევსება ეყრდნობა იმ საიტებს, რომლებსაც ნამდვილად ხსნით — ისტორია, სანიშნეები, მიმდინარე სესია — და საზიარო პულიდან; არასოდეს — მისამართის შუაგიდან ან წაშლისას.</p></article>
-        <article class="item"><h3>ჭკვიანი მისამართების ველი</h3><p>დახარისხებული შეთავაზებები თქვენი სანიშნეებიდან და ისტორიიდან, პლუს პოპულარული საიტები და გვერდები, რომლებსაც Light Browser-ის სხვა მომხმარებლები სტუმრობენ — დაჯგუფებული ტიპის მიხედვით: ვიდეო, მუსიკა, დეველოპმენტი, სიახლეები და სხვა. აირჩიეთ დაწკაპუნებით ან ისრებით.</p></article>
-        <article class="item"><h3>ტაბები, რომლებიც მეტს აჩვენებენ</h3><p>თითოეულ ტაბს საიტის ხატულა აქვს, დახურვის ღილაკი მხოლოდ აქტიურ ან კურსორქვეშა ტაბზე ჩანს და დაწკაპებამდე ინათება, ხოლო ტაბების ზოლზე გადატანილი მონიშნული ტექსტი ან ბმული ახალ ტაბში იხსნება. ზოლი ზემოთ რჩება, სანამ თავად არ ჩართავთ გვერდით სიას: პარამეტრებში აირჩიეთ ან ყოველთვის, ან ტაბების რაოდენობა, რომლის შემდეგაც გვერდით გადავა. შუა ღილაკით ან Ctrl-ით დაწკაპუნებისას ბმული იხსნება ფონზე, გვერდი კი იქვე რჩება. ტაბის გადაადგილებისას იგი კურსორს მიყვება; ზოლიდან გამოტანისას კი მოძრავ ასლად იქცევა და შეგიძლიათ ცალკე ფანჯარაში ჩააგდოთ.</p></article>
-        <article class="item"><h3>ტაბები, რომლებიც ხელს არ გიშლის</h3><p>ჩაამაგრეთ ტაბები, დააჯგუფეთ ფერებით, ათი და მეტი ტაბისას კი ზოლი ვერტიკალურ სიად იქცევა. გადაატარეთ მაუსი ტაბს და ნახავთ მის RAM-ს; წითელი წერტილი მძიმე ტაბს აღნიშნავს და ერთი დაწკაპუნებით ათავისუფლებს.</p></article>
-        <article class="item"><h3>ტაბების გადაადგილება</h3><p>გადაათრიეთ ტაბები რიგის შესაცვლელად, ან გამოათრიეთ ზოლიდან, რომ ცალკე ფანჯარაში გაიხსნას. კონფიდენციალურობის ყოველ დონეს თავისი ფერი აქვს, რომელიც ტაბზე პატარა ნიშნად ჩანს. რაც არ უნდა სავსე იყოს ზოლი, ჩაკეცვის ღილაკის გვერდით წერტილოვანი სახელური ფანჯარას ყოველთვის ამოძრავებს: გადაათრიეთ სადაც გინდათ, ან ორჯერ დააწკაპუნეთ მთელ ეკრანზე გასაშლელად.</p></article>
-        <article class="item"><h3>მუქი რეჟიმი ყველა საიტზე</h3><p>ერთი ჩამრთველი ⋮ მენიუში ან პარამეტრებში, და საიტები, რომლებსაც მუქი თემა არ აქვთ, დახატვისასვე მუქდება — სურათებსა და ვიდეოს კი ნამდვილი ფერები რჩება. ყველა გახსნილი ტაბი მაშინვე იცვლება, განახლებისა და გადატვირთვის გარეშე.</p></article>
-        <article class="item"><h3>ყველგან მუქი</h3><p>Light Browser ყველგან მუქია: ფანჯარა და სათაურის ზოლი, ყველა მენიუ და მისი საკუთარი გვერდები — პარამეტრები, ისტორია, ჩამოტვირთვები. საიტებს ეცნობებათ, რომ მუქი გირჩევნიათ, ამიტომ მუქი თემის მქონე საიტები მას იყენებენ.</p></article>
-        <article class="item"><h3>ჩამოტვირთვები სიჩქარითა და დარჩენილი დროით</h3><p>ჩამოტვირთვების გვერდი ყველა მიმდინარე ფაილისთვის აჩვენებს მიმდინარე სიჩქარეს და დარჩენილ დროს. ცარიელი ტაბიდან დაწყებული ჩამოტვირთვა ტაბის გაქრობის შემდეგაც გრძელდება.</p></article>
-        <article class="item"><h3>ძიება პირდაპირ გვერდიდან</h3><p>მონიშნეთ ნებისმიერი ტექსტი და მარჯვენა დაწკაპუნებით მოძებნეთ Google-ში. სურათზე მარჯვენა დაწკაპუნებით მოძებნეთ Google Lens-ით. ორივე ახალ ტაბში იხსნება.</p></article>
-        <article class="item"><h3>ძებნა თქვენებურად</h3><p>Google, Bing, DuckDuckGo, Brave, Yandex, Ecosia ან საკუთარი ძრავი. საკვანძო სიტყვები პირდაპირ საიტზე გადაგიყვანთ: <kbd>yt lofi</kbd>, <kbd>w rust</kbd>, <kbd>ge ამინდი</kbd>.</p></article>
-        <article class="item"><h3>ძებნა გვერდზე, ჩამოტვირთვები, ნებართვები</h3><p>ძებნა გვერდზე დამთხვევების მრიცხველით, ჩამოტვირთვების მენეჯერი პაუზითა და გაგრძელებით, საიტების ნებართვები, რომლებსაც ერთხელ წყვეტთ და პარამეტრებში აუქმებთ.</p></article>
-        <article class="item"><h3>პარამეტრების გვერდი და პირველი გაშვების ოსტატი</h3><p>ყველა პარამეტრი ერთ გვერდზე (<kbd>Ctrl</kbd>+<kbd>,</kbd>), მეხსიერებისა და ძრავის პარამეტრები კი უკვე მორგებულია: RAM ლიმიტი თავიდან კომპიუტერის მეხსიერების 40%-ია. სამსაფეხურიანი მისალმება ამ ლიმიტს ადასტურებს, საძიებო სისტემას ირჩევს და ძველი ბრაუზერიდან იმპორტს აკეთებს.</p></article>
-        <article class="item"><h3>უძლებს ავარიებს</h3><p>მკვდარი გვერდი ცარიელი ტაბის ნაცვლად გადატვირთვის ღილაკს აჩვენებს, გაჭედილი მონიშნულია, ძრავის დაცემისას კი ბრაუზერი მას თავად აღადგენს და ტაბს ხელახლა ტვირთავს.</p></article>
-        <article class="item"><h3>შესული რჩებით</h3><p>ბრაუზერის დახურვა, ძილში გადასვლა, Windows-ის გამორთვა, ძრავის ავარია და განახლება — ყველა მათგანი ელოდება, სანამ ძრავი პროფილის ჩაწერას დაასრულებს, ამიტომ ქუქიები და ავტორიზაციები ნახევრად ჩაწერილი აღარ რჩება. ყველა საიტის მონაცემების წაშლა ისევ ერთი პუნქტია მენიუში — უბრალოდ, ახლა ჯერ გეკითხებათ.</p></article>
-        <article class="item"><h3>ავტომატური განახლება ფონურად</h3><p>მოწმდება ყოველ საათში. ახალი ვერსია ჩუმად იტვირთება და მოწმდება, ინსტალირდება კი მაშინ, როცა უმოქმედოდ ხართ ან ბრაუზერს ხურავთ. იხილეთ <a href="/ka/releases/">ვერსიების ისტორია</a>.</p></article>
-        <article class="item"><h3>დეველოპერებისთვის</h3><p>სრული Chromium DevTools <kbd>F12</kbd>-ით ან მარჯვენა დაწკაპუნებით → Inspect. Google-ის ძებნა პირდაპირ მისამართების ველიდან. Cloudflare DNS over HTTPS ნაგულისხმევად.</p></article>
-        <article class="item"><h3>რესპონსიული ხედი</h3><p>ტელეფონის ღილაკი <code>{ }</code>-ის გვერდით ხსნის მოწყობილობების ზოლს, როგორც Chrome-ის DevTools-ში: აირჩიეთ iPhone, Pixel, Galaxy, iPad ან ლეპტოპი, ან Responsive და ჩაწერეთ ნებისმიერი სიგანე × სიმაღლე. გვერდი ამ ზომით, ცენტრში და ფანჯარაზე მორგებულად ჩანს, შეხებით მართვითა და შემობრუნების ღილაკით.</p></article>
-        <article class="item"><h3>Linux-ზეც</h3><p>ნატიური GTK4 + libadwaita ვერსია, 800 KB. დააყენეთ <code>.deb</code> Ubuntu-ზე ან Debian-ზე, ან გახსენით არქივი. სინქრონიზაცია და პაროლები ჯერჯერობით მხოლოდ Windows-ზეა.</p></article>
-        <article class="item"><h3>ძრავის ჩამრთველები</h3><p>პარამეტრებში არის Engine განყოფილება, რომელიც ბრაუზერის ქვეშ მომუშავე Chromium ძრავს არეგულირებს. რეკომენდებული ჩამრთველები თავიდანვე ჩართულია: GPU რასტერიზაცია, zero-copy, პარალელური ჩამოტვირთვები, ბმულების ping-ების გარეშე და Privacy Sandbox-ის სარეკლამო API-ების გარეშე. მყისიერი სქროლი, გამორთული HTTP/3, გამორთული აპარატული ვიდეოდეკოდირება, ავტოდაკვრის ბლოკირება და მკაცრი WebRTC საჭიროებისამებრ ირთვება, გამოცდილ მომხმარებლებს კი საკუთარი Chromium ფლაგების დამატებაც შეუძლიათ. ცვლილებები ძალაში შედის Restart-ზე ერთი დაწკაპუნების შემდეგ.</p></article>
-        <article class="item"><h3>რესურსების მონიტორი</h3><p>ნახეთ CPU-ს, მეხსიერების, GPU-სა და GPU-მეხსიერების გამოყენება პროცესების მიხედვით და დააწესეთ მეხსიერების ლიმიტი, რომლის გადაჭარბებისას ფონური ტაბები ჩერდება.</p></article>
-        <article class="item"><h3>გაფართოებები Private ტაბებში</h3><p>AdGuard, Google Translate და სხვა გაფართოებები ახლა Private და Shadow ტაბებშიც მუშაობს. ასეთი ტაბები დროებით პროფილზე მუშაობს, რომელიც დახურვისას იშლება. აირჩიეთ თითოეული გაფართოებისთვის ცალკე ან გამორთეთ პარამეტრებში; Mask და Ghost ტაბები გაფართოებებს არასოდეს ტვირთავს.</p></article>
-      </div>
-    </section>
-
-    <section id="security" class="block security">
-      <header class="sh">
-        <p class="kicker">უსაფრთხოება</p>
-        <h2>უსაფრთხოება და კონფიდენციალურობა</h2>
-      </header>
-      <ul>
-        <li><b>ტრეკერებისგან დაცვა ყველა დონეზე.</b> სარეკლამო, ანალიტიკის, სოციალური, კრიპტო-მაინინგისა და fingerprint-ის ჰოსტები იბლოკება EasyList, EasyPrivacy, Fanboy's social, NoCoin და hosts სიებიდან, რომლებიც ყოველდღიურად ახლდება. მესამე მხარის ქუქიები ტრეკერებთან არასდროს მიდის, referrer საიტებს შორის origin-მდე იჭრება, <code>utm_</code>, <code>fbclid</code>, <code>gclid</code> პარამეტრები იშლება, CNAME-ით შენიღბული ტრეკერები კი DNS over HTTPS-ით ვლინდება.</li>
-        <li><b>ავტომატური განახლება.</b> ბრაუზერი GitHub Releases-ს ამოწმებს გაშვებისას და შემდეგ ყოველ საათში. ახალი ვერსია ფონურად იტვირთება და SHA-256-ით მოწმდება, ინსტალირდება კი უმოქმედობისას ან ბრაუზერის დახურვისას.</li>
-        <li><b>Tor და პროქსები არჩევითი და გულწრფელია.</b> Tor პირდაპირ torproject.org-იდან მოდის (Expert Bundle, ვერსია მათივე მეტამონაცემებიდან) და მხოლოდ ბრაუზერთან ერთად მუშაობს. უფასო პროქსების პული ყველგან არასანდოდ არის მონიშნული: პროქსის მფლობელები ხედავენ, რომელ საიტებს სტუმრობთ.</li>
-        <li><b>ბოლოდან ბოლომდე დაშიფვრა.</b> სინქრონიზებული მონაცემები AES-256-GCM-ით იშიფრება გასაღებით, რომელიც თქვენი საიდუმლო ფრაზიდან იწარმოება (PBKDF2-SHA256, 210 ათასი იტერაცია). თუ ფრაზა დაგავიწყდათ, აღდგენა შეუძლებელია. სწორედ ეს არის მიზანი.</li>
-        <li><b>საერთო შეთავაზებები, თვალთვალის გარეშე.</b> მისამართების ველის საერთო პული ინახავს მხოლოდ დომენებს, კატეგორიასა და რამდენიმე თემატურ ტეგს გვერდის meta სიტყვებიდან. არასდროს — გვერდების მისამართები, სათაურები, საძიებო სტრიქონები ან თქვენი ისტორია; არც მომხმარებლის იდენტიფიკატორები; ფოსტის, ბანკის, მესენჯერისა და ანგარიშის საიტები არასდროს იგზავნება. გაზიარება პარამეტრებში ითიშება. თქვენი ისტორია თქვენს კომპიუტერზე რჩება (ისტორიის გვერდი, <kbd>Ctrl</kbd>+<kbd>H</kbd>).</li>
-        <li><b>Linux.</b> <code>.deb</code>-სა და არქივს ხელმოწერა არ სჭირდება. დააყენეთ <code>sudo apt install ./lightbrowser_*.deb</code>-ით; აპლიკაცია GitHub-ზე ამოწმებს ახალ ვერსიებს და შეტყობინებას აჩვენებს.</li>
-        <li><b>შეამოწმეთ ჩამოტვირთული ფაილი.</b> ყოველ ვერსიას მოყვება <code>LightBrowser-Setup.exe.sha256</code> და <code>.sha256</code> ფაილები Linux-ის ფაილებისთვისაც.
-          <span id="checksum-wrap" hidden>უახლესი: <a id="checksum" href="#" target="_blank" rel="noopener">checksum ფაილი</a>.</span></li>
+      <ul class="stats">
+        <li><b id="stat-win">5.2 MB</b><span>ინსტალერი</span></li>
+        <li><b id="stat-linux">369 KB</b><span>Linux-ის პაკეტი</span></li>
+        <li><b>60 მწმ</b><span>გახსნამდე</span></li>
+        <li><b>0.5 წმ</b><span>პირველ გვერდამდე</span></li>
+        <li><b>1 მკწმ</b><span>ერთი შემოწმება</span></li>
       </ul>
-      <pre><code>(Get-FileHash LightBrowser-Setup.exe -Algorithm SHA256).Hash.ToLower()
-Get-Content LightBrowser-Setup.exe.sha256</code></pre>
     </section>
 
-    <section class="block faq">
-      <header class="sh"><h2>ხშირი კითხვები</h2></header>
-      <div class="qas">
-        <div class="qa"><h3>ეს უბრალოდ Chromium-ია?</h3><p>Windows-ზე გვერდებს Microsoft Edge WebView2 ხატავს, რომელიც Chromium-ია და Windows 10-სა და 11-ს თან მოყვება. Light Browser არის ფანჯარა, ტაბები, რეკლამის ბლოკერი, კონფიდენციალურობის ძრავი, სინქრონიზაცია და ყველაფერი დანარჩენი. Linux-ზე სისტემური WebKitGTK მუშაობს.</p></div>
-        <div class="qa"><h3>რატომ არის ასეთი პატარა?</h3><p>რადგან ძრავი ჩამოტვირთვაში არ შედის. ინსტალერში მხოლოდ თავად ბრაუზერია: Windows-ზე დაახლოებით 5 MB, Linux-ზე 400 KB-ზე ნაკლები.</p></div>
-        <div class="qa"><h3>რა ტოვებს ჩემს კომპიუტერს?</h3><p>სინქრონიზებული მონაცემები, წინასწარ თქვენი ფრაზით დაშიფრული. თუ საერთო შეთავაზებები ჩართულია, საიტის დომენი და მისი meta საკვანძო სიტყვები — არასოდეს მისამართები, სათაურები ან ისტორია. გამორთვა პარამეტრებშია.</p></div>
-        <div class="qa"><h3>რას ხედავს AI კავშირი?</h3><p>მხოლოდ იმას, რასაც ამ კომპიუტერზე დაუკავშირებთ. ყოველ სესიას ახალი გასაღები აქვს, ვებგვერდებს კავშირთან წვდომა არ აქვთ, private ტაბები და lb:// გვერდები კი არასოდეს ჩანს.</p></div>
+    <section id="light" class="row">
+      <div class="row-text">
+        <p class="kicker">სიჩქარე</p>
+        <h2>რესურსს გაცილებით ნაკლებს ხარჯავს.</h2>
+        <p class="intro">არც Electron, არც ჩაშენებული ძრავი. ფონური ტაბი 30 წამში ჩერდება, 10 წუთში კი მეხსიერებას ათავისუფლებს. ფანჯარას თუ ჩაკეცავთ, ძრავი თითქმის მთლიანად ითიშება.</p>
+        <ul class="facts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>იხსნება დაახლოებით 60 მილიწამში</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>ჩაკეცილ ფანჯარაში მუსიკა არ წყდება</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>წინა სესია ყველა ტაბის ჩატვირთვის გარეშე ბრუნდება</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>მეხსიერების ლიმიტს თავად ადგენთ</span></li></ul>
+      </div>
+      <figure class="panel reveal">
+        <ol class="life"><li><i></i><b>აქტიური</b><span>ახლა</span></li><li><i></i><b>შეჩერებული</b><span>30 წმ</span></li><li><i></i><b>გადმოტვირთული</b><span>10 წთ</span></li><li><i></i><b>ძრავი გათიშულია</b><span>ჩაკეცვისას</span></li></ol>
+        <div class="mem"><span style="--w:100%"></span><span style="--w:46%"></span><span style="--w:8%"></span><span style="--w:2%"></span></div>
+      </figure>
+    </section>
+
+    <section id="ads" class="row rev">
+      <div class="row-text">
+        <p class="kicker">რეკლამის ბლოკერი</p>
+        <h2>რეკლამა საერთოდ არ იტვირთება.</h2>
+        <p class="intro">ბრაუზერში ჩაშენებულია Brave-ის ღია კოდის ბლოკერი EasyList-ის სრული სიით, რომელიც ყოველ რამდენიმე საათში ახლდება. YouTube-ზე რეკლამა პლეერს ვერც კი აღწევს.</p>
+        <ul class="facts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>YouTube რეკლამის გარეშე — გამოსატოვებელი არაფერია</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>პოპაპები და გადამისამართებები იბლოკება</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>ტრეკერები და თვალთვალის ბმულები იშლება</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>ნებისმიერ საიტზე ერთი დაწკაპებით ითიშება</span></li></ul>
+      </div>
+      <figure class="panel adp reveal" aria-hidden="true">
+        <div class="adp-head"><span class="adp-badge">AD</span><span class="adp-site">youtube.com</span><span class="adp-count"><b>128</b> დაიბლოკა</span></div>
+        <div class="adp-row"><span>ბლოკერი ამ საიტზე</span><span class="tg on"></span></div>
+        <div class="adp-row"><span>პოპაპები და გადამისამართებები</span><span class="tg on"></span></div>
+        <div class="adp-row"><span>AdGuard <small>არასავალდებულო</small></span><span class="tg"></span></div>
+        <p class="adp-foot"><i></i>ფილტრები განახლდა 2 საათის წინ</p>
+      </figure>
+    </section>
+
+    <section id="privacy" class="row stack">
+      <div class="row-text">
+        <p class="kicker">დაცვა</p>
+        <h2>თითო ტაბს — თავისი დაცვის დონე.</h2>
+        <p class="intro">შვიდი დონე: ტრეკერების დაბლოკვიდან ერთჯერად იდენტობამდე, რომელიც ტაბის დახურვისას ქრება. Tor ჩაშენებულია და ერთი დაწკაპებით ირთვება.</p>
+      </div>
+      <ol class="ladder reveal">
+          <li style="--i:0"><span class="lv-n">1</span><b>Normal</b><span class="lv-d">ტრეკერები იბლოკება</span></li>
+          <li style="--i:1"><span class="lv-n">2</span><b>Private</b><span class="lv-d">არაფერი ინახება</span></li>
+          <li style="--i:2"><span class="lv-n">3</span><b>Shadow</b><span class="lv-d">ყველა საიტი იზოლირებულია</span></li>
+          <li style="--i:3"><span class="lv-n">4</span><b>Mask</b><span class="lv-d">სხვებისგან ვერ გამოგარჩევენ</span></li>
+          <li style="--i:4"><span class="lv-n">5</span><b>Ghost</b><span class="lv-d">ყოველ ტაბს ახალი იდენტობა</span></li>
+          <li style="--i:5"><span class="lv-n">6</span><b>Disposable</b><span class="lv-d">დახურვისას უკვალოდ ქრება</span></li>
+          <li style="--i:6"><span class="lv-n">7</span><b>Ghost Internet</b><span class="lv-d">ყველაფერი ერთად</span></li>
+      </ol>
+      <div class="trio">
+        <div><h3>ჩაშენებული Tor</h3><p>ყველა ტაბი Tor-ით, ერთი დაწკაპებით.</p></div>
+        <div><h3>ცალკე პროფილები</h3><p>სამსახურის და პირადი ანგარიშები ერთმანეთში არ აირევა.</p></div>
+        <div><h3>დაცვის ანგარიში</h3><p>ნახეთ, ვინ გითვალთვალებთ საიტზე, და წაშალეთ კვალი.</p></div>
       </div>
     </section>
 
-    <section class="block shortcuts">
-      <header class="sh"><h2>მალსახმობები</h2></header>
-      <div class="keys">
-        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>T</kbd> / <kbd>Ctrl</kbd>+<kbd>W</kbd></span><span>ახალი ტაბი / ტაბის დახურვა</span></div>
-        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>L</kbd></span><span>მისამართების ველი</span></div>
-        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span><span>დახურული ტაბის აღდგენა</span></div>
-        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>D</kbd></span><span>გვერდის სანიშნეებში დამატება (ან ვარსკვლავი მისამართების ველში)</span></div>
-        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span><span>პაროლების მენეჯერი</span></div>
-        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></span><span>რესურსების მონიტორი</span></div>
-        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd></span><span>მასშტაბის გაზრდა / შემცირება / აღდგენა</span></div>
-        <div class="key"><span><kbd>F12</kbd></span><span>Inspect (DevTools)</span></div>
-        <div class="key"><span><kbd>F11</kbd></span><span>სრული ეკრანი</span></div>
-        <div class="key"><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></span><span>ქეშის გასუფთავება</span></div>
+    <section id="sync" class="row">
+      <div class="row-text">
+        <p class="kicker">სინქრონიზაცია</p>
+        <h2>ბრაუზერის შეცვლას ერთი წუთი სჭირდება.</h2>
+        <p class="intro">გადმოიტანეთ სანიშნეები, ისტორია და პაროლები ძველი ბრაუზერიდან. შემდეგ ყველა თქვენს კომპიუტერზე ყველაფერი ავტომატურად სინქრონდება — დაშიფრული ფრაზით, რომელიც მხოლოდ თქვენ იცით.</p>
+      </div>
+      <figure class="panel reveal">
+        <p class="pl">იმპორტი</p>
+        <ul class="chips"><li>Chrome</li><li>Edge</li><li>Firefox</li><li>Brave</li><li>Opera</li><li>Opera GX</li><li>Vivaldi</li><li>Yandex</li></ul>
+        <p class="pl">დაშიფვრა</p>
+        <p class="enc"><i class="lock"></i>AES-256-GCM. სერვერი მხოლოდ დაშიფრულ მონაცემებს ხედავს.</p>
+      </figure>
+    </section>
+
+    <section id="ai" class="row rev">
+      <div class="row-text">
+        <p class="kicker">AI</p>
+        <h2>AI აგენტი თქვენს ბრაუზერში.</h2>
+        <p class="intro">დააკავშირეთ Claude ან სხვა აგენტი — ის თავად გახსნის გვერდებს, წაიკითხავს, დააწკაპებს და ფორმებს შეავსებს. დაკავშირება მხოლოდ თქვენივე კომპიუტერიდანაა შესაძლებელი, პრივატული ტაბები კი აგენტისთვის უხილავია.</p>
+      </div>
+      <figure class="term reveal" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span>lbai</span></div>
+        <pre><code><span class="pr">$</span> lbai open wikipedia.org
+<span class="ok">✓</span> tab 3 ready
+<span class="pr">$</span> lbai read
+<span class="dim">Web browser — a web browser is an application for…</span>
+<span class="pr">$</span> lbai click "Talk"
+<span class="ok">✓</span> done</code></pre>
+        <div class="cmds"><span>open</span><span>read</span><span>click</span><span>type</span><span>extract</span><span>flow</span><span>map</span><span>screenshot</span></div>
+        <p class="term-foot">მხოლოდ ლოკალურად · ყოველ სესიაზე ახალი გასაღები</p>
+      </figure>
+    </section>
+
+    <section id="features" class="more">
+      <p class="kicker">კიდევ</p>
+      <h2>წვრილმანები, რომლებიც ყოველდღე გამოგადგებათ.</h2>
+      <div class="more-grid">
+        <div class="mi"><h3>მისამართი თავად სრულდება</h3><p>აკრიფეთ „you“, დააჭირეთ Enter — და უკვე YouTube-ზე ხართ.</p></div>
+        <div class="mi"><h3>ყველგან მუქი</h3><p>ბრაუზერი, მენიუები და ის საიტებიც, რომლებსაც მუქი თემა არ აქვთ.</p></div>
+        <div class="mi"><h3>პაროლების მენეჯერი</h3><p>ინახავს, ავტომატურად ავსებს და ძლიერ პაროლებს ქმნის.</p></div>
+        <div class="mi"><h3>Chrome-ის გაფართოებები</h3><p>დააყენეთ Chrome Web Store-იდან და ნახეთ, რამდენ მეხსიერებას ხარჯავს თითოეული.</p></div>
+        <div class="mi"><h3>ტაბები, როგორც გინდათ</h3><p>ჩაამაგრეთ, დააჯგუფეთ, გააფერადეთ. როცა ბევრია, გვერდით სიაში გადადის.</p></div>
+        <div class="mi"><h3>რესურსების მონიტორი</h3><p>პროცესორისა და მეხსიერების ხარჯი ყველა ტაბსა და გაფართოებაზე.</p></div>
+        <div class="mi"><h3>დეველოპერებისთვის</h3><p>სრული DevTools F12-ზე და ნებისმიერი ეკრანის ზომის რეჟიმი.</p></div>
+        <div class="mi"><h3>ავარიის შემდეგ აღდგება</h3><p>თუ ძრავი გაითიშა, ბრაუზერი მას თავიდან უშვებს და ტაბს ხელახლა ტვირთავს.</p></div>
+        <div class="mi"><h3>თავად ახლდება</h3><p>ახალ ვერსიას ყოველ საათში ეძებს, SHA-256-ით ამოწმებს და მაშინ აყენებს, როცა კომპიუტერთან არ ხართ.</p></div>
+        <div class="mi"><h3>ჩამოტვირთვები</h3><p>სიჩქარე, დარჩენილი დრო, პაუზა და გაგრძელება.</p></div>
+        <div class="mi"><h3>ძებნა, როგორც გინდათ</h3><p>Google, DuckDuckGo, Brave და სხვები, პლუს მალსახმობები, მაგალითად „yt lofi“.</p></div>
+        <div class="mi"><h3>Linux-ზეც</h3><p>ნატიური GTK4 აპი, 400 KB-ზე ნაკლები. სინქრონიზაცია და პაროლები მალე დაემატება.</p></div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>კითხვები</h2>
+      <div class="qas">
+        <div class="qa"><h3>ეს Chromium-ია?</h3><p>Windows-ზე გვერდებს Microsoft-ის WebView2 ხატავს — ეს Chromium-ია და Windows 10-სა და 11-ში უკვე არის. დანარჩენი ყველაფერი ჩვენ გავაკეთეთ. Linux-ზე WebKitGTK გამოიყენება.</p></div>
+        <div class="qa"><h3>რატომ არის ასეთი პატარა?</h3><p>ძრავი ჩამოტვირთვაში არ შედის: ის თქვენს სისტემას უკვე აქვს და სისტემავე ანახლებს.</p></div>
+        <div class="qa"><h3>მართლა უფასოა?</h3><p>დიახ. კოდი ღიაა MIT ლიცენზიით და ბრაუზერი საკუთარ რეკლამას არ აჩვენებს.</p></div>
+        <div class="qa"><h3>რა იგზავნება ჩემი კომპიუტერიდან?</h3><p>თუ ანგარიშში შეხვალთ, დაშიფრული სინქრონიზაციის მონაცემები. საერთო შეთავაზებებისთვის კი — იმ საიტების დომენები, რომლებსაც სტუმრობთ, თუ ამას არ გამორთავთ. სრული მისამართები და ისტორია არასოდეს.</p></div>
       </div>
     </section>
 
     <section id="get" class="get">
+      <img src="/logo.svg" alt="" width="64" height="64" class="get-logo">
       <h2>ჩამოტვირთეთ Light Browser</h2>
-      <p class="intro">უფასო, ღია კოდის და თავად ახლდება.</p>
+      <p class="intro">უფასოდ, Windows 10 / 11-ისა და Linux-ისთვის.</p>
       <div class="platforms">
         <div class="plat">
-          <div class="plat-h"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 11 4.4v7.1H3zm0 13 8 1.1v-7H3zm9 1.2L22 21v-8.4h-10zm0-15.4v7.2h10V3z"/></svg><span>Windows 10 / 11</span></div>
-          <a id="download" class="btn primary" href="https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>ინსტალერის ჩამოტვირთვა</a>
+          <div class="plat-h"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 11 4.4v7.1H3zm0 13 8 1.1v-7H3zm9 1.2L22 21v-8.4h-10zm0-15.4v7.2h10V3z"/></svg><span>Windows 10 / 11</span></div>
+          <a id="download" class="btn primary" href="https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>ინსტალერის ჩამოტვირთვა</a>
           <a id="portable" class="btn ghost small" href="https://github.com/ddatunashvili/light_browser/releases/latest/download/LightBrowser.exe">პორტატული .exe</a>
           <p class="plat-meta" id="details">64-bit</p>
         </div>
         <div class="plat">
-          <div class="plat-h"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.6 0-4 2-4 4.6 0 1.4-.6 2.3-1.4 3.5C5.4 11.9 4 13.8 4 16c0 .6.1 1.1.3 1.6-.8.4-1.3 1-1.3 1.7 0 1 1.1 1.7 2.5 1.7.9 0 1.7-.3 2.2-.8.9.5 2.1.8 3.3.8h2c1.2 0 2.4-.3 3.3-.8.5.5 1.3.8 2.2.8 1.4 0 2.5-.7 2.5-1.7 0-.7-.5-1.3-1.3-1.7.2-.5.3-1 .3-1.6 0-2.2-1.4-4.1-2.6-5.9C16.6 8.9 16 8 16 6.6 16 4 14.6 2 12 2zm-1.5 4.2c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1zm3 0c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1zM12 9.2c.9 0 2.2.6 2.2 1.1 0 .6-1.3 1.5-2.2 1.5s-2.2-.9-2.2-1.5c0-.5 1.3-1.1 2.2-1.1z"/></svg><span>Linux</span></div>
-          <a id="deb" class="btn primary" href="https://github.com/ddatunashvili/light_browser/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>.deb-ის ჩამოტვირთვა</a>
+          <div class="plat-h"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.6 0-4 2-4 4.6 0 1.4-.6 2.3-1.4 3.5C5.4 11.9 4 13.8 4 16c0 .6.1 1.1.3 1.6-.8.4-1.3 1-1.3 1.7 0 1 1.1 1.7 2.5 1.7.9 0 1.7-.3 2.2-.8.9.5 2.1.8 3.3.8h2c1.2 0 2.4-.3 3.3-.8.5.5 1.3.8 2.2.8 1.4 0 2.5-.7 2.5-1.7 0-.7-.5-1.3-1.3-1.7.2-.5.3-1 .3-1.6 0-2.2-1.4-4.1-2.6-5.9C16.6 8.9 16 8 16 6.6 16 4 14.6 2 12 2z"/></svg><span>Linux</span></div>
+          <a id="deb" class="btn primary" href="https://github.com/ddatunashvili/light_browser/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>.deb-ის ჩამოტვირთვა</a>
           <a id="tgz" class="btn ghost small" href="https://github.com/ddatunashvili/light_browser/releases/latest">არქივი (.tar.gz)</a>
           <p class="plat-meta" id="linux-details">Ubuntu 24.04+ · Debian 12+ · amd64</p>
         </div>
       </div>
-      <p class="meta"><a href="/ka/releases/">რა არის ახალი →</a></p>
+      <p class="verify">ყოველ ფაილს SHA-256 საკონტროლო ჯამი ახლავს.<span id="checksum-wrap" hidden> <a id="checksum" href="#" target="_blank" rel="noopener">უახლესი საკონტროლო ჯამი</a></span></p>
+      <p class="meta"><a href="/ka/releases/">ვერსიების ისტორია →</a></p>
     </section>
   </main>
 
   <footer>
     <a class="madeby" href="https://404friends.ge" target="_blank" rel="noopener">
       <img src="/404friends.png" alt="404 Friends" width="34" height="34">
-      <span>შექმნილია <b>404 Friends</b>-ის მიერ<small>404friends.ge</small></span>
+      <span>ქმნის <b>404 Friends</b><small>404friends.ge</small></span>
     </a>
     <p>Light Browser · MIT ლიცენზია · <a href="https://github.com/ddatunashvili/light_browser" target="_blank" rel="noopener">GitHub</a> · <a href="/ka/releases/">ვერსიები</a> · <a href="/" lang="en">English</a></p>
-    <p id="release-notes-link" hidden><a href="/ka/releases/">ვერსიის შენიშვნები</a></p>
+    <p id="release-notes-link" hidden></p>
   </footer>
 
-  <script src="/app.js?v=8"></script>
+  <script src="/app.js?v=9"></script>
 </body>
 </html>
