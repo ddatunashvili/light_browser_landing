@@ -150,3 +150,11 @@ main + footer.site-foot .madeby { margin: 0; }
 .clip-toggle { position: absolute; right: 12px; bottom: 12px; padding: 6px 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,.25);
   background: rgba(10,11,14,.72); color: #fff; font: 500 .8rem/1.2 var(--sans); cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .clip-toggle:hover { background: rgba(10,11,14,.9); }
+
+/* language switcher: the two other languages */
+.langs { display: inline-flex; gap: 4px; }
+.langs .lang { margin-left: 0 !important; }
+.foot-langs a { margin: 0 2px; }
+
+/* hero eyebrow: wrap on narrow screens instead of overflowing */
+.eyebrow { flex-wrap: wrap; justify-content: center; max-width: 100%; }

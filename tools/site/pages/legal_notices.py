@@ -1,4 +1,4 @@
-# /legal/notices/ and /ka/legal/notices/: third-party components in Light Browser 1.18.0 and
+# /legal/notices/, /ka/legal/notices/ and /ru/legal/notices/: third-party components in Light Browser 1.18.0 and
 # their licenses. Taken from the browser repo: third_party/ (WebView2 SDK nuspec, json.hpp,
 # sqlite3.h, adblock/ffi/Cargo.lock + each crate's Cargo.toml), CMakeLists.txt, linux/CMakeLists.txt,
 # installer/, src/tor.cpp, src/extensions.cpp, src/privacy_ui.cpp (filter list URLs).
@@ -90,11 +90,11 @@ CCBY = L("https://creativecommons.org/licenses/by/3.0/", "CC BY 3.0")
 CCBYSA = L("https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 3.0")
 EL = "https://easylist.to/pages/licence.html"
 
-# (component, version, what it does in Light Browser, license html, where)  – texts per language below
+# (component, version, what it does in Light Browser, license html, where); texts per language below
 T = {
 "en": dict(
-  title="Open-source notices — Light Browser",
-  desc="The third-party components Light Browser uses, with their versions and licenses: WebView2 SDK, nlohmann/json, Brave's adblock-rust, SQLite, filter lists such as EasyList, the Tor Expert Bundle, GTK and WebKitGTK on Linux, and the Geist fonts on this website.",
+  title="Open-source notices | Light Browser",
+  desc="Third-party components in Light Browser and their licenses: WebView2 SDK, nlohmann/json, adblock-rust, SQLite, EasyList, Tor, GTK, WebKitGTK and Geist.",
   kicker="Legal", h1="Open-source notices",
   lead="Light Browser is built with software and data from other people. Here is each component, what it does in the browser, and the license it is used under. Thank you to everyone who makes them.",
   updated="Last updated 30 November 2026 · Light Browser 1.18.0",
@@ -126,7 +126,7 @@ T = {
   ("Tor Expert Bundle (The Tor Project)", "current release", "Routing through Tor in “Hide my IP”. Downloaded from torproject.org the first time; the bundle carries its own license files.", L("https://gitlab.torproject.org/tpo/core/tor/-/blob/main/LICENSE", "Tor: BSD-3-Clause")),
   ("AdGuard Browser Extension", "5.5.2.3", "Optional extra blocking, off by default. Downloaded from AdGuard's GitHub releases when you turn it on.", GPL3),
 ]),
-("lists", "Filter lists (data)", "Downloaded and updated by the browser every 6 hours. They are data, not code, and remain under their authors' licenses.", [
+("lists", "Filter lists (data)", "Downloaded and updated by the browser every 6 hours. They are data files rather than program code and remain under their authors' licenses.", [
   ("EasyList", "", "Ad blocking and element hiding.", f'{L(EL, "Dual: GPL-3.0 or CC BY-SA 3.0")}'),
   ("EasyPrivacy", "", "Tracker blocking.", f'{L(EL, "Dual: GPL-3.0 or CC BY-SA 3.0")}'),
   ("Fanboy's Social Blocking List", "", "Social widgets and trackers.", f'{L(EL, "Dual: GPL-3.0 or CC BY-SA 3.0")}'),
@@ -144,8 +144,8 @@ T = {
   crates_h="Rust crates in the ad-block library",
 ),
 "ka": dict(
-  title="ღია კოდის ლიცენზიები — Light Browser",
-  desc="მესამე მხარის კომპონენტები, რომლებსაც Light Browser იყენებს, მათი ვერსიები და ლიცენზიები: WebView2 SDK, nlohmann/json, Brave-ის adblock-rust, SQLite, ფილტრების სიები (მაგ. EasyList), Tor Expert Bundle, GTK და WebKitGTK Linux-ზე და Geist შრიფტები ამ ვებგვერდზე.",
+  title="ღია კოდის ლიცენზიები | Light Browser",
+  desc="Light Browser-ის მესამე მხარის კომპონენტები და მათი ლიცენზიები: WebView2 SDK, nlohmann/json, adblock-rust, SQLite, EasyList, Tor, GTK, WebKitGTK და Geist.",
   kicker="სამართლებრივი", h1="ღია კოდის ლიცენზიები",
   lead="Light Browser სხვა ადამიანების მიერ შექმნილ პროგრამებსა და მონაცემებს იყენებს. ქვემოთ ჩამოთვლილია თითოეული კომპონენტი, რას აკეთებს ის ბრაუზერში და რა ლიცენზიით ვიყენებთ. მადლობა ყველას, ვინც მათ ქმნის.",
   updated="ბოლო განახლება: 2026 წლის 30 ნოემბერი · Light Browser 1.18.0",
@@ -191,8 +191,59 @@ T = {
   ("Geist და Geist Mono (Vercel)", "", "lightbrowser.net-ის შრიფტები, რომლებიც თავად ამ საიტიდან იტვირთება.", OFL),
 ]),
   ],
-  sys_note="ბრაუზერის ხელსაწყოთა ზოლის ხატულები იყენებს Segoe Fluent Icons-სა და Segoe MDL2 Assets-ს — შრიფტებს, რომლებიც Windows-ის ნაწილია და Light Browser-თან ერთად არ ვრცელდება. Microsoft Edge WebView2 Runtime და WebKitGTK ცალკე პროდუქტებია და საკუთარი პირობებით ვრცელდება; WebView2-ის მესამე მხარის კომპონენტების შესახებ Microsoft-ის შეტყობინებები იხილეთ: " + L("https://3rdpartysource.microsoft.com", "3rdpartysource.microsoft.com") + ".",
+  sys_note="ბრაუზერის ხელსაწყოთა ზოლის ხატულები იყენებს Segoe Fluent Icons-სა და Segoe MDL2 Assets-ს, შრიფტებს, რომლებიც Windows-ის ნაწილია და Light Browser-თან ერთად არ ვრცელდება. Microsoft Edge WebView2 Runtime და WebKitGTK ცალკე პროდუქტებია და საკუთარი პირობებით ვრცელდება; WebView2-ის მესამე მხარის კომპონენტების შესახებ Microsoft-ის შეტყობინებები იხილეთ: " + L("https://3rdpartysource.microsoft.com", "3rdpartysource.microsoft.com") + ".",
   crates_h="Rust ბიბლიოთეკები რეკლამის ბლოკერში",
+),
+"ru": dict(
+  title="Лицензии открытого ПО | Light Browser",
+  desc="Сторонние компоненты Light Browser и их лицензии: WebView2 SDK, nlohmann/json, adblock-rust, SQLite, EasyList, Tor, GTK, WebKitGTK и шрифты Geist.",
+  kicker="Правовая информация", h1="Лицензии открытого ПО",
+  lead="Light Browser использует программы и данные, созданные другими людьми. Ниже перечислены все компоненты, их назначение в браузере и лицензии, на условиях которых мы их используем. Спасибо всем, кто их создаёт.",
+  updated="Последнее обновление: 30 ноября 2026 года · Light Browser 1.18.0",
+  side="На этой странице",
+  cols=("Компонент", "Назначение", "Лицензия"),
+  texts_h="Тексты лицензий", text_ms="Лицензия Microsoft WebView2 SDK", text_json="Лицензия nlohmann/json",
+  crates_note="Каждый пакет (crate) используется в неизменном виде из crates.io. Если пакет допускает выбор из нескольких лицензий, мы используем его на условиях любой из них.",
+  mpl_note=f"adblock-rust используется без изменений. Его исходный код, на который распространяется {MPL}, доступен по адресу {L('https://github.com/brave/adblock-rust', 'github.com/brave/adblock-rust')} (версия 0.13.5).",
+  groups=[
+("windows", "В браузере для Windows", None, [
+  ("Microsoft Edge WebView2 SDK", "1.0.4191.47", "Связывает окно браузера с движком WebView2 (статически скомпонованный загрузчик).", "Лицензия Microsoft типа BSD (текст ниже)"),
+  ("nlohmann/json", "3.11.3", "Чтение и запись настроек, данных синхронизации и сообщений. Используется и в версии для Linux.", f"{MITL} (текст ниже)"),
+  ("adblock-rust (Brave)", "0.13.5", "Правила блокировки рекламы и трекеров в полном синтаксисе EasyList.", MPL),
+  ("Пакеты Rust, используемые adblock-rust", "см. ниже", "Разбор правил, регулярные выражения, обработка доменов и Unicode.", "MIT, Apache-2.0, Unlicense, Unicode-3.0 (список ниже)"),
+]),
+("helper", "В помощнике импорта и установщике", None, [
+  ("SQLite", "3.50.4", "Чтение баз закладок, истории и логинов других браузеров в отдельном помощнике импорта (lbimport.exe).", L("https://www.sqlite.org/copyright.html", "Общественное достояние (public domain)")),
+  ("Inno Setup", "", "Сборка установщика для Windows.", L("https://jrsoftware.org/files/is/license.txt", "Inno Setup License")),
+  ("Загрузчик WebView2 Runtime", "", "Входит в установщик; устанавливает Microsoft WebView2 Runtime на компьютеры, где его нет.", "Программа Microsoft, распространяется на условиях лицензии WebView2"),
+]),
+("linux", "Используется версией для Linux", "Эти библиотеки поставляются вашим дистрибутивом Linux и не входят в комплект Light Browser.", [
+  ("GTK 4 и libadwaita", "", "Окно, вкладки и элементы управления.", LGPL),
+  ("WebKitGTK", "6.0", "Веб-движок.", f"{LGPL} и BSD-2-Clause"),
+  ("libcurl", "", "Запросы синхронизации и обновлений.", L("https://curl.se/docs/copyright.html", "Лицензия curl")),
+  ("OpenSSL libcrypto", "", "Шифрование для синхронизации.", APA),
+  ("libsecret", "", "Хранит ключ хранилища в системной связке ключей.", LGPL),
+]),
+("ondemand", "Загружается только при использовании функции", None, [
+  ("Tor Expert Bundle (The Tor Project)", "текущая версия", "Подключение через Tor в разделе «Скрыть мой IP». Загружается с torproject.org при первом использовании; в комплект входят собственные файлы лицензий.", L("https://gitlab.torproject.org/tpo/core/tor/-/blob/main/LICENSE", "Tor: BSD-3-Clause")),
+  ("AdGuard Browser Extension", "5.5.2.3", "Дополнительная блокировка по желанию, по умолчанию выключена. Загружается с GitHub-страницы версий AdGuard, когда вы её включаете.", GPL3),
+]),
+("lists", "Списки фильтров (данные)", "Браузер загружает и обновляет их каждые 6 часов. Это данные, а не программный код, и на них распространяются лицензии их авторов.", [
+  ("EasyList", "", "Блокировка рекламы и скрытие элементов.", f'{L(EL, "Двойная: GPL-3.0 или CC BY-SA 3.0")}'),
+  ("EasyPrivacy", "", "Блокировка трекеров.", f'{L(EL, "Двойная: GPL-3.0 или CC BY-SA 3.0")}'),
+  ("Fanboy's Social Blocking List", "", "Виджеты и трекеры соцсетей.", f'{L(EL, "Двойная: GPL-3.0 или CC BY-SA 3.0")}'),
+  ("Peter Lowe's ad server list", "", "Рекламные и отслеживающие хосты.", L("https://pgl.yoyo.org/adservers/", "Условия на pgl.yoyo.org")),
+  ("StevenBlack hosts", "", "Рекламные и вредоносные хосты.", MITL),
+  ("AdAway hosts", "", "Рекламные хосты.", CCBY),
+  ("NoCoin list", "", "Скрипты для майнинга криптовалют.", MITL),
+  ("Собственный список Light Browser", "", "Наш основной список, размещён по адресу lightbrowser.net/filters/adblock.txt.", "404 Friends"),
+]),
+("website", "На этом сайте", None, [
+  ("Geist и Geist Mono (Vercel)", "", "Шрифты lightbrowser.net, загружаются с этого же сайта.", OFL),
+]),
+  ],
+  sys_note="Значки панели инструментов браузера используют Segoe Fluent Icons или Segoe MDL2 Assets, шрифты, входящие в состав Windows; с Light Browser они не распространяются. Microsoft Edge WebView2 Runtime и WebKitGTK являются отдельными продуктами со своими условиями; уведомления Microsoft о сторонних компонентах WebView2 размещены на " + L("https://3rdpartysource.microsoft.com", "3rdpartysource.microsoft.com") + ".",
+  crates_h="Пакеты Rust в библиотеке блокировки рекламы",
 ),
 }
 

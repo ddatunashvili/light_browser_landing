@@ -25,7 +25,7 @@ core.V = _h.hexdigest()[:10]   # changes whenever any asset changes: browsers ne
 mods = [load(p) for p in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "pages", "*.py")))]
 built = []
 for m in mods:
-    for lang in ("en", "ka"):
+    for lang in core.LANGS:
         p = m.page(lang)
         html = core.render(lang, m.SLUG, p["title"], p["desc"], p["main"], p.get("cls", ""), p.get("ld"), p.get("og", "/og-image.png"))
         built.append(core.write(core.page_path(lang, m.SLUG), html))
@@ -36,9 +36,9 @@ for m in mods:
 slugs = [m.SLUG for m in mods]
 urls = []
 for s in slugs:
-    for lang in ("en", "ka"):
+    for lang in core.LANGS:
         loc = core.SITE + core.href(s, lang)
-        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{core.SITE + core.href(s, l)}"/>' for l in ("en", "ka"))
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{core.SITE + core.href(s, l)}"/>' for l in core.LANGS)
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{core.SITE + core.href(s, "en")}"/>'
         pr = "1.0" if s == "" else "0.5" if s.startswith("legal/") else "0.8"
         urls.append(f"  <url><loc>{loc}</loc><lastmod>2026-11-30</lastmod><priority>{pr}</priority>{alts}</url>")
@@ -49,8 +49,8 @@ core.write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://lightbrowser
 nf = '''    <section class="phead nf">
       <p class="kicker">404</p>
       <h1>This page does not exist.</h1>
-      <p class="lead">The link may be old or mistyped. <span lang="ka">ეს გვერდი არ არსებობს.</span></p>
-      <div class="hero-cta"><a class="btn primary" href="/">Home</a><a class="btn ghost" href="/download/">Download</a><a class="btn ghost" href="/ka/" lang="ka">ქართული</a></div>
+      <p class="lead">The link may be old or mistyped. <span lang="ka">ეს გვერდი არ არსებობს.</span> <span lang="ru">Такой страницы нет.</span></p>
+      <div class="hero-cta"><a class="btn primary" href="/">Home</a><a class="btn ghost" href="/download/">Download</a><a class="btn ghost" href="/ka/" lang="ka">ქართული</a><a class="btn ghost" href="/ru/" lang="ru">Русский</a></div>
     </section>'''
-core.write("404.html", core.render("en", "", "Page not found — Light Browser", "This page does not exist.", nf, "sub", noindex=True))
+core.write("404.html", core.render("en", "", "Page not found | Light Browser", "This page does not exist.", nf, "sub", noindex=True))
 print(f"built {len(built)} files from {len(mods)} page modules")

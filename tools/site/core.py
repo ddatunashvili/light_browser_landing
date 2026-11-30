@@ -13,37 +13,44 @@ V = "20"   # asset cache version
 
 def esc(s): return _html.escape(s, quote=True)
 
-# slug -> labels. The slug is the URL path below / (EN) and /ka/ (KA).
+# slug -> labels (EN, KA, RU). The slug is the URL path below / (EN), /ka/ (KA) and /ru/ (RU).
+LANGS = ("en", "ka", "ru")   # English is the main language (x-default)
 PAGES = {
-    "":               ("Home", "მთავარი"),
-    "features/":      ("Features", "შესაძლებლობები"),
-    "ai/":            ("AI agents", "AI აგენტები"),
-    "performance/":   ("Performance", "წარმადობა"),
-    "architecture/":  ("How it works", "როგორ მუშაობს"),
-    "privacy/":       ("Privacy", "კონფიდენციალურობა"),
-    "download/":      ("Download", "ჩამოტვირთვა"),
-    "releases/":      ("Release notes", "ვერსიები"),
-    "security/":      ("Security", "უსაფრთხოება"),
-    "help/":          ("Help & FAQ", "დახმარება"),
-    "about/":         ("About", "ჩვენ შესახებ"),
-    "press/":         ("Press kit", "მედიისთვის"),
-    "legal/privacy/": ("Privacy policy", "კონფიდენციალურობის პოლიტიკა"),
-    "legal/terms/":   ("Terms of use", "გამოყენების პირობები"),
-    "legal/accessibility/": ("Accessibility", "ხელმისაწვდომობა"),
-    "legal/notices/": ("Open-source notices", "ღია კოდის ლიცენზიები"),
+    "":               ("Home", "მთავარი", "Главная"),
+    "features/":      ("Features", "შესაძლებლობები", "Возможности"),
+    "ai/":            ("AI agents", "AI აგენტები", "ИИ-агенты"),
+    "performance/":   ("Performance", "წარმადობა", "Производительность"),
+    "architecture/":  ("How it works", "როგორ მუშაობს", "Как это устроено"),
+    "compare/":       ("Compare", "შედარება", "Сравнение"),
+    "privacy/":       ("Privacy", "კონფიდენციალურობა", "Конфиденциальность"),
+    "download/":      ("Download", "ჩამოტვირთვა", "Скачать"),
+    "releases/":      ("Release notes", "ვერსიები", "Версии"),
+    "security/":      ("Security", "უსაფრთხოება", "Безопасность"),
+    "help/":          ("Help & FAQ", "დახმარება", "Помощь и FAQ"),
+    "about/":         ("About", "ჩვენ შესახებ", "О нас"),
+    "press/":         ("Press kit", "მედიისთვის", "Для прессы"),
+    "legal/privacy/": ("Privacy policy", "კონფიდენციალურობის პოლიტიკა", "Политика конфиденциальности"),
+    "legal/terms/":   ("Terms of use", "გამოყენების პირობები", "Условия использования"),
+    "legal/accessibility/": ("Accessibility", "ხელმისაწვდომობა", "Доступность"),
+    "legal/notices/": ("Open-source notices", "ღია კოდის ლიცენზიები", "Лицензии открытого ПО"),
 }
 # Short Georgian labels for the top bar (full labels stay in the footer and titles).
-NAV_KA = {"features/": "ფუნქციები", "ai/": "AI აგენტები", "performance/": "სიჩქარე", "architecture/": "როგორ მუშაობს", "privacy/": "დაცვა", "help/": "დახმარება"}
-NAV = ["features/", "ai/", "performance/", "architecture/", "privacy/", "help/"]
+NAV_SHORT = {"ka": {"features/": "ფუნქციები", "ai/": "AI აგენტები", "performance/": "სიჩქარე", "architecture/": "როგორ მუშაობს", "privacy/": "დაცვა", "help/": "დახმარება", "compare/": "შედარება"},
+             "ru": {"performance/": "Скорость", "architecture/": "Устройство", "privacy/": "Приватность"}}
+NAV = ["features/", "ai/", "performance/", "compare/", "architecture/", "privacy/"]
 FOOT = {
-    "en": [("Product", ["features/", "ai/", "performance/", "architecture/", "download/", "releases/"]),
+    "en": [("Product", ["features/", "ai/", "performance/", "compare/", "architecture/", "download/", "releases/"]),
            ("Trust", ["privacy/", "security/", "legal/privacy/", "legal/terms/", "legal/accessibility/", "legal/notices/"]),
            ("Resources", ["help/", "press/", ("Releases on GitHub", REPO_URL + "/releases"), ("Report a bug", ISSUES)]),
            ("Company", ["about/", ("Contact", "mailto:" + MAIL), ("404 Friends", "https://404friends.ge")])],
-    "ka": [("პროდუქტი", ["features/", "ai/", "performance/", "architecture/", "download/", "releases/"]),
+    "ka": [("პროდუქტი", ["features/", "ai/", "performance/", "compare/", "architecture/", "download/", "releases/"]),
            ("ნდობა", ["privacy/", "security/", "legal/privacy/", "legal/terms/", "legal/accessibility/", "legal/notices/"]),
            ("რესურსები", ["help/", "press/", ("ვერსიები GitHub-ზე", REPO_URL + "/releases"), ("ხარვეზის შეტყობინება", ISSUES)]),
            ("კომპანია", ["about/", ("კონტაქტი", "mailto:" + MAIL), ("404 Friends", "https://404friends.ge")])],
+    "ru": [("Продукт", ["features/", "ai/", "performance/", "compare/", "architecture/", "download/", "releases/"]),
+           ("Доверие", ["privacy/", "security/", "legal/privacy/", "legal/terms/", "legal/accessibility/", "legal/notices/"]),
+           ("Ресурсы", ["help/", "press/", ("Версии на GitHub", REPO_URL + "/releases"), ("Сообщить об ошибке", ISSUES)]),
+           ("Компания", ["about/", ("Связаться", "mailto:" + MAIL), ("404 Friends", "https://404friends.ge")])],
 }
 T = {
     "en": dict(skip="Skip to content", theme="Switch theme", menu="Menu", dl="Download", home="Home",
@@ -54,13 +61,19 @@ T = {
                tagline="მსუბუქი და დაცული ბრაუზერი Windows-ისა და Linux-ისთვის.",
                bottom=f"© 2026 404 Friends · თბილისი, საქართველო · უფასოა და საკუთარ რეკლამას არ აჩვენებს",
                nosite="ეს საიტი არ იყენებს cookie-ებს, ანალიტიკას და ტრეკერებს.", lang_name="ქართული"),
+    "ru": dict(skip="Перейти к содержанию", theme="Сменить тему", menu="Меню", dl="Скачать", home="Главная",
+               tagline="Лёгкий и приватный браузер для Windows и Linux.",
+               bottom=f"© 2026 404 Friends · Тбилиси, Грузия · Бесплатно и без собственной рекламы",
+               nosite="Этот сайт не использует cookie, аналитику и трекеры.", lang_name="Русский"),
 }
+SHORT = {"en": "EN", "ka": "ქარ", "ru": "RU"}
+LOCALE = {"en": "en_US", "ka": "ka_GE", "ru": "ru_RU"}
 
 def href(slug, lang):
     """Site path for a slug in a language ('' slug = home)."""
-    return ("/ka/" if lang == "ka" else "/") + slug
+    return ("/" if lang == "en" else f"/{lang}/") + slug
 
-def label(slug, lang): return PAGES[slug][1 if lang == "ka" else 0]
+def label(slug, lang): return PAGES[slug][LANGS.index(lang)]
 
 ICON = {
     "dl": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>',
@@ -83,8 +96,10 @@ APP = {"@type": "SoftwareApplication", "@id": SITE + "/#app", "name": "Light Bro
 
 def head(lang, slug, title, desc, extra_ld=None, og_image="/og-image.png", noindex=False):
     url = SITE + href(slug, lang)
-    en, ka = SITE + href(slug, "en"), SITE + href(slug, "ka")
-    graph = [ORG, {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Light Browser", "publisher": {"@id": SITE + "/#org"}, "inLanguage": ["en", "ka"]}]
+    en = SITE + href(slug, "en")
+    alts = "\n".join(f'  <link rel="alternate" hreflang="{l}" href="{SITE + href(slug, l)}">' for l in LANGS)
+    oalt = "\n".join(f'  <meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in LANGS if l != lang)
+    graph = [ORG, {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Light Browser", "publisher": {"@id": SITE + "/#org"}, "inLanguage": list(LANGS)}]
     if slug in ("", "download/"): graph.append(APP)
     if slug:
         crumbs = [{"@type": "ListItem", "position": 1, "name": "Light Browser", "item": SITE + href("", lang)}]
@@ -96,7 +111,7 @@ def head(lang, slug, title, desc, extra_ld=None, og_image="/og-image.png", noind
                       "isPartOf": {"@id": SITE + "/#site"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": crumbs}})
     if extra_ld: graph.extend(extra_ld)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
-    loc, alt = ("ka_GE", "en_US") if lang == "ka" else ("en_US", "ka_GE")
+    loc = LOCALE[lang]
     img = SITE + og_image
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -111,14 +126,13 @@ def head(lang, slug, title, desc, extra_ld=None, og_image="/og-image.png", noind
   <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="{url}">
-  <link rel="alternate" hreflang="en" href="{en}">
-  <link rel="alternate" hreflang="ka" href="{ka}">
+{alts}
   <link rel="alternate" hreflang="x-default" href="{en}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{url}">
   <meta property="og:site_name" content="Light Browser">
   <meta property="og:locale" content="{loc}">
-  <meta property="og:locale:alternate" content="{alt}">
+{oalt}
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:image" content="{img}">
@@ -142,11 +156,10 @@ def head(lang, slug, title, desc, extra_ld=None, og_image="/og-image.png", noind
 
 def header(lang, slug):
     t = T[lang]
-    other = "ka" if lang == "en" else "en"
     links = "\n".join(
-        f'        <a href="{href(s, lang)}"{" aria-current=\"page\"" if s == slug else ""}>{NAV_KA.get(s, label(s, lang)) if lang == "ka" else label(s, lang)}</a>' for s in NAV)
-    lang_a = (f'<a class="lang" href="{href(slug, other)}" lang="{other}" hreflang="{other}" title="{T[other]["lang_name"]}">'
-              f'{"EN" if other == "en" else "ქარ"}</a>')
+        f'        <a href="{href(s, lang)}"{" aria-current=\"page\"" if s == slug else ""}>{NAV_SHORT.get(lang, {}).get(s, label(s, lang))}</a>' for s in NAV)
+    lang_a = '<span class="langs">' + "".join(
+        f'<a class="lang" href="{href(slug, o)}" lang="{o}" hreflang="{o}" title="{T[o]["lang_name"]}">{SHORT[o]}</a>' for o in LANGS if o != lang) + "</span>"
     return f'''<body>
   <a class="skip" href="#main">{t["skip"]}</a>
   <header class="top">
@@ -170,7 +183,6 @@ def header(lang, slug):
 
 def footer(lang, slug):
     t = T[lang]
-    other = "ka" if lang == "en" else "en"
     cols = []
     for title, items in FOOT[lang]:
         lis = []
@@ -189,7 +201,7 @@ def footer(lang, slug):
         <p>{t["tagline"]}</p>
         <a class="madeby" href="https://404friends.ge" target="_blank" rel="noopener">
           <img src="/404friends.png" alt="" width="30" height="30">
-          <span>{"ქმნის" if lang == "ka" else "Made by"} <b>404 Friends</b><small>404friends.ge</small></span>
+          <span>{ {"en": "Made by", "ka": "ქმნის", "ru": "Создано"}[lang] } <b>404 Friends</b><small>404friends.ge</small></span>
         </a>
       </div>
 {chr(10).join(cols)}
@@ -197,7 +209,7 @@ def footer(lang, slug):
     <div class="foot-bottom">
       <p>{t["bottom"]}</p>
       <p class="foot-note">{t["nosite"]}</p>
-      <p><a href="{href(slug, other)}" lang="{other}" hreflang="{other}">{T[other]["lang_name"]}</a></p>
+      <p class="foot-langs">{" · ".join(f'<a href="{href(slug, o)}" lang="{o}" hreflang="{o}">{T[o]["lang_name"]}</a>' for o in LANGS if o != lang)}</p>
     </div>
   </footer>
 
@@ -218,10 +230,11 @@ def page_head(kicker, h1, lead, extra=""):
 '''
 
 def cta_band(lang, title=None, text=None):
-    t = title or ("Try Light Browser" if lang == "en" else "სცადეთ Light Browser")
-    p = text or ("Free for Windows 10 / 11 and Linux. 5 MB, updates itself." if lang == "en"
-                 else "უფასოა Windows 10 / 11-ისა და Linux-ისთვის. 5 მეგაბაიტი, თავად ახლდება.")
-    b = "Download" if lang == "en" else "ჩამოტვირთვა"
+    t = title or {"en": "Try Light Browser", "ka": "სცადეთ Light Browser", "ru": "Попробуйте Light Browser"}[lang]
+    p = text or {"en": "Free for Windows 10 / 11 and Linux. 5 MB, updates itself.",
+                 "ka": "უფასოა Windows 10 / 11-ისა და Linux-ისთვის. 5 მეგაბაიტი, თავად ახლდება.",
+                 "ru": "Бесплатно для Windows 10 / 11 и Linux. 5 МБ, обновляется сам."}[lang]
+    b = T[lang]["dl"]
     return f'''    <section class="cta-band">
       <img src="/logo.svg" alt="" width="56" height="56">
       <div><h2>{t}</h2><p>{p}</p></div>
@@ -242,4 +255,4 @@ def render(lang, slug, title, desc, main_html, main_class="", extra_ld=None, og_
     return out
 
 def page_path(lang, slug):
-    return ("ka/" if lang == "ka" else "") + slug + "index.html"
+    return ("" if lang == "en" else f"{lang}/") + slug + "index.html"

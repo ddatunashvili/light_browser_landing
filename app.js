@@ -44,8 +44,9 @@
     if ($('hero-meta')) $('hero-meta').textContent = 'Ubuntu 24.04+ · Debian 13+ · amd64';
   }
   var lang = (document.documentElement.lang || 'en').slice(0, 2);
-  var T = lang === 'ka' ? { released: 'გამოვიდა', latest: 'უახლესი ვერსია', locale: 'ka-GE' }
-                        : { released: 'released', latest: 'latest release', locale: 'en-US' };
+  var T = lang === 'ka' ? { released: 'გამოვიდა', latest: 'უახლესი ვერსია', locale: 'ka-GE', nolinux: 'Linux-ის ვერსია შემდეგ გამოშვებაში დაემატება' }
+        : lang === 'ru' ? { released: 'вышла', latest: 'последняя версия', locale: 'ru-RU', nolinux: 'Версия для Linux выйдет со следующим релизом' }
+                        : { released: 'released', latest: 'latest release', locale: 'en-US', nolinux: 'Linux build coming with the next release' };
 
   function fmtSize(bytes) {
     if (!bytes) return '';
@@ -94,7 +95,7 @@
     if (tgz && $('tgz')) { $('tgz').href = tgz.browser_download_url; }
     if ($('linux-details')) {
       if (deb || tgz) $('linux-details').textContent = 'Ubuntu 24.04+ · Debian 13+ · amd64' + (deb && deb.size ? ' · ' + fmtSize(deb.size) : '');
-      else $('linux-details').textContent = 'Linux build coming with the next release';
+      else $('linux-details').textContent = T.nolinux;
     }
     if (deb && deb.size && $('stat-linux')) $('stat-linux').textContent = fmtSize(deb.size);
 
@@ -182,13 +183,14 @@
     // and never with reduced motion (the poster frame stays).
     var vids = document.querySelectorAll('.clip-v');
     if (!reduced && vids.length) {
-      var ka = (document.documentElement.lang || '') === 'ka';
+      var pl = (document.documentElement.lang || 'en').slice(0, 2);
+      var L = pl === 'ka' ? ['დაკვრა', 'პაუზა'] : pl === 'ru' ? ['Воспроизвести', 'Пауза'] : ['Play', 'Pause'];
       var play = function (v) { if (v._lbPaused) return; v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
       // A pause / play button on every clip (WCAG 2.2.2: moving content can be stopped).
       vids.forEach(function (v) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'clip-toggle';
-        var set = function () { var paused = !!v._lbPaused; b.textContent = paused ? (ka ? 'დაკვრა' : 'Play') : (ka ? 'პაუზა' : 'Pause'); b.setAttribute('aria-pressed', paused ? 'true' : 'false'); };
+        var set = function () { var paused = !!v._lbPaused; b.textContent = paused ? L[0] : L[1]; b.setAttribute('aria-pressed', paused ? 'true' : 'false'); };
         b.addEventListener('click', function () { v._lbPaused = !v._lbPaused; if (v._lbPaused) v.pause(); else play(v); set(); });
         set();
         (v.parentNode || document.body).appendChild(b);

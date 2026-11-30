@@ -1,4 +1,4 @@
-# /features/ — the complete feature tour (EN + KA).
+# /features/: the complete feature tour (EN + KA + RU).
 # Facts come from the browser repo (README.md, src/*). Timings checked in code:
 # freeze 3 s after leaving a tab (kSuspendAfterMs), unload 10 min, deep sleep 3 min minimized.
 from core import ICON, href, page_head, cta_band
@@ -6,17 +6,18 @@ from core import ICON, href, page_head, cta_band
 SLUG = "features/"
 
 LIFE = {"en": [("Active", "now"), ("Frozen", "3 s"), ("Unloaded", "10 min"), ("Engine off", "3 min minimized")],
-        "ka": [("აქტიური", "ახლა"), ("გაყინული", "3 წმ"), ("გადმოტვირთული", "10 წთ"), ("ძრავი გათიშულია", "ჩაკეცვიდან 3 წთ")]}
+        "ka": [("აქტიური", "ახლა"), ("გაყინული", "3 წმ"), ("გადმოტვირთული", "10 წთ"), ("ძრავი გათიშულია", "ჩაკეცვიდან 3 წთ")],
+        "ru": [("Активна", "сейчас"), ("Заморожена", "3 с"), ("Выгружена", "10 мин"), ("Движок выключен", "3 мин свёрнуто")]}
 LISTS = ["lightbrowser.net", "EasyList", "EasyPrivacy", "Fanboy Social", "NoCoin", "StevenBlack hosts", "AdAway", "Peter Lowe's list"]
 LEVELS = ["Normal", "Private", "Shadow", "Mask", "Ghost", "Disposable", "Ghost Internet"]
 BROWSERS = ["Chrome", "Edge", "Brave", "Opera", "Opera GX", "Vivaldi", "Yandex", "Firefox"]
 
 C = {
 "en": dict(
-  title="Features — Light Browser",
-  desc="Every feature in Light Browser: tab sleeping, the built-in ad blocker, seven privacy levels, password manager, end-to-end encrypted sync, AI agents, developer tools and what works on Linux.",
+  title="Features: ad blocker, tab sleeping, sync | Light Browser",
+  desc="Every feature of Light Browser for Windows and Linux: tab sleeping, built-in ad blocker, seven privacy levels, password manager, encrypted sync, AI agents.",
   kicker="Features", h1="Everything in the 5 MB.",
-  lead="A full tour of what Light Browser does today on Windows and Linux. Everything on this page is built in and works without add-ons.",
+  lead="A full tour of what Light Browser does today on Windows and Linux. Everything on this page is built in, with no add-ons to install.",
   toc_label="On this page",
   toc=[("speed", "Speed & memory"), ("blocking", "Ad blocking"), ("privacy", "Privacy"), ("everyday", "Everyday browsing"),
        ("sync", "Sync & import"), ("ai", "AI agents"), ("dev", "For developers"), ("reliability", "Reliability"), ("linux", "Linux")],
@@ -24,7 +25,7 @@ C = {
   shot_cap="Light Browser 1.18.0 on Windows 11, dark theme.",
 
   speed_k="Speed & memory", speed_h="Tabs you are not using stop costing you.",
-  speed_p="Light Browser draws pages with the engine your system already has: WebView2 on Windows, WebKitGTK on Linux. Its own work goes into not wasting it. A tab you leave steps down in stages, and comes back on click.",
+  speed_p="Light Browser draws pages with the engine your system already has: WebView2 on Windows, WebKitGTK on Linux. Its own code makes that engine do less: a tab you leave steps down in stages and comes back on click.",
   speed_facts=["Opens in 0.17 s on a fresh profile", "Music keeps playing in a background tab", "Every timing can be changed in Settings"],
   speed=[("Freeze on leave", "A background tab that is not playing audio or video is frozen about 3 seconds after you switch away: no timers, no scripts, almost no CPU. One click and it runs again."),
          ("Unload after 10 minutes", "An idle background tab is unloaded and its memory returned to Windows. Tabs with unsaved input, playing media or recent use are skipped. Unloaded tabs show ❄ and reload on click."),
@@ -52,7 +53,7 @@ C = {
   priv_p="Seven levels, from blocking trackers to an identity that disappears with the tab. Each level adds to the ones before it, and every tab shows its level as a colored badge. Tor, proxies, personas and a privacy dashboard are built in.",
   priv_more="How privacy works, level by level",
 
-  day_k="Everyday browsing", day_h="The small things, done properly.",
+  day_k="Everyday browsing", day_h="The small things you use every day.",
   day=[("An address bar that finishes", "Type “you”, press Enter, and you are on YouTube. Suggestions come from your bookmarks and history, and from a shared pool of sites other users visit."),
        ("Search engines and keywords", "Google, Bing, DuckDuckGo, Brave, Yandex, Ecosia or any URL with %s. 24 keywords are built in: “yt lofi”, “w rust”, “gh light browser”, “!maps tbilisi”."),
        ("Tabs your way", "Pin, group in six colors, duplicate, unload or close the rest. From 10 tabs on (you choose the number), the strip turns into a vertical list."),
@@ -71,10 +72,10 @@ C = {
 
   sync_k="Sync & import", sync_h="Move in within a minute.",
   sync_p="Bring bookmarks, history and saved passwords from your old browser. Sync then keeps your PCs up to date, Windows and Linux alike, encrypted with a passphrase only you know.",
-  sync_facts=["Bookmarks, passwords, autofill, settings and Web Store extensions sync", "A new PC is set up completely at the first sign-in", "Device settings such as the download folder stay local", "Forget the passphrase and the data cannot be recovered. That is the point."],
+  sync_facts=["Bookmarks, passwords, autofill, settings and Web Store extensions sync", "A new PC is set up completely at the first sign-in", "Device settings such as the download folder stay local", "Forget the passphrase and the data cannot be recovered, because only you hold the key"],
   sync_imp="Import from", sync_enc="Encryption",
   sync_encv="AES-256-GCM with a key made from your passphrase on your PC. The server only stores ciphertext.",
-  sync_note="Firefox passwords, and Chrome or Edge logins protected by App-Bound Encryption, are skipped, not bypassed.",
+  sync_note="Firefox passwords are skipped, and so are Chrome or Edge logins protected by App-Bound Encryption. The importer does not try to get around that encryption.",
 
   ai_k="AI agents", ai_h="Agents get their own tabs.",
   ai_p="Give Claude or another agent its own session, with its own port, key and background tabs. Several agents can work at once while you keep browsing, and none of them takes over the tab you are on. Claude Code and Claude Desktop connect through the built-in MCP server.",
@@ -85,9 +86,9 @@ C = {
   dev=[("DevTools", "F12, right-click → Inspect or the ⋮ menu opens the full Chromium DevTools. On Linux it is the WebKit inspector."),
        ("Responsive view", "Preview a page as iPhone SE, iPhone 15 Pro, Pixel 8, Galaxy S23, iPad Mini, iPad Air, a laptop, a desktop, or any size you type, with the right pixel ratio."),
        ("Engine flags", "Next to the built-in switches, Settings takes extra Chromium flags of your own. They apply on the next engine start."),
-       ("Separate instances", "<code>--instance=name</code> starts an independent copy with its own profile, handy for testing. <code>--private</code>, <code>--ghost</code> and <code>--mode=N</code> open a tab in a privacy level.")],
+       ("Separate instances", "The <code>instance</code> command-line switch, followed by a name, starts an independent copy with its own profile, handy for testing. The <code>private</code>, <code>ghost</code> and <code>mode</code> switches open a tab in a privacy level.")],
 
-  rel_k="Reliability", rel_h="Built to keep going.",
+  rel_k="Reliability", rel_h="Recovers from crashes and updates itself.",
   rel=[("Crash recovery", "A crashed page shows why it stopped and a Reload button, with the address kept. A hung page is marked ⌛. If the engine itself dies, it is rebuilt and your tab reloads."),
        ("Stays signed in", "Freezing, unloading and deep sleep never clear cookies, so sites keep you signed in, including after a restart. Sync renews its own sign-in in the background."),
        ("Heavy apps keep working", "Chromium's low-end-device mode is left off on purpose: it halves the JavaScript memory limit and makes apps like Figma and Google Docs crash."),
@@ -108,10 +109,10 @@ C = {
   dl_linux="Download for Linux",
 ),
 "ka": dict(
-  title="შესაძლებლობები — Light Browser",
-  desc="Light Browser-ის ყველა შესაძლებლობა: ტაბების დაძინება, ჩაშენებული რეკლამის ბლოკერი, დაცვის შვიდი დონე, პაროლების მენეჯერი, დაშიფრული სინქრონიზაცია, AI აგენტები, დეველოპერის ხელსაწყოები და Linux-ის ვერსია.",
+  title="შესაძლებლობები: რეკლამის ბლოკერი, სინქრონიზაცია | Light Browser",
+  desc="Light Browser-ის შესაძლებლობები: ტაბების დაძინება, რეკლამის ბლოკერი, დაცვის შვიდი დონე, პაროლების მენეჯერი, დაშიფრული სინქრონიზაცია და AI აგენტები.",
   kicker="შესაძლებლობები", h1="ყველაფერი, რაც 5 მეგაბაიტში ჩაეტია.",
-  lead="სრული მიმოხილვა იმისა, რაც Light Browser-ს დღეს Windows-სა და Linux-ზე შეუძლია. ამ გვერდზე ჩამოთვლილი ყველაფერი ჩაშენებულია და დამატებით არაფრის დაყენებას არ საჭიროებს.",
+  lead="რა შეუძლია Light Browser-ს დღეს Windows-სა და Linux-ზე. ამ გვერდზე ჩამოთვლილი ყველაფერი ჩაშენებულია და დამატებით არაფრის დაყენებას არ საჭიროებს.",
   toc_label="ამ გვერდზე",
   toc=[("speed", "სიჩქარე და მეხსიერება"), ("blocking", "რეკლამის ბლოკერი"), ("privacy", "კონფიდენციალურობა"), ("everyday", "ყოველდღიური გამოყენება"),
        ("sync", "სინქრონიზაცია და იმპორტი"), ("ai", "AI აგენტები"), ("dev", "დეველოპერებისთვის"), ("reliability", "საიმედოობა"), ("linux", "Linux")],
@@ -127,7 +128,7 @@ C = {
          ("მეხსიერების ლიმიტი", "რესურსების მონიტორში ოპერატიული მეხსიერების ლიმიტს თავად ადგენთ. მისი გადაჭარბებისას ბრაუზერი ჯერ ფონურ ტაბებს ყინავს, მერე ყველაზე ძველებს ხურავს, ბოლოს კი მიმდინარე გვერდს ამსუბუქებს. პირველი გაშვებისას გთავაზობთ თქვენი მეხსიერების 40%-ს."),
          ("სესიის ზარმაცი აღდგენა", "წინა სესიის ტაბები მძინარე სახით ბრუნდება. პროცესს მხოლოდ ის ტაბი უშვებს, რომელსაც გახსნით."),
          ("ზარმაცი ფონური ტაბები", "ფონურად ჩატვირთული გვერდი სურათებს, ჩაშენებულ ფანჯრებს და ავტომატურ დაკვრას მანამ არ ტვირთავს, სანამ მას არ შეხედავთ. იმას, რაც თავად ჩართეთ, ეს არ ეხება."),
-         ("თეთრი გაელვების გარეშე", "სანამ გვერდი დაიხატება, ტაბი თეთრად კი არ ციმციმებს, არამედ მუქ ფონს აჩვენებს."),
+         ("თეთრი გაელვების გარეშე", "სანამ გვერდი დაიხატება, ტაბი თეთრი გაელვების ნაცვლად მუქ ფონს აჩვენებს."),
          ("ძრავის პარამეტრები", "პარამეტრებში ძრავის ოფციები გასაგებ ენაზეა აღწერილი: GPU რასტერიზაცია, პარალელური ჩამოტვირთვა, QUIC-ის გამორთვა, ავტომატური დაკვრის დაბლოკვა, სათვალთვალო „პინგების“ გათიშვა, Privacy Sandbox-ის სარეკლამო API-ების გამორთვა. რეკომენდებული ოფციები თავიდანვე ჩართულია."),
          ("რესურსების მონიტორი", "Ctrl+Shift+M აჩვენებს პროცესორის, მეხსიერების, GPU-სა და ვიდეომეხსიერების ხარჯს ყველა ტაბზე, გაფართოებასა და ძრავის პროცესზე. 250 მეგაბაიტზე მეტის მომხმარებელ ტაბს წითელი წერტილი უჩნდება; დააწკაპეთ და მეხსიერება გათავისუფლდება.")],
 
@@ -143,7 +144,7 @@ C = {
        ("ყოველთვის განახლებული სიები", "რვა სია, მათ შორის EasyList, EasyPrivacy და ჩვენი საკუთარი წესები ვიდეო საიტებისთვის. უცვლელ სიას ბრაუზერი ხელახლა არ ჩამოტვირთავს."),
        ("AdGuard, თუ გსურთ", "პარამეტრებიდან შეგიძლიათ AdGuard-ის გაფართოება მეორე ძრავად დაამატოთ. ნაგულისხმევად გამორთულია: დაახლოებით 200 მეგაბაიტს მოიხმარს, ჩაშენებული ბლოკერი კი EasyList-ს ისედაც სრულად ფარავს.")],
 
-  priv_k="კონფიდენციალურობა", priv_h="თითო ტაბს — თავისი დაცვის დონე.",
+  priv_k="კონფიდენციალურობა", priv_h="თითო ტაბს თავისი დაცვის დონე აქვს.",
   priv_p="შვიდი დონე: ტრეკერების დაბლოკვიდან ერთჯერად იდენტობამდე, რომელიც ტაბთან ერთად ქრება. ყოველი დონე წინას ემატება, თითო ტაბზე კი მისი დონე ფერადი ნიშნით ჩანს. Tor, პროქსი, ცალკე პროფილები და დაცვის პანელი ჩაშენებულია.",
   priv_more="როგორ მუშაობს დაცვა, დონეების მიხედვით",
 
@@ -166,13 +167,13 @@ C = {
 
   sync_k="სინქრონიზაცია და იმპორტი", sync_h="გადმოსვლას ერთი წუთი სჭირდება.",
   sync_p="გადმოიტანეთ სანიშნეები, ისტორია და პაროლები ძველი ბრაუზერიდან. შემდეგ სინქრონიზაცია ყველა თქვენს კომპიუტერს, Windows-საც და Linux-საც, განახლებულს ინახავს. მონაცემები იშიფრება ფრაზით, რომელიც მხოლოდ თქვენ იცით.",
-  sync_facts=["სინქრონდება სანიშნეები, პაროლები, ავტომატური შევსება, პარამეტრები და Web Store-ის გაფართოებები", "ახალი კომპიუტერი პირველივე შესვლისას სრულად იმართება", "მოწყობილობის პარამეტრები, მაგალითად ჩამოტვირთვების საქაღალდე, ადგილზე რჩება", "თუ ფრაზა დაგავიწყდათ, მონაცემების აღდგენა შეუძლებელია. სწორედ ესაა დაცვის აზრი."],
+  sync_facts=["სინქრონდება სანიშნეები, პაროლები, ავტომატური შევსება, პარამეტრები და Web Store-ის გაფართოებები", "ახალი კომპიუტერი პირველივე შესვლისას სრულად იმართება", "მოწყობილობის პარამეტრები, მაგალითად ჩამოტვირთვების საქაღალდე, ადგილზე რჩება", "თუ ფრაზა დაგავიწყდათ, მონაცემების აღდგენა შეუძლებელია, რადგან გასაღები მხოლოდ თქვენთანაა"],
   sync_imp="იმპორტი", sync_enc="დაშიფვრა",
   sync_encv="AES-256-GCM, გასაღებით, რომელიც თქვენი ფრაზიდან თქვენსავე კომპიუტერზე იქმნება. სერვერზე მხოლოდ დაშიფრული მონაცემები ინახება.",
-  sync_note="Firefox-ის პაროლები და Chrome-ისა თუ Edge-ის ანგარიშები, რომლებიც App-Bound Encryption-ით არის დაცული, გამოტოვებულია. მათ გვერდის ავლით ბრაუზერი არ კითხულობს.",
+  sync_note="Firefox-ის პაროლები და Chrome-ისა თუ Edge-ის ანგარიშები, რომლებიც App-Bound Encryption-ით არის დაცული, გამოტოვებულია. იმპორტი ამ დაშიფვრის გვერდის ავლას არ ცდილობს.",
 
-  ai_k="AI აგენტები", ai_h="აგენტებს — საკუთარი ტაბები.",
-  ai_p="მიეცით Claude-ს ან სხვა აგენტს საკუთარი სესია — ცალკე პორტით, გასაღებით და ფონური ტაბებით. რამდენიმე აგენტს ერთდროულად შეუძლია მუშაობა, თქვენ კი ჩვეულებრივ აგრძელებთ საქმეს და იმ ტაბს, რომელშიც ხართ, არცერთი დაიკავებს. Claude Code და Claude Desktop ჩაშენებული MCP სერვერით უკავშირდება.",
+  ai_k="AI აგენტები", ai_h="აგენტებს საკუთარი ტაბები აქვთ.",
+  ai_p="მიეცით Claude-ს ან სხვა აგენტს საკუთარი სესია, ცალკე პორტით, გასაღებით და ფონური ტაბებით. რამდენიმე აგენტს ერთდროულად შეუძლია მუშაობა, თქვენ კი ჩვეულებრივ აგრძელებთ საქმეს და იმ ტაბს, რომელშიც ხართ, არცერთი არ დაიკავებს. Claude Code და Claude Desktop ჩაშენებული MCP სერვერით უკავშირდება.",
   ai_alt="ორი AI აგენტის ტაბი, მეწამული და ლურჯი ზოლით, მომხმარებლის ტაბის გვერდით, Light Browser-ში.",
   ai_more="AI აგენტები დაწვრილებით", ai_win="Windows",
 
@@ -180,9 +181,9 @@ C = {
   dev=[("DevTools", "F12, მარჯვენა ღილაკი → Inspect ან ⋮ მენიუ Chromium-ის სრულ DevTools-ს ხსნის. Linux-ზე ეს WebKit-ის ინსპექტორია."),
        ("ეკრანის ზომის რეჟიმი", "ნახეთ გვერდი ისე, როგორც iPhone SE-ზე, iPhone 15 Pro-ზე, Pixel 8-ზე, Galaxy S23-ზე, iPad Mini-სა და iPad Air-ზე, ლეპტოპსა თუ დიდ მონიტორზე გამოჩნდება, ან ჩაწერეთ ნებისმიერი ზომა, სწორი პიქსელის სიმკვრივით."),
        ("ძრავის დროშები", "ჩაშენებული პარამეტრების გარდა, შეგიძლიათ Chromium-ის საკუთარი დროშებიც ჩაწეროთ. ისინი ძრავის მომდევნო გაშვებისას ამოქმედდება."),
-       ("ცალკე ასლები", "<code>--instance=name</code> უშვებს დამოუკიდებელ ასლს საკუთარი პროფილით, რაც ტესტირებისთვის მოსახერხებელია. <code>--private</code>, <code>--ghost</code> და <code>--mode=N</code> ტაბს სასურველ დაცვის დონეზე ხსნის.")],
+       ("ცალკე ასლები", "ბრძანების ხაზის გადამრთველი <code>instance</code> და სახელი უშვებს დამოუკიდებელ ასლს საკუთარი პროფილით, რაც ტესტირებისთვის მოსახერხებელია. გადამრთველები <code>private</code>, <code>ghost</code> და <code>mode</code> ტაბს სასურველ დაცვის დონეზე ხსნის.")],
 
-  rel_k="საიმედოობა", rel_h="ისე აწყობილი, რომ არ გაჩერდეს.",
+  rel_k="საიმედოობა", rel_h="ავარიის შემდეგ აღდგება და თავად ახლდება.",
   rel=[("ავარიის შემდეგ აღდგენა", "თუ გვერდი გაითიშა, ტაბში ჩანს მიზეზი და ღილაკი „თავიდან ჩატვირთვა“, მისამართი კი არ იკარგება. გაჭედილ გვერდს ⌛ ნიშანი აქვს. თუ თავად ძრავი გაითიშა, ბრაუზერი მას თავიდან აწყობს და ტაბს ხელახლა ტვირთავს."),
        ("ანგარიშიდან არ გაგაგდებთ", "გაყინვა, გადმოტვირთვა და ღრმა ძილი cookie-ებს არ შლის, ამიტომ საიტებზე შესული რჩებით, გადატვირთვის შემდეგაც. სინქრონიზაცია საკუთარ სესიას ფონურად ანახლებს."),
        ("მძიმე აპებიც მუშაობს", "Chromium-ის სუსტი მოწყობილობების რეჟიმი შეგნებულად გამორთულია: ის JavaScript-ის მეხსიერების ლიმიტს ორჯერ ამცირებს და Figma-ს ან Google Docs-ს ავარიულად თიშავს."),
@@ -201,6 +202,101 @@ C = {
   lin_no=["დაცვის დონეები, Tor და პროქსი", "Chrome Web Store-ის გაფართოებები და AdGuard", "AI აგენტები და MCP სერვერი", "იმპორტი სხვა ბრაუზერებიდან",
           "სანიშნეების ზოლი, ტაბების ჯგუფები და ვერტიკალური ტაბები", "ჩამოტვირთვის შეჩერება და გაგრძელება", "თვითგანახლება: Linux-ზე ბრაუზერი ახალ ვერსიაზე გატყობინებთ, პაკეტს კი თავად აყენებთ"],
   dl_linux="ჩამოტვირთვა Linux-ისთვის",
+),
+"ru": dict(
+  title="Возможности браузера: блокировщик рекламы | Light Browser",
+  desc="Все возможности Light Browser для Windows и Linux: усыпление вкладок, блокировщик рекламы, 7 уровней приватности, пароли, синхронизация, ИИ-агенты.",
+  kicker="Возможности", h1="Всё, что уместилось в 5 МБ.",
+  lead="Что Light Browser умеет сегодня в Windows и Linux. Всё на этой странице встроено, ставить дополнения не нужно.",
+  toc_label="На этой странице",
+  toc=[("speed", "Скорость и память"), ("blocking", "Блокировка рекламы"), ("privacy", "Приватность"), ("everyday", "Каждый день"),
+       ("sync", "Синхронизация и импорт"), ("ai", "ИИ-агенты"), ("dev", "Разработчикам"), ("reliability", "Надёжность"), ("linux", "Linux")],
+  shot_alt="Light Browser 1.18.0 в Windows, тёмная тема. Впереди открыт GitHub Trending, рядом две вкладки ИИ-агентов, отмеченные фиолетовой и синей полосой.",
+  shot_cap="Light Browser 1.18.0 в Windows 11, тёмная тема.",
+
+  speed_k="Скорость и память", speed_h="Неактивные вкладки перестают тратить ресурсы.",
+  speed_p="Light Browser рисует страницы движком, который уже есть в системе: WebView2 в Windows, WebKitGTK в Linux. Собственный код браузера заставляет этот движок работать меньше: вкладка, с которой вы ушли, засыпает поэтапно и просыпается по клику.",
+  speed_facts=["Открывается за 0,17 с на новом профиле", "Музыка в фоновой вкладке не прерывается", "Все интервалы меняются в настройках"],
+  speed=[("Заморозка при уходе", "Фоновая вкладка, в которой не играет звук или видео, замораживается примерно через 3 секунды после переключения: ни таймеров, ни скриптов, почти ноль нагрузки на процессор. Один клик, и она снова работает."),
+         ("Выгрузка через 10 минут", "Неактивная фоновая вкладка выгружается, и её память возвращается Windows. Вкладки с несохранённым вводом, играющим медиа или недавно открытые не трогаются. Выгруженные вкладки отмечены ❄ и перезагружаются по клику."),
+         ("Глубокий сон", "Примерно через 3 минуты в свёрнутом виде весь движок выключается, остаётся только маленькая оболочка окна. Разверните окно, и вкладка перезагрузится. Не срабатывает, пока во вкладке играет звук или есть несохранённый ввод."),
+         ("Ваш лимит памяти", "Задайте лимит RAM в мониторе ресурсов. При превышении браузер сначала замораживает фоновые вкладки, потом выгружает самые старые, потом облегчает текущую страницу. Мастер первого запуска предлагает 40% вашей памяти."),
+         ("Ленивое восстановление сессии", "Вкладки прошлой сессии возвращаются спящими. Процесс страницы запускает только та вкладка, которую вы открыли."),
+         ("Ленивые фоновые вкладки", "Страница, загружающаяся в фоне, придерживает картинки, фреймы и автовоспроизведение, пока вы на неё не посмотрите. То, что вы включили сами, не трогается."),
+         ("Без белой вспышки", "Пока страница не отрисована, вкладка показывает тёмный фон вместо белой вспышки."),
+         ("Переключатели движка", "В настройках параметры движка описаны простыми словами: GPU-растеризация, параллельные загрузки, отключение QUIC, блокировка автовоспроизведения, отключение трекинговых пингов и рекламных API Privacy Sandbox. Рекомендуемые включены сразу."),
+         ("Монитор ресурсов", "Ctrl+Shift+M показывает CPU, RAM, GPU и видеопамять для каждой вкладки, расширения и процесса движка в реальном времени. Вкладка тяжелее 250 МБ получает красную точку на панели вкладок; нажмите на неё, чтобы освободить память.")],
+
+  ads_k="Блокировка рекламы и трекеров", ads_h="Реклама блокируется до загрузки.",
+  ads_p="Каждый запрос проходит через встроенный блокировщик. Он работает на открытом движке adblock-rust от Brave с полным EasyList и понимает тот же синтаксис фильтров, что и крупные расширения-блокировщики.",
+  ads_lists="Списки фильтров, обновляются каждые 6 часов",
+  ads=[("YouTube без рекламы", "Рекламные блоки удаляются из данных плеера до старта, так что пропускать нечего. Реклама, вшитая в поток, приглушается и проматывается, а окно «блокировщики рекламы запрещены» убирается."),
+       ("Spotify и Twitch", "Веб-плеер Spotify и Twitch приглушаются, пока идёт реклама."),
+       ("Всплывающие окна и редиректы", "Окна, которые страница пытается открыть без вашего клика, отбрасываются. Для отдельных сайтов всплывающие окна можно разрешить."),
+       ("Скрытые рекламные блоки", "Правила скрытия элементов из EasyList убирают пустые рекламные рамки и баннеры. Каждое правило сначала проверяется, поэтому сломанное правило не сломает страницу."),
+       ("Дерево трекеров", "Кнопка с глазом считает сторонние сервисы на странице. Нажмите, чтобы увидеть, кто кого загружает: красный заблокирован, зелёный разрешённый сервис, серый любая другая третья сторона."),
+       ("Отключить для сайта", "Кнопка AD показывает число заблокированного в реальном времени. Оттуда можно отключить блокировку для одного сайта, переключить скрытие элементов или обновить фильтры сразу."),
+       ("Списки всегда свежие", "Восемь списков, включая EasyList, EasyPrivacy и наши правила для видеосайтов. Неизменившиеся списки повторно не скачиваются."),
+       ("AdGuard, если нужен", "В настройках можно добавить расширение AdGuard вторым движком. По умолчанию оно выключено: занимает около 200 МБ, а встроенный блокировщик и так покрывает EasyList.")],
+
+  priv_k="Приватность", priv_h="Выбирайте уровень приватности для каждой вкладки.",
+  priv_p="Семь уровней, от блокировки трекеров до личности, которая исчезает вместе с вкладкой. Каждый уровень включает предыдущие, а уровень вкладки виден по цветному значку. Tor, прокси, персоны и панель приватности встроены.",
+  priv_more="Как устроена приватность, уровень за уровнем",
+
+  day_k="Каждый день", day_h="Мелочи, которыми вы пользуетесь каждый день.",
+  day=[("Адресная строка, которая дописывает", "Наберите «you», нажмите Enter, и вы на YouTube. Подсказки берутся из закладок и истории, а также из общего списка сайтов, которые посещают другие пользователи."),
+       ("Поисковики и ключевые слова", "Google, Bing, DuckDuckGo, Brave, Яндекс, Ecosia или любой адрес с %s. Встроено 24 ключевых слова: «yt lofi», «w rust», «gh light browser», «!maps tbilisi»."),
+       ("Вкладки как вам удобно", "Закрепляйте, группируйте в шести цветах, дублируйте, выгружайте или закрывайте остальные. С 10 вкладок (число выбираете вы) панель превращается в вертикальный список."),
+       ("Перетаскивание вкладок", "Вытащите вкладку из панели или выберите «Переместить в новое окно» в контекстном меню. Уровень приватности или персона переходят вместе с ней."),
+       ("Поиск на странице", "Ctrl+F со счётчиком совпадений. F3 и Shift+F3 переходят между совпадениями."),
+       ("Загрузки", "Скорость, прогресс, пауза, продолжение и отмена, открыть файл или папку. Выберите папку или пусть браузер спрашивает каждый раз. Ctrl+J."),
+       ("Тёмная тема для всех сайтов", "Сайты со своей тёмной темой переключаются на неё. Остальные затемняются при отрисовке, картинки и видео не меняются. Включается в настройках или в меню ⋮."),
+       ("Расширения Chrome Web Store", "Устанавливайте из Chrome Web Store, из .zip или .crx. На странице расширений видно потребление CPU и памяти каждого: зелёным, жёлтым или красным."),
+       ("Расширения в приватных вкладках", "Ваши расширения работают и во вкладках Private и Shadow, во временных профилях, которые удаляются при закрытии последней вкладки. Вкладки Mask, Ghost и Disposable остаются без расширений."),
+       ("Менеджер паролей", "Сохраняет, подставляет и генерирует пароли. Поиск, показ, копирование и удаление; удалённый пароль исчезает и на других устройствах. Ctrl+Shift+P."),
+       ("Автозаполнение современных форм", "Заполняет многошаговые и собранные скриптами формы входа, например в Gmail. Нажмите на поле, чтобы выбрать любой сохранённый для сайта логин; у каждого отмечено, удался ли последний вход."),
+       ("Панель сохранения пароля", "После входа, который выглядит успешным, панель предлагает «Сохранить», «Никогда для этого сайта» или «Не сейчас». Пока вы не выберете, ничего не сохраняется, а в приватных вкладках браузер не спрашивает."),
+       ("Закладки и история", "Ctrl+D добавляет страницу в закладки, панель закладок включается одним переключателем. История сгруппирована по дням, в ней есть поиск, и она хранится только на этом компьютере."),
+       ("Разрешения сайтов", "Камера, микрофон, геолокация, уведомления и прочее запрашиваются один раз для сайта и запоминаются. Просмотреть или отозвать их можно в настройках."),
+       ("Масштаб и сочетания клавиш", "Когда масштаб страницы не 100%, в адресной строке появляется индикатор. Привычные сочетания Chrome работают, включая Ctrl+Shift+T для возврата закрытой вкладки.")],
+
+  sync_k="Синхронизация и импорт", sync_h="Переезд занимает минуту.",
+  sync_p="Перенесите закладки, историю и сохранённые пароли из старого браузера. Дальше синхронизация держит все ваши компьютеры в актуальном состоянии, и с Windows, и с Linux. Данные шифруются фразой, которую знаете только вы.",
+  sync_facts=["Синхронизируются закладки, пароли, автозаполнение, настройки и расширения Web Store", "Новый компьютер полностью настраивается при первом входе", "Настройки устройства, например папка загрузок, остаются локальными", "Если забыть фразу, данные восстановить нельзя, потому что ключ есть только у вас"],
+  sync_imp="Импорт из", sync_enc="Шифрование",
+  sync_encv="AES-256-GCM с ключом, который создаётся из вашей фразы на вашем компьютере. Сервер хранит только шифротекст.",
+  sync_note="Пароли Firefox пропускаются, как и логины Chrome или Edge, защищённые App-Bound Encryption. Импорт не пытается обойти это шифрование.",
+
+  ai_k="ИИ-агенты", ai_h="У агентов свои вкладки.",
+  ai_p="Дайте Claude или другому агенту отдельную сессию со своим портом, ключом и фоновыми вкладками. Несколько агентов могут работать одновременно, пока вы продолжаете пользоваться браузером, и ни один не займёт вашу текущую вкладку. Claude Code и Claude Desktop подключаются через встроенный MCP-сервер.",
+  ai_alt="Две вкладки ИИ-агентов, отмеченные фиолетовым и синим, рядом с вкладкой пользователя в Light Browser.",
+  ai_more="Подробнее об ИИ-агентах", ai_win="Windows",
+
+  dev_k="Разработчикам", dev_h="Знакомые инструменты.",
+  dev=[("DevTools", "F12, правый клик → «Просмотреть код» или меню ⋮ открывают полноценные Chromium DevTools. В Linux это инспектор WebKit."),
+       ("Адаптивный просмотр", "Смотрите страницу как на iPhone SE, iPhone 15 Pro, Pixel 8, Galaxy S23, iPad Mini, iPad Air, ноутбуке, мониторе или в любом заданном размере, с правильной плотностью пикселей."),
+       ("Флаги движка", "Помимо встроенных переключателей, в настройках можно указать свои флаги Chromium. Они применяются при следующем запуске движка."),
+       ("Отдельные экземпляры", "Ключ командной строки <code>instance</code> с именем запускает независимую копию со своим профилем, это удобно для тестов. Ключи <code>private</code>, <code>ghost</code> и <code>mode</code> открывают вкладку на нужном уровне приватности.")],
+
+  rel_k="Надёжность", rel_h="Восстанавливается после сбоев и обновляется сам.",
+  rel=[("Восстановление после сбоя", "Упавшая страница показывает причину и кнопку «Перезагрузить», адрес сохраняется. Зависшая страница отмечается ⌛. Если падает сам движок, браузер пересоздаёт его и перезагружает вкладку."),
+       ("Вход не слетает", "Заморозка, выгрузка и глубокий сон не удаляют cookie, поэтому сайты помнят ваш вход, в том числе после перезапуска. Синхронизация сама обновляет свою сессию в фоне."),
+       ("Тяжёлые приложения работают", "Режим Chromium для слабых устройств намеренно выключен: он вдвое урезает лимит памяти JavaScript, и такие приложения, как Figma и Google Docs, падают."),
+       ("Проверенные автообновления", "Браузер проверяет GitHub через 15 секунд после запуска, затем каждый час. Новая версия ставится, только если совпадает контрольная сумма SHA-256, и только пока вас нет за компьютером или при закрытии браузера."),
+       ("DNS, который не ломается", "Имена разрешаются по HTTPS через Cloudflare, поэтому страницы открываются, даже если системный DNS сломан или заблокирован."),
+       ("Без прав администратора", "Установщик ставит браузер для текущего пользователя, поэтому ни установка, ни обновление не вызывают окно UAC.")],
+  rel_more="Как проверяются обновления",
+
+  lin_k="Linux", lin_h="Маленькое нативное приложение для Linux.",
+  lin_p="В Linux Light Browser это приложение на GTK 4 и libadwaita с движком WebKitGTK, который уже есть в вашем дистрибутиве. С версией для Windows у него общие блокировщик рекламы, внутренние страницы и аккаунт синхронизации. Работает в Ubuntu 24.04+ и Debian 12+, amd64.",
+  lin_yes_h="Уже работает в Linux",
+  lin_yes=["Вкладки с закреплением, выгрузкой и индикатором звука", "Подсказки адресной строки, ключевые слова и поисковики", "Блокировщик рекламы со скрытием элементов и обработкой YouTube, Spotify и Twitch",
+           "Ленивое восстановление сессии, ленивые фоновые вкладки и лимит памяти", "Сквозная шифрованная синхронизация с тем же аккаунтом, что и в Windows", "Менеджер паролей, автозаполнение и панель сохранения пароля",
+           "Загрузки, поиск на странице, разрешения сайтов, масштаб и темы", "DevTools (инспектор WebKit) и уведомления об обновлениях"],
+  lin_no_h="Пока только в Windows",
+  lin_no=["Уровни приватности, Tor и прокси", "Расширения Chrome Web Store и AdGuard", "ИИ-агенты и MCP-сервер", "Импорт из других браузеров",
+          "Панель закладок, группы вкладок и вертикальные вкладки", "Пауза и продолжение загрузок", "Самостоятельная установка обновлений: Linux показывает уведомление, а новый пакет вы ставите сами"],
+  dl_linux="Скачать для Linux",
 ),
 }
 

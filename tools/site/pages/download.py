@@ -1,4 +1,4 @@
-# /download/ — every build, system requirements, checksums, install guide, updates.
+# /download/: every build, system requirements, checksums, install guide, updates.
 # app.js fills the live release data into: version, details, download, portable, deb,
 # tgz, linux-details, checksum, checksum-wrap, hero-dl, hero-meta. The small inline
 # script below adds the rest (portable/tarball sizes, Linux file names and checksums).
@@ -11,15 +11,15 @@ SETUP, PORT = GH + "/download/LightBrowser-Setup.exe", GH + "/download/LightBrow
 
 C = {
 "en": dict(
-  title="Download Light Browser for Windows and Linux",
-  desc="Download Light Browser for Windows 10 and 11 (installer or portable .exe) or Linux (.deb or tarball). Free, about 5 MB, with a SHA-256 checksum for every file and automatic updates.",
+  title="Download Light Browser | Free browser for Windows and Linux",
+  desc="Download Light Browser, a free 5 MB browser with a built-in ad blocker, for Windows 10 and 11 (installer or portable .exe) or Linux (.deb or tarball).",
   kicker="Download", h1="Download Light Browser",
   lead="Free for Windows 10, Windows 11 and Linux. The installer is about 5 MB, because the web engine is already part of your system.",
   cta="Download for Windows", cta_linux="Download for Linux (.deb)", cta2="All builds", meta="Windows 10 / 11 · 64-bit",
   latest="latest", notes="Release notes",
   os_note="Light Browser runs on Windows and Linux only. There is no macOS or mobile version yet.",
   b_k="Every build", b_h="Choose a file",
-  b_p="All four files come from the same release on GitHub. Not sure which one you need? Take the Windows installer.",
+  b_p="All four files come from the same release on GitHub. If you are not sure which one you need, take the Windows installer.",
   rec="Recommended", sum="Checksum (.sha256)",
   builds=[
     ("win", "Windows installer", "LightBrowser-Setup.exe", "file-setup",
@@ -35,7 +35,7 @@ C = {
      "For other 64-bit distributions. Unpack it and run it. Your system needs GTK 4.10+, libadwaita 1.4+ and WebKitGTK 6.0.",
      "tgz", GH, "Download tarball", "tgz-meta", "amd64", "sha-tgz", GH, False),
   ],
-  fallback=f'Download didn’t start? Get the files straight from <a href="{GH}" target="_blank" rel="noopener">GitHub Releases</a>. Looking for an older version? Every one is on the <a href="/releases/">release notes</a> page.',
+  fallback=f'Download didn’t start? Get the files straight from <a href="{GH}" target="_blank" rel="noopener">GitHub Releases</a>. Older versions are all on the <a href="%REL%">release notes</a> page.',
   r_k="Requirements", r_h="System requirements",
   r_cols=("", "Windows", "Linux"),
   r_rows=[
@@ -48,7 +48,7 @@ C = {
      "WebKitGTK 6.0, GTK 4.10+, libadwaita 1.4+, libcurl, OpenSSL 3 and libsecret. apt installs them with the .deb."),
     ("Not supported", "macOS, 32-bit Windows, phones and tablets", "ARM (arm64) processors"),
   ],
-  r_cap='Memory figures come from our benchmark on Windows 11 with ad blocking on. <a href="/performance/">How we measured</a>.',
+  r_cap='Memory figures come from our benchmark on Windows 11 with ad blocking on. <a href="%PERF%">How we measured</a>.',
   v_k="Verify", v_h="Verify your download",
   v_p="Every file has a matching <code>.sha256</code> file in the same release. If the checksum you compute matches it, your file is exactly the one we published.",
   v_cols=("File", "Checksum file"),
@@ -65,7 +65,7 @@ C = {
          ("Make it yours", "The welcome page lets you pick a theme, a memory limit and a search engine, import from your old browser and make Light Browser your default.")],
   ss_h="About the “Windows protected your PC” screen",
   ss_p=["Light Browser releases are not code-signed yet. Because of that, the first time you run a freshly downloaded installer, Microsoft Defender SmartScreen may show a blue <b>Windows protected your PC</b> screen that names an <b>Unknown publisher</b>.",
-        "Click <b>More info</b>, check that the app is <code>LightBrowser-Setup.exe</code>, then click <b>Run anyway</b>. Want to be sure first? <a href=\"#verify\">Verify the checksum</a>."],
+        "Click <b>More info</b>, check that the app is <code>LightBrowser-Setup.exe</code>, then click <b>Run anyway</b>. To check the file first, <a href=\"#verify\">verify the checksum</a>."],
   lx_h="On Linux",
   lx_p="Install the .deb from the folder you downloaded it to:",
   lx_code="sudo apt install ./lightbrowser_*_amd64.deb",
@@ -78,11 +78,11 @@ C = {
   u_more="Release notes and update details",
   s_k="More", s_cards=[
     ("Source code", f"The public GitHub repository holds the releases, checksums and issue tracker. The code itself is developed in a private repository for now, so there is no public build-from-source guide yet.", REPO_URL, "Repository on GitHub"),
-    ("Something not working?", "Most problems have a quick fix in Help &amp; FAQ. If yours does not, tell us on GitHub and include your version number.", "help/", "Help &amp; FAQ")],
+    ("Something not working?", "Help &amp; FAQ has quick fixes for most problems. If yours is not there, tell us on GitHub and include your version number.", "help/", "Help &amp; FAQ")],
 ),
 "ka": dict(
-  title="Light Browser-ის ჩამოტვირთვა Windows-ისა და Linux-ისთვის",
-  desc="ჩამოტვირთეთ Light Browser Windows 10-ისა და 11-ისთვის (ინსტალერი ან პორტატული .exe) ან Linux-ისთვის (.deb ან არქივი). უფასოა, დაახლოებით 5 მეგაბაიტი, ყველა ფაილს SHA-256 საკონტროლო ჯამი ახლავს და ბრაუზერი თავად ახლდება.",
+  title="Light Browser-ის ჩამოტვირთვა | ბრაუზერი Windows-ისა და Linux-ისთვის",
+  desc="ჩამოტვირთეთ Light Browser, უფასო 5-მეგაბაიტიანი ბრაუზერი ჩაშენებული რეკლამის ბლოკერით, Windows 10-ისა და 11-ისთვის ან Linux-ისთვის (.deb ან არქივი).",
   kicker="ჩამოტვირთვა", h1="ჩამოტვირთეთ Light Browser",
   lead="უფასოა Windows 10-ის, Windows 11-ისა და Linux-ისთვის. ინსტალერი სულ 5 მეგაბაიტია, რადგან ვებ-ძრავი თქვენს სისტემაში უკვე არის.",
   cta="ჩამოტვირთვა Windows-ისთვის", cta_linux="ჩამოტვირთვა Linux-ისთვის (.deb)", cta2="ყველა ფაილი", meta="Windows 10 / 11 · 64-bit",
@@ -96,7 +96,7 @@ C = {
      "თქვენს ანგარიშზე დგება ადმინისტრატორის უფლებების გარეშე, საჭიროებისას WebView2-საც აყენებს და შემდეგ თავად ახლდება.",
      "download", SETUP, "ინსტალერის ჩამოტვირთვა", "details", "64-bit", "checksum", GH + "/download/LightBrowser-Setup.exe.sha256", True),
     ("win", "Windows-ის პორტატული ვერსია", "LightBrowser.exe", "file-portable",
-     "ერთი ფაილი, ინსტალაციის გარეშე — გაუშვით ნებისმიერი საქაღალდიდან ან ფლეშკიდან. სჭირდება WebView2, რომელიც Windows 10-სა და 11-ში ჩვეულებრივ უკვე არის. თავად არ ახლდება.",
+     "ერთი ფაილი, ინსტალაციის გარეშე. გაუშვით ნებისმიერი საქაღალდიდან ან ფლეშკიდან. სჭირდება WebView2, რომელიც Windows 10-სა და 11-ში ჩვეულებრივ უკვე არის. თავად არ ახლდება.",
      "portable", PORT, "პორტატული .exe", "portable-meta", "64-bit · ინსტალაციის გარეშე", "sha-portable", GH + "/download/LightBrowser.exe.sha256", False),
     ("tux", "Linux .deb", "lightbrowser_&lt;ვერსია&gt;_amd64.deb", "file-deb",
      "Ubuntu 24.04-ისა და უფრო ახალი, Debian-ზე დაფუძნებული სისტემებისთვის. GTK 4-სა და WebKitGTK-ს apt თავად დააყენებს.",
@@ -105,26 +105,26 @@ C = {
      "სხვა 64-ბიტიანი დისტრიბუტივებისთვის. გახსენით არქივი და გაუშვით. სისტემაში უნდა იყოს GTK 4.10+, libadwaita 1.4+ და WebKitGTK 6.0.",
      "tgz", GH, "არქივის ჩამოტვირთვა", "tgz-meta", "amd64", "sha-tgz", GH, False),
   ],
-  fallback=f'ჩამოტვირთვა არ დაიწყო? ფაილები პირდაპირ <a href="{GH}" target="_blank" rel="noopener">GitHub-იდან</a> აიღეთ. ძველი ვერსია გჭირდებათ? ყველა მათგანი <a href="/ka/releases/">ვერსიების გვერდზეა</a>.',
+  fallback=f'ჩამოტვირთვა არ დაიწყო? ფაილები პირდაპირ <a href="{GH}" target="_blank" rel="noopener">GitHub-იდან</a> აიღეთ. ძველი ვერსია გჭირდებათ? ყველა მათგანი <a href="%REL%">ვერსიების გვერდზეა</a>.',
   r_k="მოთხოვნები", r_h="სისტემური მოთხოვნები",
   r_cols=("", "Windows", "Linux"),
   r_rows=[
     ("ოპერაციული სისტემა", "Windows 10 (ვერსია 1809 ან უფრო ახალი) ან Windows 11",
      "Ubuntu 24.04 LTS ან უფრო ახალი, Debian 13 ან უფრო ახალი, ან ნებისმიერი დისტრიბუტივი ქვემოთ ჩამოთვლილი ბიბლიოთეკებით"),
     ("პროცესორი", "64-ბიტიანი x86 (x64)", "64-ბიტიანი x86 (amd64)"),
-    ("ოპერატიული მეხსიერება", "სასურველია 4 GB ან მეტი. ერთ ტაბს დაახლოებით 110 MB სჭირდება, ათ აქტიურ ტაბს — დაახლოებით 750 MB.", "სასურველია 4 GB ან მეტი"),
-    ("ადგილი დისკზე", "ბრაუზერს დაახლოებით 10 MB, ქეშს — კიდევ 256 MB-მდე", "ბრაუზერს 10 MB-ზე ნაკლები, პლუს ქეში"),
+    ("ოპერატიული მეხსიერება", "სასურველია 4 GB ან მეტი. ერთ ტაბს დაახლოებით 110 MB სჭირდება, ათ აქტიურ ტაბს დაახლოებით 750 MB.", "სასურველია 4 GB ან მეტი"),
+    ("ადგილი დისკზე", "ბრაუზერს დაახლოებით 10 MB, ქეშს კიდევ 256 MB-მდე", "ბრაუზერს 10 MB-ზე ნაკლები, პლუს ქეში"),
     ("ვებ-ძრავი", "Microsoft Edge WebView2 Runtime. Windows 11-ში და განახლებულ Windows 10-ში უკვე არის. თუ აკლია, ინსტალერი მას Microsoft-იდან ჩამოტვირთავს (ინტერნეტი დაგჭირდებათ). პორტატული ვერსია ამას ვერ აკეთებს.",
      "WebKitGTK 6.0, GTK 4.10+, libadwaita 1.4+, libcurl, OpenSSL 3 და libsecret. .deb-ის დაყენებისას apt ყველაფერს თავად დააყენებს."),
     ("არ არის მხარდაჭერილი", "macOS, 32-ბიტიანი Windows, ტელეფონები და პლანშეტები", "ARM (arm64) პროცესორები"),
   ],
-  r_cap='მეხსიერების მონაცემები ჩვენი გაზომვებიდანაა: Windows 11, ჩართული რეკლამის ბლოკერით. <a href="/ka/performance/">როგორ ვზომავდით</a>.',
+  r_cap='მეხსიერების მონაცემები ჩვენი გაზომვებიდანაა: Windows 11, ჩართული რეკლამის ბლოკერით. <a href="%PERF%">როგორ ვზომავდით</a>.',
   v_k="შემოწმება", v_h="შეამოწმეთ ჩამოტვირთული ფაილი",
   v_p="ყოველ ფაილს იმავე გამოშვებაში თავისი <code>.sha256</code> ფაილი ახლავს. თუ თქვენ მიერ გამოთვლილი ჯამი მას ემთხვევა, ფაილი ზუსტად ისეთია, როგორიც გამოვაქვეყნეთ.",
   v_cols=("ფაილი", "საკონტროლო ჯამი"),
   v_win="Windows (PowerShell)", v_lin="Linux (ტერმინალი)",
-  v_win_code='cd $HOME\\Downloads\n(Get-FileHash .\\LightBrowser-Setup.exe -Algorithm SHA256).Hash -eq (Get-Content .\\LightBrowser-Setup.exe.sha256).Split(" ")[0]\n# True — ფაილი უცვლელია',
-  v_lin_code="cd ~/Downloads\nsha256sum -c lightbrowser_*_amd64.deb.sha256\n# OK — ფაილი უცვლელია",
+  v_win_code='cd $HOME\\Downloads\n(Get-FileHash .\\LightBrowser-Setup.exe -Algorithm SHA256).Hash -eq (Get-Content .\\LightBrowser-Setup.exe.sha256).Split(" ")[0]\n# True ნიშნავს, რომ ფაილი უცვლელია',
+  v_lin_code="cd ~/Downloads\nsha256sum -c lightbrowser_*_amd64.deb.sha256\n# OK ნიშნავს, რომ ფაილი უცვლელია",
   v_win_note="პორტატული ვერსიისთვის ორივე ადგილას ჩაწერეთ <code>LightBrowser.exe</code>.",
   v_lin_note="არქივისთვის გამოიყენეთ <code>lightbrowser-*-Linux.tar.gz.sha256</code>. ფაილი და მისი <code>.sha256</code> ერთ საქაღალდეში უნდა იყოს.",
   v_notes=["ჩაშენებული განახლების სისტემა ყოველი განახლებისას იმავე შემოწმებას აკეთებს და შეუსაბამო ფაილს შლის.",
@@ -141,7 +141,7 @@ C = {
   lx_code="sudo apt install ./lightbrowser_*_amd64.deb",
   lx_p2="ამის შემდეგ Light Browser აპების მენიუში გამოჩნდება, ან გაუშვით ბრძანებით <code>lightbrowser</code>. არქივის შემთხვევაში გახსენით ის (<code>tar -xzf</code>) და გაუშვით შიგნით არსებული <code>lightbrowser</code> პროგრამა.",
   u_k="განახლებები", u_h="განახლებები თავისით ყენდება",
-  upd=[("Windows-ის ინსტალერი", "გაშვებიდან დაახლოებით 15 წამში, შემდეგ კი ყოველ საათში ამოწმებს GitHub-ს. ახალი ვერსია ფონურად ჩამოიტვირთება და SHA-256 ჯამს უნდა ემთხვეოდეს. დგება მაშინ, როცა კომპიუტერს მოშორდებით (ოღონდ არასოდეს — ვიდეოს ან მუსიკის დაკვრისას, ჩამოტვირთვის მიმდინარეობისას ან შეუნახავი ფორმის დროს), ბრაუზერის დახურვისას, ან როცა აირჩევთ <b>⋮ → Restart to update</b>. თუ გირჩევნიათ, ჯერ გკითხოთ, გამორთეთ ავტომატური განახლება: <b>Settings → Updates</b>."),
+  upd=[("Windows-ის ინსტალერი", "გაშვებიდან დაახლოებით 15 წამში, შემდეგ კი ყოველ საათში ამოწმებს GitHub-ს. ახალი ვერსია ფონურად ჩამოიტვირთება და SHA-256 ჯამს უნდა ემთხვეოდეს. დგება მაშინ, როცა კომპიუტერს მოშორდებით (ოღონდ არასოდეს ვიდეოს ან მუსიკის დაკვრისას, ჩამოტვირთვის მიმდინარეობისას ან შეუნახავი ფორმის დროს), ბრაუზერის დახურვისას, ან როცა აირჩევთ <b>⋮ → Restart to update</b>. თუ გირჩევნიათ, ჯერ გკითხოთ, გამორთეთ ავტომატური განახლება: <b>Settings → Updates</b>."),
        ("პორტატული .exe", "საკუთარ თავს არ ანაცვლებს. ჩამოტვირთეთ აქედან ახალი <code>LightBrowser.exe</code> და ძველი ჩაანაცვლეთ."),
        ("Linux", "ახალი ვერსიის გამოსვლისას შეტყობინებას გაჩვენებთ. ახალი .deb იმავე <code>apt</code> ბრძანებით დააყენეთ."),
        ("რეკლამის ფილტრები", "ბრაუზერის ვერსიისგან დამოუკიდებლად ახლდება: Windows-ზე ყოველ 6 საათში, Linux-ზე დღეში ერთხელ.")],
@@ -149,6 +149,76 @@ C = {
   s_k="კიდევ", s_cards=[
     ("საწყისი კოდი", "GitHub-ის საჯარო რეპოზიტორიაში ინახება ვერსიები, საკონტროლო ჯამები და ხარვეზების სია. თავად კოდი ჯერჯერობით დახურულ რეპოზიტორიაში იწერება, ამიტომ წყაროდან აწყობის საჯარო ინსტრუქცია ჯერ არ გვაქვს.", REPO_URL, "რეპოზიტორია GitHub-ზე"),
     ("რამე არ მუშაობს?", "პრობლემების უმეტესობას დახმარების გვერდზე სწრაფი გამოსავალი აქვს. თუ თქვენსას არა, მოგვწერეთ GitHub-ზე და მიუთითეთ ვერსიის ნომერი.", "help/", "დახმარება და კითხვები")],
+),
+"ru": dict(
+  title="Скачать Light Browser | Браузер для Windows и Linux",
+  desc="Скачайте Light Browser, бесплатный браузер на 5 МБ со встроенным блокировщиком рекламы, для Windows 10 и 11 или Linux (.deb или архив).",
+  kicker="Скачать", h1="Скачать Light Browser",
+  lead="Бесплатно для Windows 10, Windows 11 и Linux. Установщик весит около 5 МБ, потому что веб-движок уже есть в вашей системе.",
+  cta="Скачать для Windows", cta_linux="Скачать для Linux (.deb)", cta2="Все сборки", meta="Windows 10 / 11 · 64-bit",
+  latest="последняя", notes="Что нового",
+  os_note="Light Browser работает только на Windows и Linux. Версий для macOS и телефонов пока нет.",
+  b_k="Все сборки", b_h="Выберите файл",
+  b_p="Все четыре файла взяты из одного выпуска на GitHub. Если не знаете, какой нужен, берите установщик для Windows.",
+  rec="Рекомендуем", sum="Контрольная сумма (.sha256)",
+  builds=[
+    ("win", "Установщик для Windows", "LightBrowser-Setup.exe", "file-setup",
+     "Устанавливается в вашу учётную запись без прав администратора, при необходимости добавляет WebView2 Runtime и дальше обновляется сам.",
+     "download", SETUP, "Скачать установщик", "details", "64-bit", "checksum", GH + "/download/LightBrowser-Setup.exe.sha256", True),
+    ("win", "Портативная версия для Windows", "LightBrowser.exe", "file-portable",
+     "Один файл, ничего устанавливать не нужно. Запускайте из любой папки или с флешки. Нужен WebView2, который в Windows 10 и 11 обычно уже есть. Сама не обновляется.",
+     "portable", PORT, "Скачать портативный .exe", "portable-meta", "64-bit · без установки", "sha-portable", GH + "/download/LightBrowser.exe.sha256", False),
+    ("tux", "Linux .deb", "lightbrowser_&lt;версия&gt;_amd64.deb", "file-deb",
+     "Для Ubuntu 24.04 и новее и других систем на базе Debian. GTK 4 и WebKitGTK apt поставит вместе с браузером.",
+     "deb", GH, "Скачать .deb", "linux-details", "amd64", "sha-deb", GH, False),
+    ("tux", "Архив для Linux", "lightbrowser-&lt;версия&gt;-Linux.tar.gz", "file-tgz",
+     "Для других 64-битных дистрибутивов. Распакуйте и запустите. В системе должны быть GTK 4.10+, libadwaita 1.4+ и WebKitGTK 6.0.",
+     "tgz", GH, "Скачать архив", "tgz-meta", "amd64", "sha-tgz", GH, False),
+  ],
+  fallback=f'Загрузка не началась? Скачайте файлы прямо с <a href="{GH}" target="_blank" rel="noopener">GitHub Releases</a>. Все старые версии есть на странице <a href="%REL%">версий</a>.',
+  r_k="Требования", r_h="Системные требования",
+  r_cols=("", "Windows", "Linux"),
+  r_rows=[
+    ("Операционная система", "Windows 10 версии 1809 или новее либо Windows 11",
+     "Ubuntu 24.04 LTS или новее, Debian 13 или новее либо другой дистрибутив с библиотеками ниже"),
+    ("Процессор", "64-битный x86 (x64)", "64-битный x86 (amd64)"),
+    ("Память", "Рекомендуется 4 ГБ или больше. Одна вкладка занимает около 110 МБ, десять активных вкладок около 750 МБ.", "Рекомендуется 4 ГБ или больше"),
+    ("Место на диске", "Около 10 МБ для браузера и до 256 МБ для кеша", "Меньше 10 МБ для браузера, плюс кеш"),
+    ("Веб-движок", "Microsoft Edge WebView2 Runtime. Он встроен в Windows 11 и обновлённую Windows 10. Если его нет, установщик скачает его у Microsoft (нужен интернет). Портативный .exe этого не умеет.",
+     "WebKitGTK 6.0, GTK 4.10+, libadwaita 1.4+, libcurl, OpenSSL 3 и libsecret. При установке .deb apt поставит их сам."),
+    ("Не поддерживается", "macOS, 32-битная Windows, телефоны и планшеты", "Процессоры ARM (arm64)"),
+  ],
+  r_cap='Данные о памяти взяты из нашего замера на Windows 11 с включённым блокировщиком рекламы. <a href="%PERF%">Как мы измеряли</a>.',
+  v_k="Проверка", v_h="Проверьте загруженный файл",
+  v_p="У каждого файла в том же выпуске есть свой файл <code>.sha256</code>. Если вычисленная вами сумма с ним совпадает, у вас ровно тот файл, который мы опубликовали.",
+  v_cols=("Файл", "Файл с суммой"),
+  v_win="Windows (PowerShell)", v_lin="Linux (терминал)",
+  v_win_code='cd $HOME\\Downloads\n(Get-FileHash .\\LightBrowser-Setup.exe -Algorithm SHA256).Hash -eq (Get-Content .\\LightBrowser-Setup.exe.sha256).Split(" ")[0]\n# True означает, что файл не изменён',
+  v_lin_code="cd ~/Downloads\nsha256sum -c lightbrowser_*_amd64.deb.sha256\n# OK означает, что файл не изменён",
+  v_win_note="Для портативной версии подставьте <code>LightBrowser.exe</code> в обоих местах.",
+  v_lin_note="Для архива используйте <code>lightbrowser-*-Linux.tar.gz.sha256</code>. Файл и его <code>.sha256</code> должны лежать в одной папке.",
+  v_notes=["Встроенное обновление делает ту же проверку при каждом обновлении и удаляет файл, если сумма не совпала.",
+           "Контрольная сумма подтверждает, что файл не повредили и не подменили после публикации на GitHub. Цифровой подписью она не является."],
+  i_k="Установка", i_h="Установка в три шага",
+  steps=[("Скачайте", "Нажмите кнопку вверху страницы. Установщик для Windows весит около 5 МБ."),
+         ("Запустите LightBrowser-Setup.exe", "Браузер ставится только в вашу учётную запись, поэтому Windows не просит прав администратора. Если WebView2 нет, установщик сначала скачает его у Microsoft."),
+         ("Настройте под себя", "На приветственной странице можно выбрать тему, лимит памяти и поисковую систему, перенести данные из старого браузера и сделать Light Browser браузером по умолчанию.")],
+  ss_h="Почему появляется окно «Windows protected your PC»",
+  ss_p=["Выпуски Light Browser пока не подписаны цифровой подписью. Поэтому при первом запуске только что скачанного установщика Microsoft Defender SmartScreen может показать синее окно <b>Windows protected your PC</b> с пометкой <b>Unknown publisher</b>.",
+        "Нажмите <b>More info</b>, убедитесь, что файл называется <code>LightBrowser-Setup.exe</code>, и выберите <b>Run anyway</b>. Чтобы сначала проверить файл, <a href=\"#verify\">сверьте контрольную сумму</a>."],
+  lx_h="В Linux",
+  lx_p="Откройте терминал в папке, куда скачался .deb, и выполните:",
+  lx_code="sudo apt install ./lightbrowser_*_amd64.deb",
+  lx_p2="После этого Light Browser появится в меню приложений. Его также можно запустить командой <code>lightbrowser</code>. Архив распакуйте (<code>tar -xzf</code>) и запустите программу <code>lightbrowser</code> внутри.",
+  u_k="Обновления", u_h="Обновления ставятся сами",
+  upd=[("Установщик для Windows", "Проверяет GitHub примерно через 15 секунд после запуска и затем каждый час. Новая версия скачивается в фоне и должна совпасть со своей суммой SHA-256. Она устанавливается, когда вы отходите от компьютера (но никогда во время воспроизведения медиа, загрузки или при несохранённом тексте в форме), когда вы закрываете браузер или выбираете <b>⋮ → Restart to update</b>. Если хотите, чтобы браузер сначала спрашивал, выключите автообновление в <b>Settings → Updates</b>."),
+       ("Портативный .exe", "Никогда не заменяет сам себя. Скачайте здесь новый <code>LightBrowser.exe</code> и замените им старый."),
+       ("Linux", "Показывает уведомление, когда выходит новая версия. Установите новый .deb той же командой <code>apt</code>."),
+       ("Фильтры рекламы", "Обновляются отдельно, без новой версии браузера: каждые 6 часов в Windows и раз в день в Linux.")],
+  u_more="Версии и подробности об обновлениях",
+  s_k="Ещё", s_cards=[
+    ("Исходный код", "В открытом репозитории на GitHub лежат выпуски, контрольные суммы и трекер ошибок. Сам код пока ведётся в закрытом репозитории, поэтому публичной инструкции по сборке из исходников ещё нет.", REPO_URL, "Репозиторий на GitHub"),
+    ("Что-то не работает?", "Для большинства проблем есть быстрое решение в разделе помощи. Если вашей там нет, напишите нам на GitHub и укажите номер версии.", "help/", "Помощь и FAQ")],
 ),
 }
 
@@ -209,8 +279,8 @@ def page(lang):
              ("LightBrowser.exe", "vf-portable", GH + "/download/LightBrowser.exe.sha256", "LightBrowser.exe.sha256"),
              ("lightbrowser_&lt;version&gt;_amd64.deb", "vf-deb", GH, "….deb.sha256"),
              ("lightbrowser-&lt;version&gt;-Linux.tar.gz", "vf-tgz", GH, "….tar.gz.sha256")]
-    if lang == "ka":
-        vrows = [(a.replace("version", "ვერსია"), b, c, d) for a, b, c, d in vrows]
+    word = {"en": "version", "ka": "ვერსია", "ru": "версия"}[lang]
+    vrows = [(a.replace("version", word), b, c, d) for a, b, c, d in vrows]
     vlinks = {"vf-deb": "sha-deb", "vf-tgz": "sha-tgz"}
     vtable = "\n".join(
         f'            <tr><td><code id="{vid}">{f}</code></td><td><a href="{u}" target="_blank" rel="noopener"'
@@ -225,7 +295,7 @@ def page(lang):
         </div>''' for h, p, u, l in s["s_cards"])
     ss = "".join(f"<p>{p}</p>" for p in s["ss_p"])
     vnotes = "".join(f"<li>{ICON['check']}<span>{n}</span></li>" for n in s["v_notes"])
-    fallback = s["fallback"].replace('href="/releases/"', f'href="{rel_href}"').replace('href="/ka/releases/"', f'href="{rel_href}"')
+    fallback = s["fallback"].replace("%REL%", rel_href)
 
     head_extra = f'''      <div class="hero-cta">
         <a id="hero-dl" class="btn primary big" href="{SETUP}" data-linux="{s["cta_linux"]}" download>{ICON["dl"]}<span>{s["cta"]}</span></a>
@@ -254,7 +324,7 @@ def page(lang):
           </tbody>
         </table>
       </div>
-      <p class="tbl-cap">{s["r_cap"].replace('href="/performance/"', f'href="{href("performance/", lang)}"').replace('href="/ka/performance/"', f'href="{href("performance/", lang)}"')}</p>
+      <p class="tbl-cap">{s["r_cap"].replace("%PERF%", href("performance/", lang))}</p>
     </section>
 
     <section class="block" id="install">

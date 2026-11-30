@@ -102,3 +102,10 @@ table.cmp td.sz { font-family: var(--mono); font-variant-numeric: tabular-nums; 
 :lang(ka) .dg-t.sm { font-size: 12.4px; }
 :lang(ka) .dg-c { font-size: 12px; }
 :lang(ka) .dg-h { font-size: 15px; }
+
+/* Russian words run long: slightly tighter diagram text */
+:lang(ru) .dg-s { font-size: 12px; }
+:lang(ru) .dg-t { font-size: 13.6px; }
+:lang(ru) .dg-t.sm { font-size: 12.6px; }
+:lang(ru) .dg-c { font-size: 12px; }
+:lang(ru) .dg-l { letter-spacing: .04em; }

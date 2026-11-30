@@ -11,6 +11,10 @@
     latest: 'უახლესი', pre: 'წინასწარი', installer: 'Windows ინსტალერი', portable: 'Windows პორტატული', checksum: 'საკონტროლო ჯამი', deb: 'Linux .deb (Ubuntu/Debian)', tgz: 'Linux არქივი (.tar.gz)',
     downloads: 'ჩამოტვირთვა', released: 'გამოვიდა', noNotes: 'ამ ვერსიას შენიშვნები არ აქვს.', checksums: 'საკონტროლო ჯამები', other: 'სხვა ფაილები', win: 'Windows', lin: 'Linux', helper: 'იმპორტის დამხმარე, ბრაუზერი თავად ტვირთავს საჭიროებისას',
     error: 'ვერსიების სია ვერ ჩაიტვირთა. ნახეთ GitHub-ზე.', empty: 'ვერსიები ჯერ არ არის.', locale: 'ka-GE'
+  } : lang === 'ru' ? {
+    latest: 'Последняя', pre: 'Предварительная', installer: 'Установщик для Windows', portable: 'Портативная для Windows', checksum: 'Контрольная сумма', deb: 'Linux .deb (Ubuntu/Debian)', tgz: 'Архив для Linux (.tar.gz)',
+    downloads: 'загрузок', released: 'вышла', noNotes: 'У этой версии нет описания.', checksums: 'Контрольные суммы', other: 'Другие файлы', win: 'Windows', lin: 'Linux', helper: 'помощник импорта, браузер скачивает его сам, когда нужно',
+    error: 'Не удалось загрузить список версий. Смотрите GitHub.', empty: 'Версий пока нет.', locale: 'ru-RU'
   } : {
     latest: 'Latest', pre: 'Pre-release', installer: 'Windows installer', portable: 'Windows portable', checksum: 'Checksum', deb: 'Linux .deb (Ubuntu/Debian)', tgz: 'Linux tarball (.tar.gz)',
     downloads: 'downloads', released: 'released', noNotes: 'No notes for this release.', checksums: 'Checksums', other: 'Other files', win: 'Windows', lin: 'Linux', helper: 'import helper, the browser downloads it itself when needed',

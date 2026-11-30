@@ -16,7 +16,7 @@ L2 = {
                ("CPU with 10 tabs", "share of all 16 CPU threads", "%", "cpu10"),
                ("Idle CPU, 1 tab", "over 60 s, effectively a tie", "%", "idle"),
                ("Same 10 tabs after 5 minutes", "in the background", "MB", "bg5")],
-            shots_h="The browser's own task manager", tbl_sum="Full process tables and all measured numbers"),
+            shots_h="The browser's own task manager", tbl_sum="Full process tables and all measured numbers", full="Full screenshot", mb="MB", xtip=lambda n: f'{n} {"tab" if n == 1 else "tabs"}'),
  "ka": dict(kpi=[("52.7 MB", "მეხსიერება ყოველ ახალ ტაბზე", "Chrome 266.8 MB · Edge 148.1 MB"),
                  ("22", "პროცესი 10 ტაბზე", "Chrome 60 · Edge 27"),
                  ("0.64%", "პროცესორი 10 გახსნილ ტაბზე", "Chrome 4.7% · Edge 5.6%"),
@@ -29,7 +29,21 @@ L2 = {
                ("პროცესორი 10 ტაბზე", "16-ვე ნაკადიდან წილი", "%", "cpu10"),
                ("პროცესორი უმოქმედოდ, 1 ტაბი", "60 წამის განმავლობაში, პრაქტიკულად თანაბარი", "%", "idle"),
                ("იგივე 10 ტაბი 5 წუთის შემდეგ", "ფონურ რეჟიმში", "MB", "bg5")],
-            shots_h="ბრაუზერის საკუთარი სამუშაო მენეჯერი", tbl_sum="პროცესების სრული ცხრილები და ყველა გაზომილი მონაცემი"),
+            shots_h="ბრაუზერის საკუთარი სამუშაო მენეჯერი", tbl_sum="პროცესების სრული ცხრილები და ყველა გაზომილი მონაცემი", full="სრული სკრინშოტი", mb="MB", xtip=None),
+ "ru": dict(kpi=[("52.7 МБ", "памяти на каждую новую вкладку", "Chrome 266.8 МБ · Edge 148.1 МБ"),
+                 ("22", "процесса при 10 вкладках", "Chrome 60 · Edge 27"),
+                 ("0.64%", "CPU при 10 открытых вкладках", "Chrome 4.7% · Edge 5.6%"),
+                 ("166 мс", "холодный запуск до окна", "Chrome 245 мс · Edge 268 мс")],
+            mem_t="Память по мере открытия вкладок", mem_s="Приватный рабочий набор всего браузера, медиана трёх прогонов", tabs="число вкладок",
+            cmp_h="Рядом друг с другом", cmp_p="На всех графиках чем меньше, тем лучше. Наведите курсор на полосу или коснитесь её, чтобы увидеть точное значение.",
+            b=[("Запуск", "от старта до появления окна", "мс", "start"),
+               ("Память при 10 вкладках", "через 60 с после 10-й вкладки", "МБ", "mem10"),
+               ("Процессы при 10 вкладках", "все процессы браузера", "", "proc10"),
+               ("CPU при 10 вкладках", "доля всех 16 потоков процессора", "%", "cpu10"),
+               ("CPU в простое, 1 вкладка", "за 60 с, практически вровень", "%", "idle"),
+               ("Те же 10 вкладок через 5 минут", "в фоне", "МБ", "bg5")],
+            shots_h="Собственный диспетчер задач браузера", tbl_sum="Полные таблицы процессов и все измеренные значения", full="Полный скриншот", mb="МБ",
+            xtip=lambda n: charts.ru_n(n, "вкладка", "вкладки", "вкладок")),
 }
 NAMES = ["Light Browser", "Chrome", "Edge"]
 
@@ -37,7 +51,7 @@ def _load():
     try: return json.load(open(os.path.join(ROOT, "data", "perf.json"), encoding="utf-8"))
     except Exception: return None
 
-def _isnum(v): return bool(re.fullmatch(r"[\d.,\s%]+(MB|GB|KB|ms|მწმ|s|წმ)?", str(v).strip()))
+def _isnum(v): return bool(re.fullmatch(r"[\d.,\s%]+(MB|GB|KB|ms|მწმ|s|წმ|МБ|ГБ|КБ|мс|с)?", str(v).strip()))
 
 def body(lang, s):
     t = L2[lang]; d = _load()
@@ -51,8 +65,8 @@ def body(lang, s):
         mem = [[154, 403, 631], [166, 669, 2522], [180, 590, 1501]]
         val = {"start": [166, 245, 268], "mem10": [631, 2522, 1501], "proc10": [22, 60, 27], "cpu10": [0.64, 4.73, 5.6], "idle": [0.76, 0.70, 0.80]}
     val["bg5"] = [770, 2475, 1518]   # bench/RESULTS.md, 29 Nov
-    nf = (lambda v: f"{v:,.0f}".replace(",", " ")) if lang == "ka" else (lambda v: f"{v:,.0f}")
-    line = charts.line_chart(t["mem_t"], t["mem_s"], [1, 5, 10], t["tabs"], list(zip(NAMES, mem)), "MB", nf, W=960)
+    nf = (lambda v: f"{v:,.0f}") if lang == "en" else (lambda v: f"{v:,.0f}".replace(",", " "))
+    line = charts.line_chart(t["mem_t"], t["mem_s"], [1, 5, 10], t["tabs"], list(zip(NAMES, mem)), t["mb"], nf, W=960, xtip=t["xtip"])
     bars = []
     for title, sub, unit, key in t["b"]:
         f = (lambda v: f"{v:.2f}") if unit == "%" else nf
@@ -67,7 +81,7 @@ def body(lang, s):
                     f'alt="{x.get("alt_" + lang, x.get("alt_en", ""))}" loading="lazy" decoding="async"></picture></div><figcaption>{x.get("cap_" + lang, x.get("cap_en", ""))}</figcaption></figure>')
         def tiles_fig(x):
             base = x["src"].rsplit(".", 1)[0]
-            full = f'<a class="full-link" href="{x["src"]}" target="_blank" rel="noopener">{"სრული სკრინშოტი" if lang == "ka" else "Full screenshot"} ↗</a>'
+            full = f'<a class="full-link" href="{x["src"]}" target="_blank" rel="noopener">{t["full"]} ↗</a>'
             return (f'<figure class="shotfig tiles"><div class="frame"><picture><source type="image/webp" srcset="{base}-tiles.webp"><img src="{base}-tiles.png" width="1120" height="300" '
                     f'alt="{x.get("alt_" + lang, x.get("alt_en", ""))}" loading="lazy" decoding="async"></picture></div><figcaption>{x.get("cap_" + lang, x.get("cap_en", ""))} {full}</figcaption></figure>')
         main_ = [x for x in imgs if "60s" in x["src"] or "5min" in x["src"]]
@@ -79,7 +93,7 @@ def body(lang, s):
             th = "".join(f"<th>{c}</th>" for c in tb.get("cols_" + lang, tb.get("cols_en", [])))
             rows = "".join("<tr" + (' class="total"' if r.get("total") else "") + ">" + "".join(
                 f'<td{" class=\"num\"" if i and _isnum(v) else ""}>{v}</td>'
-                for i, v in enumerate(r.get("cells_ka", r["cells"]) if lang == "ka" else r["cells"])) + "</tr>" for r in tb["rows"])
+                for i, v in enumerate(r.get("cells_" + lang, r["cells"]))) + "</tr>" for r in tb["rows"])
             tbl.append(f'<h3 class="tbl-h">{tb.get("title_" + lang, tb.get("title_en", ""))}</h3><div class="tbl-wrap"><table class="data"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div><p class="tbl-cap">{tb.get("cap_" + lang, tb.get("cap_en", ""))}</p>')
         tview = charts.table_view(t["tbl_sum"], "".join(tbl))
 

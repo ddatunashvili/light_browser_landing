@@ -1,35 +1,39 @@
-# /press/ and /ka/press/: press kit with descriptions in both languages, fact sheet,
+# /press/, /ka/press/ and /ru/press/: press kit with descriptions in all three languages, fact sheet,
 # logo and screenshot downloads (existing files only), brand notes and press contact.
 from core import ICON, MAIL, REPO_URL, href, page_head
 
 SLUG = "press/"
 RELEASES = REPO_URL + "/releases"
 
-# Descriptions are shown in both languages on both pages, so a journalist can copy either.
+# Descriptions are shown in all three languages on every page, so a journalist can copy any of them.
 SHORT = {
  "en": "Light Browser is a free browser for Windows and Linux from 404 Friends, a small studio in Tbilisi, Georgia. It runs on the web engine already built into the system, so the Windows installer is 5.2 MB. It blocks ads before they load, puts idle tabs to sleep and lets AI agents work in tabs of their own.",
- "ka": "Light Browser უფასო ბრაუზერია Windows-ისა და Linux-ისთვის. მას ქმნის 404 Friends — პატარა სტუდია თბილისიდან. ბრაუზერი სისტემაში უკვე ჩაშენებულ ვებ-ძრავზე მუშაობს, ამიტომ Windows-ის ინსტალერი მხოლოდ 5.2 მეგაბაიტია. რეკლამას ჩატვირთვამდე ბლოკავს, გამოუყენებელ ტაბებს აძინებს, AI აგენტებს კი საკუთარ ტაბებში ამუშავებს.",
+ "ru": "Бесплатный браузер Light Browser для Windows и Linux делает 404 Friends, небольшая студия из Тбилиси. Он работает на веб-движке, который уже встроен в систему, поэтому установщик для Windows весит 5,2 МБ. Браузер блокирует рекламу до её загрузки, усыпляет неактивные вкладки и даёт ИИ-агентам работать в отдельных вкладках.",
+ "ka": "Light Browser უფასო ბრაუზერია Windows-ისა და Linux-ისთვის. მას ქმნის 404 Friends, პატარა სტუდია თბილისიდან. ბრაუზერი სისტემაში უკვე ჩაშენებულ ვებ-ძრავზე მუშაობს, ამიტომ Windows-ის ინსტალერი მხოლოდ 5.2 მეგაბაიტია. რეკლამას ჩატვირთვამდე ბლოკავს, გამოუყენებელ ტაბებს აძინებს, AI აგენტებს კი საკუთარ ტაბებში ამუშავებს.",
 }
 LONG = {
  "en": ["Light Browser is a small, fast and private web browser for Windows 10, Windows 11 and Linux, made by 404 Friends in Tbilisi, Georgia. Instead of shipping its own copy of Chromium, it is a native shell on top of the engine the system already has: Microsoft Edge WebView2 on Windows and WebKitGTK on Linux. The Windows installer is 5.2 MB.",
         "The browser is built to stay light on the computer. Background tabs pause after 30 seconds and are unloaded after about ten minutes, and a memory limit can be set. Ads and trackers are blocked before they load, using Brave's open-source adblock-rust engine and the EasyList filter lists; on YouTube, ad placements are removed before the player sees them.",
         "Privacy is on by default: seven privacy levels per tab, from tracker blocking to disposable identities, optional routing through Tor, and sync of bookmarks, passwords and settings that is end-to-end encrypted with a passphrase only the user knows. The browser sends no usage statistics.",
         "Light Browser also lets AI agents such as Claude work in sessions of their own, with their own tabs, keys and limits, through a local connection and a built-in MCP server, so an agent never takes over the tab the user is working in. Light Browser is free and shows no ads of its own."],
- "ka": ["Light Browser პატარა, სწრაფი და დაცული ვებ-ბრაუზერია Windows 10-ის, Windows 11-ისა და Linux-ისთვის. მას თბილისში ქმნის სტუდია 404 Friends. ბრაუზერს Chromium-ის საკუთარი ასლი არ მოაქვს: ის ნატიური გარსია იმ ძრავზე, რომელიც სისტემას უკვე აქვს — Windows-ზე Microsoft Edge WebView2, Linux-ზე კი WebKitGTK. Windows-ის ინსტალერი 5.2 მეგაბაიტია.",
+ "ru": ["Light Browser представляет собой небольшой, быстрый и приватный браузер для Windows 10, Windows 11 и Linux. Его делает студия 404 Friends из Тбилиси. Вместо собственной копии Chromium он работает как нативная оболочка поверх движка, который уже есть в системе: Microsoft Edge WebView2 в Windows и WebKitGTK в Linux. Установщик для Windows весит 5,2 МБ.",
+        "Браузер устроен так, чтобы не нагружать компьютер. Фоновые вкладки засыпают через 30 секунд и выгружаются примерно через десять минут, а ещё можно задать лимит памяти. Реклама и трекеры блокируются до загрузки с помощью открытого движка adblock-rust от Brave и списков фильтров EasyList; на YouTube рекламные вставки удаляются ещё до того, как их увидит плеер.",
+        "Приватность включена по умолчанию: семь уровней защиты для каждой вкладки, от блокировки трекеров до одноразовых цифровых личностей, подключение через Tor по желанию и синхронизация закладок, паролей и настроек со сквозным шифрованием по парольной фразе, которую знает только пользователь. Браузер не отправляет статистику использования.",
+        "Кроме того, Light Browser позволяет ИИ-агентам, например Claude, работать в отдельных сессиях со своими вкладками, ключами и ограничениями через локальное подключение и встроенный MCP-сервер, поэтому агент никогда не занимает вкладку, в которой работает пользователь. Light Browser бесплатен и не показывает собственную рекламу."],
+ "ka": ["Light Browser პატარა, სწრაფი და დაცული ვებ-ბრაუზერია Windows 10-ის, Windows 11-ისა და Linux-ისთვის. მას თბილისში ქმნის სტუდია 404 Friends. Chromium-ის საკუთარი ასლის ნაცვლად ის ნატიური გარსია იმ ძრავზე, რომელიც სისტემას უკვე აქვს (Windows-ზე Microsoft Edge WebView2, Linux-ზე კი WebKitGTK). Windows-ის ინსტალერი 5.2 მეგაბაიტია.",
         "ბრაუზერი ისეა აგებული, რომ კომპიუტერს არ დატვირთოს. ფონური ტაბი 30 წამში ჩერდება, დაახლოებით ათ წუთში კი მთლიანად იტვირთება მეხსიერებიდან; შეგიძლიათ მეხსიერების ლიმიტიც დააწესოთ. რეკლამა და ტრეკერები ჩატვირთვამდე იბლოკება Brave-ის ღია კოდის ძრავით (adblock-rust) და EasyList-ის სიებით; YouTube-ზე სარეკლამო ჩანართები პლეერამდე იშლება.",
-        "დაცვა თავიდანვე ჩართულია: შვიდი დონე თითოეულ ტაბზე — ტრეკერების ბლოკირებიდან ერთჯერად ციფრულ იდენტობამდე, სურვილისამებრ Tor-ით დაკავშირება და სანიშნეების, პაროლებისა და პარამეტრების სინქრონიზაცია, რომელიც ბოლომდე იშიფრება მხოლოდ მომხმარებლისთვის ცნობილი ფრაზით. ბრაუზერი გამოყენების სტატისტიკას არ აგზავნის.",
-        "Light Browser AI აგენტებს, მაგალითად Claude-ს, საკუთარ სესიებში ამუშავებს — ცალკე ტაბებით, გასაღებებითა და შეზღუდვებით, ლოკალური კავშირისა და ჩაშენებული MCP სერვერის საშუალებით. ასე აგენტი არასოდეს იკავებს იმ ტაბს, რომელშიც მომხმარებელი მუშაობს. Light Browser უფასოა და საკუთარ რეკლამას არ აჩვენებს."],
+        "დაცვა თავიდანვე ჩართულია: შვიდი დონე თითოეულ ტაბზე, ტრეკერების ბლოკირებიდან ერთჯერად ციფრულ იდენტობამდე, სურვილისამებრ Tor-ით დაკავშირება და სანიშნეების, პაროლებისა და პარამეტრების სინქრონიზაცია, რომელიც ბოლომდე იშიფრება მხოლოდ მომხმარებლისთვის ცნობილი ფრაზით. ბრაუზერი გამოყენების სტატისტიკას არ აგზავნის.",
+        "Light Browser AI აგენტებს, მაგალითად Claude-ს, საკუთარ სესიებში ამუშავებს, ცალკე ტაბებით, გასაღებებითა და შეზღუდვებით, ლოკალური კავშირისა და ჩაშენებული MCP სერვერის საშუალებით. ასე აგენტი არასოდეს იკავებს იმ ტაბს, რომელშიც მომხმარებელი მუშაობს. Light Browser უფასოა და საკუთარ რეკლამას არ აჩვენებს."],
 }
 
 C = {
 "en": dict(
-  title="Press kit — Light Browser",
-  desc="Light Browser press kit: short and long descriptions in English and Georgian, fact sheet, logos, screenshots, brand guidelines and the press contact.",
+  title="Light Browser press kit | Logos, screenshots, facts",
+  desc="Light Browser press kit: descriptions in three languages, fact sheet, logos, screenshots and brand rules for the lightweight browser for Windows and Linux.",
   kicker="Press kit", h1="Writing about Light Browser?",
   lead="Descriptions, facts, logos and screenshots in one place. You may use everything on this page in articles, reviews and videos about Light Browser.",
   toc=[("pk-desc", "Descriptions"), ("pk-facts", "Fact sheet"), ("pk-logo", "Logos"), ("pk-shots", "Screenshots"), ("pk-brand", "Using the name and logo"), ("pk-contact", "Press contact")],
   desc_h="Descriptions", short_h="Short description", long_h="Long description", words="{n} words",
-  other_lang="ქართულად", this_lang="In English",
   facts_h="Fact sheet",
   facts=[("Name", "Light Browser"),
          ("Made by", '404 Friends, an independent studio in Tbilisi, Georgia · <a href="https://404friends.ge" target="_blank" rel="noopener">404friends.ge</a>'),
@@ -40,9 +44,9 @@ C = {
          ("Platforms", "Windows 10 and Windows 11 (64-bit); Linux (.deb package and tarball, built for Ubuntu 24.04 / Debian 12 and later)"),
          ("Engine", "Microsoft Edge WebView2 (Chromium) on Windows, WebKitGTK 6.0 on Linux"),
          ("Download size", "5.2 MB Windows installer · under 1 MB Linux package"),
-         ("Price", "Free. No paid tier, no ads of its own"),
+         ("Price", "Free, with no paid tier and no ads of its own"),
          ("Release history", f'Public on <a href="{RELEASES}" target="_blank" rel="noopener">GitHub Releases</a>, each file with a SHA-256 checksum'),
-         ("Telemetry", "None. The browser sends no usage statistics"),
+         ("Telemetry", "None, the browser sends no usage statistics"),
          ("Key features", "Built-in ad and tracker blocker (adblock-rust + EasyList), tab sleeping and memory limit, seven privacy levels, Tor in one click, end-to-end encrypted sync, AI agent sessions with a built-in MCP server")],
   facts_note="Figures are for version 1.18.0. The download size changes slightly between releases.",
   logo_h="Logos", logo_p="The logo is a white lightning bolt on a blue-to-cyan rounded square. Use the SVG wherever you can.",
@@ -68,16 +72,15 @@ C = {
   about_p='404 Friends is a small independent software studio in Tbilisi, Georgia. <a href="{about}">More about us</a>.',
 ),
 "ka": dict(
-  title="მედიისთვის — Light Browser",
-  desc="Light Browser-ის მედია-ნაკრები: მოკლე და ვრცელი აღწერა ქართულად და ინგლისურად, ძირითადი ფაქტები, ლოგოები, ეკრანის სურათები, ბრენდის გამოყენების წესები და საკონტაქტო მისამართი.",
+  title="Light Browser მედიისთვის | ლოგოები, სურათები, ფაქტები",
+  desc="Light Browser-ის მედია-ნაკრები: აღწერები სამ ენაზე, ძირითადი ფაქტები, ლოგოები, ეკრანის სურათები და ბრენდის წესები მსუბუქი ბრაუზერისთვის.",
   kicker="მედიისთვის", h1="წერთ Light Browser-ზე?",
   lead="აღწერები, ფაქტები, ლოგოები და ეკრანის სურათები ერთ გვერდზე. ამ გვერდზე განთავსებული ყველა მასალის გამოყენება შეგიძლიათ Light Browser-ის შესახებ სტატიებში, მიმოხილვებსა და ვიდეოებში.",
   toc=[("pk-desc", "აღწერები"), ("pk-facts", "ძირითადი ფაქტები"), ("pk-logo", "ლოგოები"), ("pk-shots", "ეკრანის სურათები"), ("pk-brand", "სახელისა და ლოგოს გამოყენება"), ("pk-contact", "კონტაქტი მედიისთვის")],
   desc_h="აღწერები", short_h="მოკლე აღწერა", long_h="ვრცელი აღწერა", words="{n} სიტყვა",
-  other_lang="In English", this_lang="ქართულად",
   facts_h="ძირითადი ფაქტები",
   facts=[("სახელი", "Light Browser"),
-         ("შემქმნელი", '404 Friends — დამოუკიდებელი სტუდია თბილისში · <a href="https://404friends.ge" target="_blank" rel="noopener">404friends.ge</a>'),
+         ("შემქმნელი", '404 Friends, დამოუკიდებელი სტუდია თბილისში · <a href="https://404friends.ge" target="_blank" rel="noopener">404friends.ge</a>'),
          ("ვებგვერდი", '<a href="https://lightbrowser.net/ka/">lightbrowser.net</a>'),
          ("პირველი ვერსია", "1.0.0, 2026 წლის 8 სექტემბერი"),
          ("მიმდინარე ვერსია", f'1.18.0, 2026 წლის 29 ნოემბერი (უფრო ახალი ვერსიებისთვის იხილეთ <a href="{href("releases/", "ka")}">ვერსიების გვერდი</a>)'),
@@ -96,10 +99,10 @@ C = {
          ("/og-image.png", "og-image.png", "სოციალური ქსელების ბარათი", "PNG · 1200 × 630 პიქსელი", "og")],
   dl="ჩამოტვირთვა",
   shots_h="ეკრანის სურათები", shots_p="Light Browser 1.18.0-ის ნამდვილი ეკრანის სურათები Windows-ზე, მუქ თემაში.",
-  shots=[("/img/hero.jpg", "/img/hero.webp", 1584, 992, "Light Browser 1.18.0 Windows-ზე, მუქ თემაში. წინ GitHub Trending-ის გვერდია, გვერდით კი ორი AI აგენტის ტაბი — Hacker News და MDN, მეწამული და ლურჯი ზოლით მონიშნული.", "მთავარი ფანჯარა: მომხმარებლის ტაბების გვერდით ორი AI აგენტის ტაბია (მეწამული და ლურჯი ზოლით).", "JPG 1584 × 992", "WebP"),
-         ("/img/agents-poster.webp", None, 1280, 800, "Light Browser-ში GitHub Trending-ის გვერდია გახსნილი. ტაბების ზოლში ფერადი ზოლებით მონიშნული აგენტის ტაბებია — Hacker News და web.dev.", "ტაბების ზოლი ფერადი ზოლებით მონიშნული აგენტის ტაბებით; ხელსაწყოთა ზოლზე რეკლამისა და ტრეკერების მთვლელები ჩანს.", "WebP 1280 × 800", None)],
+  shots=[("/img/hero.jpg", "/img/hero.webp", 1584, 992, "Light Browser 1.18.0 Windows-ზე, მუქ თემაში. წინ GitHub Trending-ის გვერდია, გვერდით კი ორი AI აგენტის ტაბი, Hacker News და MDN, მეწამული და ლურჯი ზოლით მონიშნული.", "მთავარი ფანჯარა: მომხმარებლის ტაბების გვერდით ორი AI აგენტის ტაბია (მეწამული და ლურჯი ზოლით).", "JPG 1584 × 992", "WebP"),
+         ("/img/agents-poster.webp", None, 1280, 800, "Light Browser-ში GitHub Trending-ის გვერდია გახსნილი. ტაბების ზოლში ფერადი ზოლებით მონიშნული აგენტის ტაბებია: Hacker News და web.dev.", "ტაბების ზოლი ფერადი ზოლებით მონიშნული აგენტის ტაბებით; ხელსაწყოთა ზოლზე რეკლამისა და ტრეკერების მთვლელები ჩანს.", "WebP 1280 × 800", None)],
   brand_h="სახელისა და ლოგოს გამოყენება",
-  brand_do=["დაწერეთ სახელი ასე: <b>Light Browser</b> — ორი სიტყვა, ორივე დიდი ასოთი. ქართულ ტექსტშიც სახელი ლათინური ასოებით დატოვეთ.",
+  brand_do=["დაწერეთ სახელი ასე: <b>Light Browser</b>, ორი სიტყვა, ორივე დიდი ასოთი. ქართულ ტექსტშიც სახელი ლათინური ასოებით დატოვეთ.",
             "შემქმნელის სახელი დაწერეთ ასე: <b>404 Friends</b>.",
             "ლოგოს ფაილები გამოიყენეთ ისე, როგორც არის, ნებისმიერ ფონზე; ლოგოს გარშემო დატოვეთ თავისუფალი სივრცე, მისი სიგანის მეოთხედზე არანაკლები.",
             "როცა ჩამოტვირთვის ადგილს ახსენებთ, მიუთითეთ <a href=\"https://lightbrowser.net/ka/\">lightbrowser.net</a>."],
@@ -112,21 +115,66 @@ C = {
   about_h="404 Friends-ის შესახებ",
   about_p='404 Friends პატარა დამოუკიდებელი პროგრამული სტუდიაა თბილისში. <a href="{about}">მეტი ჩვენ შესახებ</a>.',
 ),
+"ru": dict(
+  title="Light Browser для прессы | Логотипы, скриншоты, факты",
+  desc="Пресс-кит Light Browser: описания на трёх языках, ключевые факты, логотипы, скриншоты и правила бренда лёгкого браузера для Windows и Linux.",
+  kicker="Для прессы", h1="Пишете о Light Browser?",
+  lead="Описания, факты, логотипы и скриншоты собраны на одной странице. Все материалы отсюда можно использовать в статьях, обзорах и видео о Light Browser.",
+  toc=[("pk-desc", "Описания"), ("pk-facts", "Ключевые факты"), ("pk-logo", "Логотипы"), ("pk-shots", "Скриншоты"), ("pk-brand", "Название и логотип"), ("pk-contact", "Контакт для прессы")],
+  desc_h="Описания", short_h="Краткое описание", long_h="Подробное описание", words="слов: {n}",
+  facts_h="Ключевые факты",
+  facts=[("Название", "Light Browser"),
+         ("Разработчик", '404 Friends, независимая студия из Тбилиси (Грузия) · <a href="https://404friends.ge" target="_blank" rel="noopener">404friends.ge</a>'),
+         ("Сайт", '<a href="https://lightbrowser.net/ru/">lightbrowser.net</a>'),
+         ("Первая версия", "1.0.0, 8 сентября 2026 года"),
+         ("Текущая версия", f'1.18.0, 29 ноября 2026 года (более новые версии смотрите на <a href="{href("releases/", "ru")}">странице версий</a>)'),
+         ("Выпущено версий", "55 публичных версий на GitHub"),
+         ("Платформы", "Windows 10 и Windows 11 (64-бит); Linux (пакет .deb и архив, для Ubuntu 24.04 / Debian 12 и новее)"),
+         ("Движок", "Microsoft Edge WebView2 (Chromium) в Windows, WebKitGTK 6.0 в Linux"),
+         ("Размер", "Установщик для Windows 5,2 МБ · пакет для Linux меньше 1 МБ"),
+         ("Цена", "Бесплатно, без платной версии и без собственной рекламы"),
+         ("История версий", f'Публично на <a href="{RELEASES}" target="_blank" rel="noopener">GitHub Releases</a>, у каждого файла есть контрольная сумма SHA-256'),
+         ("Телеметрия", "Нет, браузер не отправляет статистику использования"),
+         ("Основные функции", "Встроенный блокировщик рекламы и трекеров (adblock-rust + EasyList), усыпление вкладок и лимит памяти, семь уровней приватности, Tor в один клик, синхронизация со сквозным шифрованием, сессии ИИ-агентов со встроенным MCP-сервером")],
+  facts_note="Данные приведены для версии 1.18.0. Размер файлов немного меняется от версии к версии.",
+  logo_h="Логотипы", logo_p="Логотип представляет собой белую молнию на скруглённом квадрате с переходом от синего к бирюзовому. По возможности используйте SVG.",
+  logos=[("/logo.svg", "logo.svg", "Векторный логотип", "SVG · любой размер", "logo-svg"),
+         ("/logo.png", "logo.png", "Логотип, PNG", "PNG · 512 × 512 пикс.", "logo-png"),
+         ("/og-image.png", "og-image.png", "Карточка для соцсетей", "PNG · 1200 × 630 пикс.", "og")],
+  dl="Скачать",
+  shots_h="Скриншоты", shots_p="Настоящие скриншоты Light Browser 1.18.0 в Windows, тёмная тема.",
+  shots=[("/img/hero.jpg", "/img/hero.webp", 1584, 992, "Light Browser 1.18.0 в Windows, тёмная тема. На переднем плане открыт GitHub Trending, рядом две вкладки ИИ-агентов, Hacker News и MDN, отмеченные фиолетовой и синей полосой.", "Главное окно: рядом с вкладками пользователя две вкладки ИИ-агентов (фиолетовая и синяя полосы).", "JPG 1584 × 992", "WebP"),
+         ("/img/agents-poster.webp", None, 1280, 800, "Light Browser с открытым GitHub Trending. Вкладки агентов с Hacker News и web.dev стоят в панели вкладок под цветными полосами.", "Панель вкладок с вкладками агентов, отмеченными цветными полосами; на панели инструментов видны счётчики заблокированной рекламы и трекеров.", "WebP 1280 × 800", None)],
+  brand_h="Название и логотип",
+  brand_do=["Пишите название как <b>Light Browser</b>: два слова, оба с заглавной буквы. В русском тексте оставляйте название латиницей и не склоняйте его.",
+            "Название разработчика пишите как <b>404 Friends</b>.",
+            "Используйте файлы логотипа выше без изменений, на любом фоне, оставляя вокруг свободное поле не меньше четверти ширины логотипа.",
+            "Когда указываете, где скачать браузер, ставьте ссылку на <a href=\"https://lightbrowser.net/ru/\">lightbrowser.net</a>."],
+  brand_dont=["Не меняйте цвета, пропорции или форму логотипа, не добавляйте эффекты и не объединяйте его с другими знаками.",
+              "Не используйте название или логотип так, будто 404 Friends создала, спонсирует или одобряет то, к чему она не имеет отношения.",
+              "Не используйте название или логотип для другого браузера, модифицированной сборки или зеркала загрузки. Право бесплатно пользоваться браузером не распространяется на название и логотип; подробнее в <a href=\"{terms}\">условиях использования</a>."],
+  do_h="Пожалуйста", dont_h="Пожалуйста, не надо",
+  contact_h="Контакт для прессы",
+  contact_p=f'Пишите на <a href="mailto:{MAIL}?subject=Press">{MAIL}</a> с темой «Press». Мы отвечаем на английском или грузинском, обычно в течение нескольких рабочих дней.',
+  about_h="О 404 Friends",
+  about_p='404 Friends является небольшой независимой студией разработки из Тбилиси (Грузия). <a href="{about}">Подробнее о нас</a>.',
+),
 }
 
+LANG_NAME = {"en": "In English", "ka": "ქართულად", "ru": "На русском"}   # each label in its own language
+
 def _desc_block(kind, lang, s):
-    other = "ka" if lang == "en" else "en"
     def body(l):
         if kind == "short":
             return f"<p>{SHORT[l]}</p>", len(SHORT[l].split())
         return "".join(f"<p>{p}</p>" for p in LONG[l]), sum(len(p.split()) for p in LONG[l])
     a, na = body(lang)
-    b, nb = body(other)
     w = s["words"]
-    return f'''        <div class="pk-pair">
-          <div class="pk-text" lang="{lang}"><p class="pk-lang">{s["this_lang"]} · {w.format(n=na)}</p>{a}</div>
-          <div class="pk-text" lang="{other}"><p class="pk-lang">{s["other_lang"]}</p>{b}</div>
-        </div>'''
+    boxes = [f'          <div class="pk-text" lang="{lang}"><p class="pk-lang">{LANG_NAME[lang]} · {w.format(n=na)}</p>{a}</div>']
+    for o in ("en", "ka", "ru"):   # the page language first, then the other two
+        if o != lang:
+            boxes.append(f'          <div class="pk-text" lang="{o}"><p class="pk-lang">{LANG_NAME[o]}</p>{body(o)[0]}</div>')
+    return '        <div class="pk-pair">\n' + "\n".join(boxes) + '\n        </div>'
 
 def page(lang):
     s = C[lang]

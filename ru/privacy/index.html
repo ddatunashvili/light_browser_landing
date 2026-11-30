@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Приватный браузер: уровни защиты и Tor | Light Browser</title>
+  <meta name="description" content="Как Light Browser защищает приватность: семь уровней приватности, что могут и чего не могут Tor и прокси, и все запросы, которые браузер отправляет сам.">
+  <meta name="author" content="404 Friends">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://lightbrowser.net/ru/privacy/">
+  <link rel="alternate" hreflang="en" href="https://lightbrowser.net/privacy/">
+  <link rel="alternate" hreflang="ka" href="https://lightbrowser.net/ka/privacy/">
+  <link rel="alternate" hreflang="ru" href="https://lightbrowser.net/ru/privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://lightbrowser.net/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lightbrowser.net/ru/privacy/">
+  <meta property="og:site_name" content="Light Browser">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ka_GE">
+  <meta property="og:title" content="Приватный браузер: уровни защиты и Tor | Light Browser">
+  <meta property="og:description" content="Как Light Browser защищает приватность: семь уровней приватности, что могут и чего не могут Tor и прокси, и все запросы, которые браузер отправляет сам.">
+  <meta property="og:image" content="https://lightbrowser.net/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Приватный браузер: уровни защиты и Tor | Light Browser">
+  <meta name="twitter:description" content="Как Light Browser защищает приватность: семь уровней приватности, что могут и чего не могут Tor и прокси, и все запросы, которые браузер отправляет сам.">
+  <meta name="twitter:image" content="https://lightbrowser.net/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=5789dbb9a8">
+  <link rel="stylesheet" href="/site.css?v=5789dbb9a8">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://lightbrowser.net/#org",
+   "name": "404 Friends",
+   "url": "https://404friends.ge",
+   "logo": "https://lightbrowser.net/404friends.png",
+   "email": "contact@404friends.ge",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Tbilisi",
+    "addressCountry": "GE"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://lightbrowser.net/#site",
+   "url": "https://lightbrowser.net/",
+   "name": "Light Browser",
+   "publisher": {
+    "@id": "https://lightbrowser.net/#org"
+   },
+   "inLanguage": [
+    "en",
+    "ka",
+    "ru"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://lightbrowser.net/ru/privacy/",
+   "url": "https://lightbrowser.net/ru/privacy/",
+   "name": "Приватный браузер: уровни защиты и Tor | Light Browser",
+   "inLanguage": "ru",
+   "isPartOf": {
+    "@id": "https://lightbrowser.net/#site"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Light Browser",
+      "item": "https://lightbrowser.net/ru/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Конфиденциальность",
+      "item": "https://lightbrowser.net/ru/privacy/"
+     }
+    ]
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <header class="top">
+    <a class="brand" href="/ru/"><img src="/logo.svg" alt="" width="26" height="26"> Light Browser</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню"><span></span><span></span></button>
+    <nav id="site-nav">
+      <div class="nav-links">
+        <a href="/ru/features/">Возможности</a>
+        <a href="/ru/ai/">ИИ-агенты</a>
+        <a href="/ru/performance/">Скорость</a>
+        <a href="/ru/compare/">Сравнение</a>
+        <a href="/ru/architecture/">Устройство</a>
+        <a href="/ru/privacy/" aria-current="page">Приватность</a>
+      </div>
+      <div class="nav-tools">
+        <span class="langs"><a class="lang" href="/privacy/" lang="en" hreflang="en" title="English">EN</a><a class="lang" href="/ka/privacy/" lang="ka" hreflang="ka" title="ქართული">ქარ</a></span>
+        <button id="theme-toggle" class="theme-btn" type="button" title="Сменить тему" aria-label="Сменить тему">
+          <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+          <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <a class="btn primary nav-dl" href="/ru/download/">Скачать</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="sub">
+    <section class="phead">
+      <p class="kicker">Конфиденциальность</p>
+      <h1>Что остаётся на вашем компьютере, а что его покидает.</h1>
+      <p class="lead">Простые ответы, сверенные с кодом браузера: что меняет каждый уровень приватности, что могут и чего не могут Tor и прокси, и все запросы, которые браузер делает сам.</p>
+      <nav class="toc" aria-label="На этой странице"><a href="#levels">Уровни приватности</a><a href="#tor">Tor и прокси</a><a href="#personas">Персоны</a><a href="#dashboard">Панель</a><a href="#network">Что отправляет браузер</a><a href="#website">Этот сайт</a></nav>
+      <div class="summary-box pv-sum"><h2>Коротко</h2><ul><li><b>Телеметрии нет.</b> Ни статистики использования, ни отчётов о сбоях, ни идентификатора установки или устройства.</li><li><b>История остаётся на этом компьютере.</b> Она не синхронизируется и никуда не отправляется.</li><li><b>Синхронизация зашифрована сквозным шифрованием.</b> Наш сервер хранит шифротекст, который не может прочитать.</li><li><b>По умолчанию включено одно:</b> общие подсказки сайтов отправляют домены посещённых сайтов без данных о вас. Это можно отключить. Подробности в таблице ниже.</li></ul></div>
+    </section>
+
+    <section id="levels" class="block pv-sec">
+      <header class="sec-h"><p class="kicker">Уровни приватности</p><h2>Семь уровней, для каждой вкладки свой.</h2><p class="intro">Каждый уровень включает все предыдущие. Выберите уровень по умолчанию на панели приватности или откройте любую вкладку сразу на нужном уровне через меню ⋮. У каждого уровня свой цвет, он виден значком на панели вкладок.</p></header>
+      <ol class="ladder pv-ladder reveal" aria-hidden="true">
+        <li style="--i:0"><span class="lv-n">1</span><b>Normal</b></li>
+        <li style="--i:1"><span class="lv-n">2</span><b>Private</b></li>
+        <li style="--i:2"><span class="lv-n">3</span><b>Shadow</b></li>
+        <li style="--i:3"><span class="lv-n">4</span><b>Mask</b></li>
+        <li style="--i:4"><span class="lv-n">5</span><b>Ghost</b></li>
+        <li style="--i:5"><span class="lv-n">6</span><b>Disposable</b></li>
+        <li style="--i:6"><span class="lv-n">7</span><b>Ghost Internet</b></li>
+      </ol>
+      <div class="tbl-wrap pv-tbl pv-levels">
+        <table class="data">
+          <thead><tr><th>Уровень</th><th>Что меняет</th><th>Когда пригодится</th><th>Чем платите</th></tr></thead>
+          <tbody>
+          <tr><td data-l="Уровень"><b>Normal</b></td><td data-l="Что меняет">Блокирует рекламу, трекеры и криптомайнеры, включая трекеры, спрятанные за собственным поддоменом сайта. Удаляет трекинговые параметры из ссылок, при переходе между сайтами сокращает referrer до адреса сайта и не отправляет cookie известным трекерам.</td><td data-l="Когда пригодится">Обычный сёрфинг, когда вы хотите оставаться в своих аккаунтах.</td><td data-l="Чем платите">Ничем. Это самый быстрый уровень.</td></tr>
+          <tr><td data-l="Уровень"><b>Private</b></td><td data-l="Что меняет">Как режим инкогнито. Cookie, хранилище, кеш и разрешения живут, пока открыта вкладка. Истории нет, пароли не сохраняются, а загрузки исчезают из списка при его закрытии.</td><td data-l="Когда пригодится">Что-то проверить, не оставив следов, или ненадолго зайти во второй аккаунт.</td><td data-l="Чем платите">В этой вкладке вы не авторизованы нигде. Сайты всё равно видят ваше настоящее устройство и IP.</td></tr>
+          <tr><td data-l="Уровень"><b>Shadow</b></td><td data-l="Что меняет">Private, плюс каждый сайт получает собственную изолированную среду, поэтому трекер на одном сайте не свяжет вас с другим. Среда сама меняется при переходе на другой сайт.</td><td data-l="Когда пригодится">Чтение множества несвязанных сайтов в одной вкладке.</td><td data-l="Чем платите">Переход между сайтами чуть медленнее, единый вход между сайтами не работает.</td></tr>
+          <tr><td data-l="Уровень"><b>Mask</b></td><td data-l="Что меняет">Private, плюс стандартное устройство. Скрипты снятия отпечатка получают ответы очень распространённого ПК: экран 1920×1080, 8 ядер, 8 ГБ, стандартные шрифты, WebGL и user agent, часовой пояс UTC, с шумом в canvas и аудио. Заголовки с подсказками об устройстве удаляются, известные хосты снятия отпечатков блокируются.</td><td data-l="Когда пригодится">Сайты, которые следят по устройству, а не по cookie.</td><td data-l="Чем платите">На некоторых сайтах неверное местное время.</td></tr>
+          <tr><td data-l="Уровень"><b>Ghost</b></td><td data-l="Что меняет">Shadow и Mask вместе, и в каждой вкладке новая временная личность, например GHOST #A71F. WebRTC идёт только через ретрансляторы.</td><td data-l="Когда пригодится">Выглядеть совершенно новым посетителем ради одной задачи.</td><td data-l="Чем платите">Издержки Shadow и Mask вместе.</td></tr>
+          <tr><td data-l="Уровень"><b>Disposable</b></td><td data-l="Что меняет">Вкладка Ghost, у которой личность, cookie, хранилище, кеш и список загрузок удаляются сразу при закрытии.</td><td data-l="Когда пригодится">Разовые визиты на сайты, которым вы не доверяете.</td><td data-l="Чем платите">Закрытую вкладку Disposable нельзя открыть снова.</td></tr>
+          <tr><td data-l="Уровень"><b>Ghost Internet</b></td><td data-l="Что меняет">Вся лестница сразу, плюс строгая обрезка заголовков и блокировка сторонних cookie на всех сайтах.</td><td data-l="Когда пригодится">Максимальная приватность на всю сессию.</td><td data-l="Чем платите">Некоторые сайты ломаются: вход, встроенное видео, платежи.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-cap">Вкладки приватных уровней никогда не выгружаются ради экономии памяти, потому что их данные пропали бы. ИИ-агенты не могут видеть их или пользоваться ими.</p>
+    </section>
+
+    <section id="tor" class="block pv-sec">
+      <div class="pv-split">
+      <header class="sec-h"><p class="kicker">Tor и прокси</p><h2>Что даёт скрытие IP, а чего не даёт.</h2><p class="intro">«Скрыть мой IP» на панели приватности пускает трафик вкладок через Tor, пул бесплатных публичных прокси или ваш собственный прокси. «Проверить мой IP» показывает адрес, который видят сайты.</p></header>
+        <div class="qas">
+        <div class="qa"><h3>Light Browser с Tor это то же, что Tor Browser?</h3><p>Нет. Tor скрывает ваш IP-адрес от посещаемых сайтов. Tor Browser вдобавок делает всех пользователей одинаковыми, а движок Light Browser для этого не создан. Ghost и Mask помогают, но если ваша безопасность зависит от анонимности, используйте Tor Browser.</p></div>
+        <div class="qa"><h3>Маршрут действует на одну вкладку или на всё?</h3><p>На весь браузер. У WebView2 один сетевой стек, поэтому Tor или прокси нельзя задать для отдельной вкладки или персоны. Чтобы включить или выключить маршрут, нужен один перезапуск.</p></div>
+        <div class="qa"><h3>Собственные запросы браузера идут через Tor?</h3><p>Нет. Проверка обновлений, списки фильтров, синхронизация и подсказки идут через обычное соединение и системные настройки прокси. Через выбранный маршрут идёт только трафик ваших вкладок.</p></div>
+        <div class="qa"><h3>Бесплатные прокси безопасны?</h3><p>Считайте их недоверенными. Их держат незнакомые люди, которые могут видеть и менять всё незашифрованное. Поэтому браузер помечает их как недоверенные. Используйте их только для HTTPS-сайтов и никогда не входите в аккаунты через них.</p></div>
+        <div class="qa"><h3>Может ли WebRTC раскрыть мой настоящий IP?</h3><p>По умолчанию WebRTC использует только публичный интерфейс и не раскрывает адреса локальной сети. Вкладки Ghost используют только ретрансляторы. С прокси включите в настройках строгий режим WebRTC, чтобы звонки не шли в обход.</p></div>
+        <div class="qa"><h3>Откуда берутся Tor и списки прокси?</h3><p>Tor скачивается с torproject.org при первом выборе (около 20 МБ) и работает скрытым процессом. Списки прокси загружаются из публичных источников, и каждый прокси проверяется перед использованием.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="personas" class="block pv-sec">
+      <header class="sec-h"><p class="kicker">Персоны</p><h2>Работа и личное, бок о бок.</h2><p class="intro">Персоны это постоянные профили, например «Работа», «Личное» или «Аноним». У каждой свои cookie, хранилище, история, разрешения и загрузки, и открыть можно несколько сразу.</p></header>
+      <div class="cards">
+        <div class="card"><h3>Персоны</h3><p>Оставайтесь одновременно в рабочем и личном аккаунте на одном сайте. Удаление персоны стирает весь её профиль.</p></div>
+        <div class="card"><h3>Hide me</h3><p>Одним кликом открывает текущую страницу заново во вкладке Ghost.</p></div>
+        <div class="card"><h3>Стереть след</h3><p>Очищает данные сайта во вкладке, разрешения сессии и записи истории. Вкладки с личностью получают новую.</p></div>
+        <div class="card"><h3>Уничтожить личность</h3><p>Закрывает все вкладки одной личности, и её среда удаляется.</p></div>
+        <div class="card"><h3>Разрешения только на сессию</h3><p>На приватных уровнях разрешения на камеру, микрофон, геолокацию, уведомления и буфер обмена забываются в конце сессии.</p></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="block pv-sec">
+      <div class="pv-split">
+      <header class="sec-h"><p class="kicker">Панель приватности</p><h2>Смотрите, кто за вами следит.</h2><p class="intro">Откройте lb://privacy или нажмите кнопку со щитом. Для текущей вкладки панель считает, что было остановлено, и показывает, насколько заметна ваша личность.</p></header>
+        <ul class="facts pv-facts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Заблокированные трекеры, cookie и скрипты</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Попытки снять отпечаток, с указанием скрипта, который это сделал</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Очищенные ссылки, сокращённые referrer, удалённые подсказки об устройстве</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Третьи стороны по типу: реклама, аналитика, соцсети, криптомайнинг, снятие отпечатков</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Дерево трекеров, где отмечены трекеры за собственным поддоменом сайта</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Состояние сети: DNS по HTTPS, политика WebRTC, маршрут</span></li></ul>
+      </div>
+    </section>
+
+    <section id="network" class="block pv-sec">
+      <header class="sec-h"><p class="kicker">Сеть</p><h2>Всё, что браузер отправляет сам.</h2><p class="intro">В этих таблицах перечислены все запросы, которые Light Browser делает без того, чтобы вы открыли страницу. Список составлен по коду браузера. Открытые вами страницы и установленные расширения делают свои запросы сверх этого. Если не указано Linux, строки относятся к Windows.</p></header>
+      <h3 class="pv-tbl-h">Автоматически</h3>
+      <div class="tbl-wrap pv-tbl pv-net">
+        <table class="data">
+          <thead><tr><th>Что</th><th>Когда</th><th>Куда</th><th>Что отправляется</th><th>Как отключить</th></tr></thead>
+          <tbody>
+          <tr><td data-l="Что"><b>Проверка обновлений</b></td><td data-l="Когда">Через 15 секунд после запуска, затем не чаще раза в час.</td><td data-l="Куда"><code>api.github.com</code> или <code>github.com</code>, если исчерпан лимит запросов GitHub</td><td data-l="Что отправляется">Запрос последней версии. User agent: <code>LightBrowser-Updater/1.0</code>, без ID, без версии, без данных о вас.</td><td data-l="Как отключить">Не отключается. Если выключить автообновления (Настройки → Обновления), браузер спросит перед загрузкой. Linux: каждые 6 часов, только уведомление.</td></tr>
+          <tr><td data-l="Что"><b>Загрузка обновления</b></td><td data-l="Когда">Когда есть новая версия.</td><td data-l="Куда">Файлы релизов на <code>github.com</code></td><td data-l="Что отправляется">Ничего. Скачиваются установщик и его контрольная сумма SHA-256, несовпадающий файл удаляется.</td><td data-l="Как отключить">Выключите автообновления, чтобы браузер сначала спрашивал.</td></tr>
+          <tr><td data-l="Что"><b>Списки фильтров</b></td><td data-l="Когда">При запуске, если списки старше 6 часов (во время работы проверяется каждый час), и по кнопке «Обновить фильтры рекламы».</td><td data-l="Куда"><code>lightbrowser.net</code>, <code>easylist.to</code>, <code>raw.githubusercontent.com</code>, <code>adaway.org</code>, <code>pgl.yoyo.org</code></td><td data-l="Что отправляется">Обычная загрузка восьми публичных списков. Браузер отправляет метку имеющейся копии, поэтому неизменённый список повторно не передаётся.</td><td data-l="Как отключить">Включено всегда, даже при выключенном блокировщике. Linux: пять списков раз в день.</td></tr>
+          <tr><td data-l="Что"><b>DNS-запросы</b></td><td data-l="Когда">Когда странице нужен адрес сайта.</td><td data-l="Куда"><code>cloudflare-dns.com</code> по HTTPS</td><td data-l="Что отправляется">Имена сайтов и файлов, которые загружают страницы, в зашифрованном виде. Их видит Cloudflare вместо вашего провайдера.</td><td data-l="Как отключить">Настройки нет. Linux использует системный DNS.</td></tr>
+          <tr><td data-l="Что"><b>Проверка скрытых трекеров</b></td><td data-l="Когда">Раз за сессию для каждого поддомена, с которого страница грузится со своего же сайта, например <code>metrics.example.com</code>.</td><td data-l="Куда"><code>cloudflare-dns.com</code></td><td data-l="Что отправляется">Это имя хоста, чтобы узнать, не указывает ли оно тайно на трекер.</td><td data-l="Как отключить">Настройки нет. Те же имена и так уходят в Cloudflare для DNS. В Linux нет.</td></tr>
+          <tr><td data-l="Что"><b>Общие подсказки: отчёты</b></td><td data-l="Когда">После загрузки страницы во вкладке Normal или персоны, не чаще раза на сайт за сессию, пакетами примерно каждые 20 секунд.</td><td data-l="Куда"><code>back.lightbrowser.net</code></td><td data-l="Что отправляется">Домен сайта, его meta keywords и заголовок, если вы на главной. Без адреса страницы, поисковых запросов, аккаунта и ID. Из уровней Private и выше никогда. Сервер отбрасывает почту, банки, мессенджеры и страницы входа.</td><td data-l="Как отключить">Настройки → Общие подсказки сайтов. Linux отправляет адрес страницы без query, заголовок и meta description, раз на страницу.</td></tr>
+          <tr><td data-l="Что"><b>Общие подсказки: поиск</b></td><td data-l="Когда">Когда вы набираете в адресной строке два символа и больше, после короткой паузы.</td><td data-l="Куда"><code>back.lightbrowser.net</code></td><td data-l="Что отправляется">Набранный текст, чтобы сервер вернул подходящие сайты. На повторный текст отвечает локальный кеш.</td><td data-l="Как отключить">Linux: та же настройка отключает. Windows: настройка пока не отключает поиск, и он происходит и в приватных вкладках.</td></tr>
+          <tr><td data-l="Что"><b>Предварительное соединение</b></td><td data-l="Когда">При запуске и на странице новой вкладки (не чаще раза в минуту), при наведении на ссылку и при наборе в адресной строке.</td><td data-l="Куда">Сами сайты: ~6 самых посещаемых, сайт ссылки под курсором, ваш поисковик</td><td data-l="Что отправляется">Открывается только соединение (DNS и зашифрованное рукопожатие). При наведении на ссылку того же сайта страница может загрузиться в кеш. Страницы других сайтов заранее не загружаются.</td><td data-l="Как отключить">Настройки → Preconnect. С самыми посещаемыми сайтами из приватных вкладок и персон соединение заранее не открывается.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="pv-tbl-h">Только при входе в аккаунт или при использовании функции</h3>
+      <div class="tbl-wrap pv-tbl pv-net">
+        <table class="data">
+          <thead><tr><th>Что</th><th>Когда</th><th>Куда</th><th>Что отправляется</th><th>Как отключить</th></tr></thead>
+          <tbody>
+          <tr><td data-l="Что"><b>Синхронизация</b></td><td data-l="Когда">Только при входе в аккаунт: при входе, каждые 2 минуты, при возврате фокуса окну и после изменений.</td><td data-l="Куда"><code>back.lightbrowser.net</code></td><td data-l="Что отправляется">При входе: email и пароль аккаунта по HTTPS. Потом: токены сессии, названия типов данных, хешированные ID записей и зашифрованные записи. Фраза синхронизации и ключи не отправляются никогда.</td><td data-l="Как отключить">Выйдите из аккаунта на lb://account.</td></tr>
+          <tr><td data-l="Что"><b>Ваши расширения на новом ПК</b></td><td data-l="Когда">При входе, если в аккаунте есть расширения Web Store, которых на этом ПК ещё нет.</td><td data-l="Куда"><code>clients2.google.com</code> (Chrome Web Store)</td><td data-l="Что отправляется">ID расширения и версия движка, такой же запрос, как у Chrome.</td><td data-l="Как отключить">Удалите расширение или выйдите из аккаунта.</td></tr>
+          <tr><td data-l="Что"><b>Помощник импорта</b></td><td data-l="Когда">При первом нажатии «Найти браузеры».</td><td data-l="Куда">Файлы релизов на <code>github.com</code></td><td data-l="Что отправляется">Ничего. Скачиваются <code>lbimport.exe</code> и его контрольная сумма; при несовпадении SHA-256 файл отклоняется.</td><td data-l="Как отключить">Только при импорте.</td></tr>
+          <tr><td data-l="Что"><b>Tor</b></td><td data-l="Когда">Когда вы впервые выбираете Tor в «Скрыть мой IP».</td><td data-l="Куда"><code>aus1.torproject.org</code>, <code>dist.torproject.org</code>, затем сеть Tor</td><td data-l="Что отправляется">Скачивается Tor Expert Bundle (около 20 МБ). После этого трафик ваших вкладок идёт через Tor.</td><td data-l="Как отключить">Выберите «Напрямую».</td></tr>
+          <tr><td data-l="Что"><b>Пул бесплатных прокси</b></td><td data-l="Когда">Когда вы выбираете пул бесплатных прокси.</td><td data-l="Куда"><code>api.proxyscrape.com</code>, <code>raw.githubusercontent.com</code>, затем каждый прокси</td><td data-l="Что отправляется">Скачиваются публичные списки прокси, и каждый прокси проверяется соединением с <code>www.cloudflare.com</code>.</td><td data-l="Как отключить">Выберите другой маршрут.</td></tr>
+          <tr><td data-l="Что"><b>AdGuard</b></td><td data-l="Когда">Когда вы включаете AdGuard.</td><td data-l="Куда"><code>github.com</code> (релиз AdGuard)</td><td data-l="Что отправляется">Скачивается расширение AdGuard. После установки оно может делать свои запросы, как любое расширение.</td><td data-l="Как отключить">Выключено по умолчанию.</td></tr>
+          <tr><td data-l="Что"><b>Установка расширения</b></td><td data-l="Когда">Когда вы ставите расширение из Chrome Web Store.</td><td data-l="Куда"><code>clients2.google.com</code></td><td data-l="Что отправляется">ID расширения.</td><td data-l="Как отключить">Только когда вы этим пользуетесь.</td></tr>
+          <tr><td data-l="Что"><b>Страница Discover</b></td><td data-l="Когда">Когда вы ищете на lb://discover.</td><td data-l="Куда"><code>back.lightbrowser.net</code></td><td data-l="Что отправляется">Введённое слово или категория.</td><td data-l="Как отключить">Только когда вы этим пользуетесь.</td></tr>
+          <tr><td data-l="Что"><b>Проверить мой IP</b></td><td data-l="Когда">Когда вы нажимаете эту кнопку на панели приватности.</td><td data-l="Куда"><code>api.ipify.org</code></td><td data-l="Что отправляется">Запрос, который возвращает IP-адрес, видимый сайтам.</td><td data-l="Как отключить">Только когда вы этим пользуетесь.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pv-notes">
+        <p><b>Каждый сервер видит ваш IP-адрес</b>, наш тоже. Общий пул сайтов на <code>back.lightbrowser.net</code> хранит домен, заголовок, категорию, теги и число посещений, без привязки к пользователю или устройству.</p>
+        <p><b>Движок в Windows принадлежит Microsoft.</b> WebView2 входит в Windows и обновляется Microsoft, а не нами. Мы отключаем в нём проверку адресов SmartScreen, Translate и Optimization Hints, поэтому предупреждений SmartScreen об опасных сайтах тоже нет. Что ещё делает среда выполнения, решает Microsoft.</p>
+      </div>
+    </section>
+
+    <section id="website" class="block pv-sec">
+      <div class="pv-split">
+      <header class="sec-h"><p class="kicker">Этот сайт</p><h2>Этот сайт за вами не следит.</h2></header>
+        <div>
+          <ul class="facts pv-facts"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Сайт размещён на GitHub Pages. Как и любой хостинг, GitHub видит IP-адрес каждого посещения.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Без cookie, аналитики, трекеров и рекламы. Шрифты и картинки загружаются с этого же сайта.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Локальное хранилище вашего браузера хранит две вещи: выбор светлой или тёмной темы и данные о последней версии на 15 минут.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Страницы, где показана текущая версия, запрашивают последний релиз у GitHub прямо из вашего браузера.</span></li></ul>
+          <p class="pl pv-links-h">Подробнее</p>
+          <div class="pv-links"><a class="btn ghost" href="/ru/legal/privacy/">Полная политика конфиденциальности <span aria-hidden="true">→</span></a><a class="btn ghost" href="/ru/security/">Безопасность: обновления, шифрование синхронизации, ИИ-подключения <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <img src="/logo.svg" alt="" width="56" height="56">
+      <div><h2>Попробуйте Light Browser</h2><p>Бесплатно для Windows 10 / 11 и Linux. 5 МБ, обновляется сам.</p></div>
+      <a class="btn primary big" href="/ru/download/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span>Скачать</span></a>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="/ru/"><img src="/logo.svg" alt="" width="26" height="26"> Light Browser</a>
+        <p>Лёгкий и приватный браузер для Windows и Linux.</p>
+        <a class="madeby" href="https://404friends.ge" target="_blank" rel="noopener">
+          <img src="/404friends.png" alt="" width="30" height="30">
+          <span>Создано <b>404 Friends</b><small>404friends.ge</small></span>
+        </a>
+      </div>
+      <div class="fcol"><h2>Продукт</h2><ul><li><a href="/ru/features/">Возможности</a></li><li><a href="/ru/ai/">ИИ-агенты</a></li><li><a href="/ru/performance/">Производительность</a></li><li><a href="/ru/compare/">Сравнение</a></li><li><a href="/ru/architecture/">Как это устроено</a></li><li><a href="/ru/download/">Скачать</a></li><li><a href="/ru/releases/">Версии</a></li></ul></div>
+      <div class="fcol"><h2>Доверие</h2><ul><li><a href="/ru/privacy/" aria-current="page">Конфиденциальность</a></li><li><a href="/ru/security/">Безопасность</a></li><li><a href="/ru/legal/privacy/">Политика конфиденциальности</a></li><li><a href="/ru/legal/terms/">Условия использования</a></li><li><a href="/ru/legal/accessibility/">Доступность</a></li><li><a href="/ru/legal/notices/">Лицензии открытого ПО</a></li></ul></div>
+      <div class="fcol"><h2>Ресурсы</h2><ul><li><a href="/ru/help/">Помощь и FAQ</a></li><li><a href="/ru/press/">Для прессы</a></li><li><a href="https://github.com/ddatunashvili/light_browser/releases" target="_blank" rel="noopener">Версии на GitHub</a></li><li><a href="https://github.com/ddatunashvili/light_browser/issues" target="_blank" rel="noopener">Сообщить об ошибке</a></li></ul></div>
+      <div class="fcol"><h2>Компания</h2><ul><li><a href="/ru/about/">О нас</a></li><li><a href="mailto:contact@404friends.ge">Связаться</a></li><li><a href="https://404friends.ge" target="_blank" rel="noopener">404 Friends</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 404 Friends · Тбилиси, Грузия · Бесплатно и без собственной рекламы</p>
+      <p class="foot-note">Этот сайт не использует cookie, аналитику и трекеры.</p>
+      <p class="foot-langs"><a href="/privacy/" lang="en" hreflang="en">English</a> · <a href="/ka/privacy/" lang="ka" hreflang="ka">ქართული</a></p>
+    </div>
+  </footer>
+
+  <script src="/app.js?v=5789dbb9a8"></script>
+</body>
+</html>

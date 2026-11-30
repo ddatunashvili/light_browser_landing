@@ -21,17 +21,17 @@ def nice_max(v):
             if 3 <= n <= 5: return n * step, step
     return v, v / 4
 
-def line_chart(title, sub, xs, xlab, series, unit, fmtv=lambda v: f"{v:,}", label="", W=640):
-    """Card with a wide SVG and a compact phone SVG (CSS shows one)."""
-    wide = _line_svg(title, sub, xs, xlab, series, unit, fmtv, W, "lg")
-    small = _line_svg(title, sub, xs, xlab, series, unit, fmtv, 360, "sm")
+def line_chart(title, sub, xs, xlab, series, unit, fmtv=lambda v: f"{v:,}", label="", W=640, xtip=None):
+    """Card with a wide SVG and a compact phone SVG (CSS shows one). xtip(x) words the x value in tooltips (plurals)."""
+    wide = _line_svg(title, sub, xs, xlab, series, unit, fmtv, W, "lg", xtip)
+    small = _line_svg(title, sub, xs, xlab, series, unit, fmtv, 360, "sm", xtip)
     return f'''<figure class="ch-card reveal">
   <figcaption><b>{esc(title)}</b><span>{esc(sub)}</span></figcaption>
   {legend([n for n, _ in series])}
   {wide}{small}
 </figure>'''
 
-def _line_svg(title, sub, xs, xlab, series, unit, fmtv, W, size):
+def _line_svg(title, sub, xs, xlab, series, unit, fmtv, W, size, xtip=None):
     """series: [(name, [y per x])]. Equal-spaced x categories (e.g. 1/2/4/8 agents)."""
     H, L, R, T, B = (300 if W >= 600 else 280 if W >= 400 else 260), (52 if W >= 400 else 44), (150 if W >= 600 else 138 if W >= 400 else 112), 18, 40
     top = max(max(v for v in ys if v is not None) for _, ys in series)
@@ -55,7 +55,7 @@ def _line_svg(title, sub, xs, xlab, series, unit, fmtv, W, size):
         lines.append(f'<polyline points="{pts}" fill="none" stroke="{c}" class="{cls}"/>')
         for i, v in enumerate(ys):
             if v is None: continue
-            tip = f"{name} · {xs[i]} {xlab}: {fmtv(v)} {unit}".strip()
+            tip = f"{name} · {xtip(xs[i]) if xtip else f'{xs[i]} {xlab}'}: {fmtv(v)} {unit}".strip()
             dots.append(f'<circle cx="{X(i):.1f}" cy="{Y(v):.1f}" r="4.5" fill="{c}" class="dt"/>'
                         f'<circle cx="{X(i):.1f}" cy="{Y(v):.1f}" r="14" class="hit" data-tip="{esc(tip)}" tabindex="0"><title>{esc(tip)}</title></circle>')
         ends.append([Y(ys[-1]), name, ys[-1]])
@@ -91,3 +91,9 @@ def tiles(items):
 
 def table_view(summary, html_table):
     return f'<details class="tview"><summary>{summary}</summary>{html_table}</details>'
+
+def ru_n(n, one, few, many):
+    """Russian plural: ru_n(2, "агент", "агента", "агентов") -> "2 агента"."""
+    k = abs(int(n)) % 100
+    w = many if 11 <= k <= 19 else one if k % 10 == 1 else few if 2 <= k % 10 <= 4 else many
+    return f"{n} {w}"
