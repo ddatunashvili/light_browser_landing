@@ -15,6 +15,13 @@ def load(path):
 css = sorted(glob.glob(os.path.join(os.path.dirname(__file__), "css", "*.css")), key=lambda f: (os.path.basename(f) != "base.css", f))
 core.write("site.css", "\n".join(open(f, encoding="utf-8").read() for f in css))
 
+import hashlib
+_h = hashlib.sha1()
+for f in ("style.css", "site.css", "app.js", "releases.js"):
+    fp = os.path.join(core.ROOT, f)
+    if os.path.exists(fp): _h.update(open(fp, "rb").read())
+core.V = _h.hexdigest()[:10]   # changes whenever any asset changes: browsers never keep a stale copy
+
 mods = [load(p) for p in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "pages", "*.py")))]
 built = []
 for m in mods:

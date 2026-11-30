@@ -1,6 +1,7 @@
 # /releases/ — every GitHub release, rendered client-side by /releases.js into #releases.
 # app.js fills the download buttons (download, portable, deb, tgz) and version/details.
-from core import ICON, GH, REPO_URL, V, href, page_head
+import core
+from core import ICON, GH, REPO_URL, href, page_head
 
 SLUG = "releases/"
 
@@ -67,7 +68,7 @@ def page(lang):
       <p class="muted">{s["loading"]}</p>
       <noscript><p>{s["noscript"]}</p></noscript>
     </section>
-    <script src="/releases.js?v={V}"></script>'''
+    <script src="/releases.js?v={core.V}"></script>'''
     ld = [{"@type": "CollectionPage", "@id": "https://lightbrowser.net" + href(SLUG, lang) + "#list", "name": s["h1"],
            "about": {"@id": "https://lightbrowser.net/#app"}, "inLanguage": lang}]
     return dict(title=s["title"], desc=s["desc"], main=main, cls="sub rl-page", ld=ld)

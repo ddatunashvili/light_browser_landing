@@ -52,7 +52,7 @@ def body(lang, s):
         val = {"start": [166, 245, 268], "mem10": [631, 2522, 1501], "proc10": [22, 60, 27], "cpu10": [0.64, 4.73, 5.6], "idle": [0.76, 0.70, 0.80]}
     val["bg5"] = [770, 2475, 1518]   # bench/RESULTS.md, 29 Nov
     nf = (lambda v: f"{v:,.0f}".replace(",", " ")) if lang == "ka" else (lambda v: f"{v:,.0f}")
-    line = charts.line_chart(t["mem_t"], t["mem_s"], [1, 5, 10], t["tabs"], list(zip(NAMES, mem)), "MB", nf)
+    line = charts.line_chart(t["mem_t"], t["mem_s"], [1, 5, 10], t["tabs"], list(zip(NAMES, mem)), "MB", nf, W=960)
     bars = []
     for title, sub, unit, key in t["b"]:
         f = (lambda v: f"{v:.2f}") if unit == "%" else nf
@@ -65,10 +65,15 @@ def body(lang, s):
             src = f'<source type="image/webp" srcset="{x["webp"]}">' if x.get("webp") else ""
             return (f'<figure class="shotfig"><div class="frame"><picture>{src}<img src="{x["src"]}" width="{x.get("w", 1440)}" height="{x.get("h", 900)}" '
                     f'alt="{x.get("alt_" + lang, x.get("alt_en", ""))}" loading="lazy" decoding="async"></picture></div><figcaption>{x.get("cap_" + lang, x.get("cap_en", ""))}</figcaption></figure>')
+        def tiles_fig(x):
+            base = x["src"].rsplit(".", 1)[0]
+            full = f'<a class="full-link" href="{x["src"]}" target="_blank" rel="noopener">{"სრული სკრინშოტი" if lang == "ka" else "Full screenshot"} ↗</a>'
+            return (f'<figure class="shotfig tiles"><div class="frame"><picture><source type="image/webp" srcset="{base}-tiles.webp"><img src="{base}-tiles.png" width="1120" height="300" '
+                    f'alt="{x.get("alt_" + lang, x.get("alt_en", ""))}" loading="lazy" decoding="async"></picture></div><figcaption>{x.get("cap_" + lang, x.get("cap_en", ""))} {full}</figcaption></figure>')
         main_ = [x for x in imgs if "60s" in x["src"] or "5min" in x["src"]]
-        rest = [x for x in imgs if x not in main_ and "about" not in x["src"] and "full" not in x["src"]]
-        gal_main = '<div class="gal-main">' + "".join(fig(x) for x in main_) + "</div>"
-        gal_more = '<div class="gal-more">' + "".join(fig(x) for x in rest) + "</div>"
+        rest = [x for x in imgs if ("10tabs" in x["src"] or "processes" in x["src"])]
+        gal_main = '<div class="gal-tiles">' + "".join(tiles_fig(x) for x in main_) + "</div>"
+        gal_more = '<div class="gal-two">' + "".join(fig(x).replace(' loading="lazy"', "") for x in rest) + "</div>"
         tbl = []
         for tb in d.get("site_tables") or []:
             th = "".join(f"<th>{c}</th>" for c in tb.get("cols_" + lang, tb.get("cols_en", [])))
