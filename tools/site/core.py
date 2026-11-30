@@ -22,6 +22,7 @@ PAGES = {
     "performance/":   ("Performance", "წარმადობა", "Производительность"),
     "architecture/":  ("How it works", "როგორ მუშაობს", "Как это устроено"),
     "compare/":       ("Compare", "შედარება", "Сравнение"),
+    "trends/":        ("Trends", "ტენდენციები", "Тренды"),
     "privacy/":       ("Privacy", "კონფიდენციალურობა", "Конфиденциальность"),
     "download/":      ("Download", "ჩამოტვირთვა", "Скачать"),
     "releases/":      ("Release notes", "ვერსიები", "Версии"),
@@ -35,19 +36,19 @@ PAGES = {
     "legal/notices/": ("Open-source notices", "ღია კოდის ლიცენზიები", "Лицензии открытого ПО"),
 }
 # Short Georgian labels for the top bar (full labels stay in the footer and titles).
-NAV_SHORT = {"ka": {"features/": "ფუნქციები", "ai/": "AI აგენტები", "performance/": "სიჩქარე", "architecture/": "როგორ მუშაობს", "privacy/": "დაცვა", "help/": "დახმარება", "compare/": "შედარება"},
+NAV_SHORT = {"ka": {"features/": "ფუნქციები", "ai/": "AI აგენტები", "performance/": "სიჩქარე", "architecture/": "როგორ მუშაობს", "privacy/": "დაცვა", "help/": "დახმარება", "compare/": "შედარება", "trends/": "ტრენდები"},
              "ru": {"performance/": "Скорость", "architecture/": "Устройство", "privacy/": "Приватность"}}
-NAV = ["features/", "ai/", "performance/", "compare/", "architecture/", "privacy/"]
+NAV = ["features/", "ai/", "performance/", "compare/", "trends/", "privacy/"]
 FOOT = {
-    "en": [("Product", ["features/", "ai/", "performance/", "compare/", "architecture/", "download/", "releases/"]),
+    "en": [("Product", ["features/", "ai/", "performance/", "compare/", "trends/", "architecture/", "download/", "releases/"]),
            ("Trust", ["privacy/", "security/", "legal/privacy/", "legal/terms/", "legal/accessibility/", "legal/notices/"]),
            ("Resources", ["help/", "press/", ("Releases on GitHub", REPO_URL + "/releases"), ("Report a bug", ISSUES)]),
            ("Company", ["about/", ("Contact", "mailto:" + MAIL), ("404 Friends", "https://404friends.ge")])],
-    "ka": [("პროდუქტი", ["features/", "ai/", "performance/", "compare/", "architecture/", "download/", "releases/"]),
+    "ka": [("პროდუქტი", ["features/", "ai/", "performance/", "compare/", "trends/", "architecture/", "download/", "releases/"]),
            ("ნდობა", ["privacy/", "security/", "legal/privacy/", "legal/terms/", "legal/accessibility/", "legal/notices/"]),
            ("რესურსები", ["help/", "press/", ("ვერსიები GitHub-ზე", REPO_URL + "/releases"), ("ხარვეზის შეტყობინება", ISSUES)]),
            ("კომპანია", ["about/", ("კონტაქტი", "mailto:" + MAIL), ("404 Friends", "https://404friends.ge")])],
-    "ru": [("Продукт", ["features/", "ai/", "performance/", "compare/", "architecture/", "download/", "releases/"]),
+    "ru": [("Продукт", ["features/", "ai/", "performance/", "compare/", "trends/", "architecture/", "download/", "releases/"]),
            ("Доверие", ["privacy/", "security/", "legal/privacy/", "legal/terms/", "legal/accessibility/", "legal/notices/"]),
            ("Ресурсы", ["help/", "press/", ("Версии на GitHub", REPO_URL + "/releases"), ("Сообщить об ошибке", ISSUES)]),
            ("Компания", ["about/", ("Связаться", "mailto:" + MAIL), ("404 Friends", "https://404friends.ge")])],

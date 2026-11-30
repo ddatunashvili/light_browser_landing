@@ -1,5 +1,5 @@
 # /features/: the complete feature tour (EN + KA + RU).
-# Facts come from the browser repo (README.md, src/*). Timings checked in code:
+# Facts come from the browser repo (README.md, src/*), checked against 1.19.0 (insights.cpp, account_ui.cpp, syncclient.*). Timings checked in code:
 # freeze 3 s after leaving a tab (kSuspendAfterMs), unload 10 min, deep sleep 3 min minimized.
 from core import ICON, href, page_head, cta_band
 
@@ -66,13 +66,16 @@ C = {
        ("Password manager", "Saves, fills and generates passwords. Search, reveal, copy and delete; a delete reaches your other devices too. Ctrl+Shift+P."),
        ("Autofill on modern forms", "Fills multi-step and script-built sign-in forms such as Gmail. Click a field to pick from every login saved for the site, each marked verified or failed by its last sign-in."),
        ("Save-password bar", "After a sign-in that looks successful, a bar offers Save, Never for this site or Not now. Nothing is stored until you choose, and private tabs never ask."),
-       ("Bookmarks and history", "Ctrl+D bookmarks a page and the bookmarks bar is one switch away. History is grouped by day, searchable, and stays on this PC."),
+       ("Bookmarks and history", "Ctrl+D bookmarks a page and the bookmarks bar is one switch away. History is grouped by day and searchable. When you are signed in on Windows, the latest 3,000 entries sync, encrypted."),
+       ("Usage insights", "lb://insights (Ctrl+Shift+U) shows time per site, media time, visits, searches and ads blocked per day. The figures stay on this PC, and switching them off in Settings deletes them."),
+       ("Account button", "The toolbar shows your profile picture or initials with a sync dot. Click it for a small panel with your sync status. The picture syncs, encrypted, to your other PCs."),
+       ("Community trends", "See which sites Light Browser users share most through shared site suggestions, by category and country, on the Trends page and in lb://insights. A site appears only after 5 reports, a country after 10."),
        ("Site permissions", "Camera, microphone, location, notifications and the rest are asked once per site and remembered. Review or revoke them in Settings."),
        ("Zoom and shortcuts", "A zoom pill appears in the address bar whenever a page is not at 100%. The usual Chrome shortcuts work, including Ctrl+Shift+T to reopen a closed tab.")],
 
   sync_k="Sync & import", sync_h="Move in within a minute.",
   sync_p="Bring bookmarks, history and saved passwords from your old browser. Sync then keeps your PCs up to date, Windows and Linux alike, encrypted with a passphrase only you know.",
-  sync_facts=["Bookmarks, passwords, autofill, settings and Web Store extensions sync", "A new PC is set up completely at the first sign-in", "Device settings such as the download folder stay local", "Forget the passphrase and the data cannot be recovered, because only you hold the key"],
+  sync_facts=["Bookmarks, passwords, autofill, settings and Web Store extensions sync, plus your latest 3,000 history entries on Windows", "Sync runs whenever you are signed in. To stop it, sign out", "A new PC is set up completely at the first sign-in", "Device settings such as the download folder stay local", "Forget the passphrase and the data cannot be recovered, because only you hold the key"],
   sync_imp="Import from", sync_enc="Encryption",
   sync_encv="AES-256-GCM with a key made from your passphrase on your PC. The server only stores ciphertext.",
   sync_note="Firefox passwords are skipped, and so are Chrome or Edge logins protected by App-Bound Encryption. The importer does not try to get around that encryption.",
@@ -105,7 +108,7 @@ C = {
            "Downloads, find in page, site permissions, zoom and themes", "DevTools (WebKit inspector) and update notices"],
   lin_no_h="Windows only for now",
   lin_no=["Privacy levels, Tor and proxies", "Chrome Web Store extensions and AdGuard", "AI agents and the MCP server", "Importing from other browsers",
-          "Bookmarks bar, tab groups and vertical tabs", "Pausing and resuming downloads", "Installing updates by itself: Linux shows a notice and you install the new package"],
+          "Bookmarks bar, tab groups and vertical tabs", "Pausing and resuming downloads", "Usage insights and history sync", "Installing updates by itself: Linux shows a notice and you install the new package"],
   dl_linux="Download for Linux",
 ),
 "ka": dict(
@@ -161,13 +164,16 @@ C = {
        ("პაროლების მენეჯერი", "ინახავს, ავსებს და ძლიერ პაროლებს ქმნის. ძებნა, ჩვენება, კოპირება და წაშლა; წაშლილი პაროლი სხვა მოწყობილობებიდანაც ქრება. Ctrl+Shift+P."),
        ("ავტომატური შევსება თანამედროვე ფორმებზე", "ავსებს მრავალსაფეხურიან და სკრიპტით აგებულ ფორმებსაც, მაგალითად Gmail-ისას. ველზე დაწკაპებით საიტისთვის შენახული ყველა ანგარიში გამოჩნდება, თითოეულზე მითითებულია, ბოლო შესვლა წარმატებული იყო თუ არა."),
        ("პაროლის შენახვის ზოლი", "წარმატებული შესვლის შემდეგ ზოლი გთავაზობთ: შენახვა, „ამ საიტზე არასოდეს“ ან „ახლა არა“. სანამ არ აირჩევთ, არაფერი ინახება, პირად ტაბებში კი ბრაუზერი საერთოდ არ გკითხავთ."),
-       ("სანიშნეები და ისტორია", "Ctrl+D გვერდს სანიშნეებში ამატებს, სანიშნეების ზოლი კი ერთი გადამრთველით ჩაირთვება. ისტორია დღეების მიხედვით ლაგდება, მასში ძებნა შეიძლება და მხოლოდ ამ კომპიუტერზე ინახება."),
+       ("სანიშნეები და ისტორია", "Ctrl+D გვერდს სანიშნეებში ამატებს, სანიშნეების ზოლი კი ერთი გადამრთველით ჩაირთვება. ისტორია დღეების მიხედვით ლაგდება და მასში ძებნა შეიძლება. როცა Windows-ზე ანგარიშში შესული ხართ, ბოლო 3 000 ჩანაწერი დაშიფრული სახით სინქრონდება."),
+       ("გამოყენების სტატისტიკა", "lb://insights (Ctrl+Shift+U) აჩვენებს თითო საიტზე გატარებულ დროს, მედიის დროს, ვიზიტებს, ძიებებს და დღეში დაბლოკილ რეკლამას. მონაცემები ამ კომპიუტერზე რჩება, პარამეტრებში გამორთვისას კი იშლება."),
+       ("ანგარიშის ღილაკი", "ხელსაწყოთა ზოლში ჩანს თქვენი პროფილის სურათი ან ინიციალები და სინქრონიზაციის წერტილი. დააწკაპეთ და პატარა პანელში სინქრონიზაციის მდგომარეობას ნახავთ. სურათი თქვენს სხვა კომპიუტერებზე დაშიფრული სახით სინქრონდება."),
+       ("საზოგადოების ტენდენციები", "ნახეთ, რომელი საიტები გროვდება ყველაზე ხშირად საიტების საერთო შეთავაზებებში, კატეგორიებისა და ქვეყნების მიხედვით, ტენდენციების გვერდზე და lb://insights-ში. საიტი მხოლოდ 5 შეტყობინების შემდეგ ჩანს, ქვეყანა კი 10-ის შემდეგ."),
        ("საიტის ნებართვები", "კამერას, მიკროფონს, მდებარეობას, შეტყობინებებს და სხვა ნებართვებს ბრაუზერი თითო საიტზე ერთხელ გკითხავთ და დაიმახსოვრებს. ნახვა და გაუქმება პარამეტრებშია."),
        ("მასშტაბი და მალსახმობები", "როცა გვერდის მასშტაბი 100% არ არის, მისამართის ზოლში პატარა მაჩვენებელი ჩნდება. Chrome-ის ცნობილი მალსახმობები აქაც მუშაობს, მათ შორის Ctrl+Shift+T დახურული ტაბის დასაბრუნებლად.")],
 
   sync_k="სინქრონიზაცია და იმპორტი", sync_h="გადმოსვლას ერთი წუთი სჭირდება.",
   sync_p="გადმოიტანეთ სანიშნეები, ისტორია და პაროლები ძველი ბრაუზერიდან. შემდეგ სინქრონიზაცია ყველა თქვენს კომპიუტერს, Windows-საც და Linux-საც, განახლებულს ინახავს. მონაცემები იშიფრება ფრაზით, რომელიც მხოლოდ თქვენ იცით.",
-  sync_facts=["სინქრონდება სანიშნეები, პაროლები, ავტომატური შევსება, პარამეტრები და Web Store-ის გაფართოებები", "ახალი კომპიუტერი პირველივე შესვლისას სრულად იმართება", "მოწყობილობის პარამეტრები, მაგალითად ჩამოტვირთვების საქაღალდე, ადგილზე რჩება", "თუ ფრაზა დაგავიწყდათ, მონაცემების აღდგენა შეუძლებელია, რადგან გასაღები მხოლოდ თქვენთანაა"],
+  sync_facts=["სინქრონდება სანიშნეები, პაროლები, ავტომატური შევსება, პარამეტრები და Web Store-ის გაფართოებები, Windows-ზე კი ისტორიის ბოლო 3 000 ჩანაწერიც", "სინქრონიზაცია მუშაობს, სანამ ანგარიშში შესული ხართ. შესაწყვეტად ანგარიშიდან გამოდით", "ახალი კომპიუტერი პირველივე შესვლისას სრულად იმართება", "მოწყობილობის პარამეტრები, მაგალითად ჩამოტვირთვების საქაღალდე, ადგილზე რჩება", "თუ ფრაზა დაგავიწყდათ, მონაცემების აღდგენა შეუძლებელია, რადგან გასაღები მხოლოდ თქვენთანაა"],
   sync_imp="იმპორტი", sync_enc="დაშიფვრა",
   sync_encv="AES-256-GCM, გასაღებით, რომელიც თქვენი ფრაზიდან თქვენსავე კომპიუტერზე იქმნება. სერვერზე მხოლოდ დაშიფრული მონაცემები ინახება.",
   sync_note="Firefox-ის პაროლები და Chrome-ისა თუ Edge-ის ანგარიშები, რომლებიც App-Bound Encryption-ით არის დაცული, გამოტოვებულია. იმპორტი ამ დაშიფვრის გვერდის ავლას არ ცდილობს.",
@@ -200,7 +206,7 @@ C = {
            "ჩამოტვირთვები, ძებნა გვერდზე, საიტის ნებართვები, მასშტაბი და თემები", "DevTools (WebKit-ის ინსპექტორი) და შეტყობინება ახალი ვერსიის შესახებ"],
   lin_no_h="ჯერჯერობით მხოლოდ Windows-ზე",
   lin_no=["დაცვის დონეები, Tor და პროქსი", "Chrome Web Store-ის გაფართოებები და AdGuard", "AI აგენტები და MCP სერვერი", "იმპორტი სხვა ბრაუზერებიდან",
-          "სანიშნეების ზოლი, ტაბების ჯგუფები და ვერტიკალური ტაბები", "ჩამოტვირთვის შეჩერება და გაგრძელება", "თვითგანახლება: Linux-ზე ბრაუზერი ახალ ვერსიაზე გატყობინებთ, პაკეტს კი თავად აყენებთ"],
+          "სანიშნეების ზოლი, ტაბების ჯგუფები და ვერტიკალური ტაბები", "ჩამოტვირთვის შეჩერება და გაგრძელება", "გამოყენების სტატისტიკა და ისტორიის სინქრონიზაცია", "თვითგანახლება: Linux-ზე ბრაუზერი ახალ ვერსიაზე გატყობინებთ, პაკეტს კი თავად აყენებთ"],
   dl_linux="ჩამოტვირთვა Linux-ისთვის",
 ),
 "ru": dict(
@@ -256,13 +262,16 @@ C = {
        ("Менеджер паролей", "Сохраняет, подставляет и генерирует пароли. Поиск, показ, копирование и удаление; удалённый пароль исчезает и на других устройствах. Ctrl+Shift+P."),
        ("Автозаполнение современных форм", "Заполняет многошаговые и собранные скриптами формы входа, например в Gmail. Нажмите на поле, чтобы выбрать любой сохранённый для сайта логин; у каждого отмечено, удался ли последний вход."),
        ("Панель сохранения пароля", "После входа, который выглядит успешным, панель предлагает «Сохранить», «Никогда для этого сайта» или «Не сейчас». Пока вы не выберете, ничего не сохраняется, а в приватных вкладках браузер не спрашивает."),
-       ("Закладки и история", "Ctrl+D добавляет страницу в закладки, панель закладок включается одним переключателем. История сгруппирована по дням, в ней есть поиск, и она хранится только на этом компьютере."),
+       ("Закладки и история", "Ctrl+D добавляет страницу в закладки, панель закладок включается одним переключателем. История сгруппирована по дням, в ней есть поиск. Пока вы в аккаунте в Windows, последние 3 000 записей синхронизируются в зашифрованном виде."),
+       ("Статистика использования", "lb://insights (Ctrl+Shift+U) показывает время на каждом сайте, время медиа, посещения, поисковые запросы и заблокированную рекламу по дням. Данные остаются на этом компьютере, а при отключении в настройках удаляются."),
+       ("Кнопка аккаунта", "На панели инструментов видно фото профиля или инициалы с точкой синхронизации. По клику открывается небольшая панель с состоянием синхронизации. Фото синхронизируется на другие ваши компьютеры в зашифрованном виде."),
+       ("Тренды сообщества", "Смотрите, какие сайты чаще всего попадают в общие подсказки сайтов, по категориям и странам, на странице трендов и в lb://insights. Сайт появляется только после 5 отчётов, страна после 10."),
        ("Разрешения сайтов", "Камера, микрофон, геолокация, уведомления и прочее запрашиваются один раз для сайта и запоминаются. Просмотреть или отозвать их можно в настройках."),
        ("Масштаб и сочетания клавиш", "Когда масштаб страницы не 100%, в адресной строке появляется индикатор. Привычные сочетания Chrome работают, включая Ctrl+Shift+T для возврата закрытой вкладки.")],
 
   sync_k="Синхронизация и импорт", sync_h="Переезд занимает минуту.",
   sync_p="Перенесите закладки, историю и сохранённые пароли из старого браузера. Дальше синхронизация держит все ваши компьютеры в актуальном состоянии, и с Windows, и с Linux. Данные шифруются фразой, которую знаете только вы.",
-  sync_facts=["Синхронизируются закладки, пароли, автозаполнение, настройки и расширения Web Store", "Новый компьютер полностью настраивается при первом входе", "Настройки устройства, например папка загрузок, остаются локальными", "Если забыть фразу, данные восстановить нельзя, потому что ключ есть только у вас"],
+  sync_facts=["Синхронизируются закладки, пароли, автозаполнение, настройки и расширения Web Store, а в Windows ещё и последние 3 000 записей истории", "Синхронизация работает, пока вы в аккаунте. Чтобы остановить её, выйдите из аккаунта", "Новый компьютер полностью настраивается при первом входе", "Настройки устройства, например папка загрузок, остаются локальными", "Если забыть фразу, данные восстановить нельзя, потому что ключ есть только у вас"],
   sync_imp="Импорт из", sync_enc="Шифрование",
   sync_encv="AES-256-GCM с ключом, который создаётся из вашей фразы на вашем компьютере. Сервер хранит только шифротекст.",
   sync_note="Пароли Firefox пропускаются, как и логины Chrome или Edge, защищённые App-Bound Encryption. Импорт не пытается обойти это шифрование.",
@@ -295,7 +304,7 @@ C = {
            "Загрузки, поиск на странице, разрешения сайтов, масштаб и темы", "DevTools (инспектор WebKit) и уведомления об обновлениях"],
   lin_no_h="Пока только в Windows",
   lin_no=["Уровни приватности, Tor и прокси", "Расширения Chrome Web Store и AdGuard", "ИИ-агенты и MCP-сервер", "Импорт из других браузеров",
-          "Панель закладок, группы вкладок и вертикальные вкладки", "Пауза и продолжение загрузок", "Самостоятельная установка обновлений: Linux показывает уведомление, а новый пакет вы ставите сами"],
+          "Панель закладок, группы вкладок и вертикальные вкладки", "Пауза и продолжение загрузок", "Статистика использования и синхронизация истории", "Самостоятельная установка обновлений: Linux показывает уведомление, а новый пакет вы ставите сами"],
   dl_linux="Скачать для Linux",
 ),
 }

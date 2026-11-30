@@ -34,8 +34,8 @@
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo.png">
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=5789dbb9a8">
-  <link rel="stylesheet" href="/site.css?v=5789dbb9a8">
+  <link rel="stylesheet" href="/style.css?v=1b89ccaf1b">
+  <link rel="stylesheet" href="/site.css?v=1b89ccaf1b">
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -176,7 +176,7 @@
      "name": "What leaves my PC?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Encrypted sync data if you sign in, and the domains of sites you visit for shared address-bar suggestions unless you turn that off in Settings. Full addresses and your history never leave it. The browser sends no telemetry or usage statistics. More on privacy."
+      "text": "Encrypted sync data while you are signed in, which includes your latest 3,000 history entries. The domains of sites you visit, for shared address-bar suggestions, unless you turn that off in Settings. The server counts those domains per day and per country and does not keep your IP address. The browser sends no telemetry or usage statistics. More on privacy."
      }
     },
     {
@@ -192,7 +192,23 @@
      "name": "Is my browsing history synced?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. History stays in a file on this PC and is never synced or shared. Private levels are not recorded at all."
+      "text": "Yes, while you are signed in on Windows: the latest 3,000 pages (address, title and time), encrypted on your PC before they are sent. Private levels are not recorded at all. To stop syncing, sign out."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is lb://insights?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A page that shows how you use the browser: time per site, media time, visits, searches and ads blocked per day. Open it with Ctrl+Shift+U. The figures stay in a file on this PC and are never synced or sent. Settings → Keep usage insights on this PC turns them off and deletes them. Windows only."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do the community statistics come from?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "From shared site suggestions. Each report adds one to a site's count for that day and for the sender's country. The server looks up the country from the IP address when the report arrives and keeps only the two-letter code. Sites with fewer than 5 reports and countries with fewer than 10 are not shown."
      }
     },
     {
@@ -200,7 +216,15 @@
      "name": "How does sync work?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Sign in under ⋮ → Account & Sync. Bookmarks, passwords, autofill, settings and Web Store extensions then sync about every two minutes. Everything is encrypted on your device with AES-256-GCM, using a passphrase only you know. The server only ever stores ciphertext."
+      "text": "Sign in under ⋮ → Account & Sync. Sync is then always on: bookmarks, passwords, autofill, settings (with your profile picture), Web Store extensions and, on Windows, your latest 3,000 history entries sync about every two minutes. Everything is encrypted on your device with AES-256-GCM, using a passphrase only you know. The server only ever stores ciphertext."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I stop syncing or delete my account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sign out on lb://account to stop syncing on that PC. Your data stays on the server until the account is deleted. For now, deletion is done by email: write to contact@404friends.ge from the account's address and we delete the account and everything stored with it."
      }
     },
     {
@@ -272,7 +296,7 @@
      "name": "What is missing on Linux?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Encrypted sync and the password manager work, on the same account as Windows. Importing from other browsers, the bookmarks bar, tab groups, AI agents and self-installing updates are Windows only for now."
+      "text": "Encrypted sync and the password manager work, on the same account as Windows. Importing from other browsers, the bookmarks bar, tab groups, AI agents, usage insights, history sync and self-installing updates are Windows only for now."
      }
     },
     {
@@ -364,7 +388,7 @@
         <a href="/ai/">AI agents</a>
         <a href="/performance/">Performance</a>
         <a href="/compare/">Compare</a>
-        <a href="/architecture/">How it works</a>
+        <a href="/trends/">Trends</a>
         <a href="/privacy/">Privacy</a>
       </div>
       <div class="nav-tools">
@@ -410,15 +434,18 @@
       <section class="hp-group" id="privacy">
         <h2>Privacy</h2>
         <div class="qas">
-          <div class="qa"><h3>What leaves my PC?</h3><p>Encrypted sync data if you sign in, and the domains of sites you visit for shared address-bar suggestions unless you turn that off in Settings. Full addresses and your history never leave it. The browser sends no telemetry or usage statistics. <a href="/privacy/">More on privacy</a>.</p></div>
+          <div class="qa"><h3>What leaves my PC?</h3><p>Encrypted sync data while you are signed in, which includes your latest 3,000 history entries. The domains of sites you visit, for shared address-bar suggestions, unless you turn that off in Settings. The server counts those domains per day and per country and does not keep your IP address. The browser sends no telemetry or usage statistics. <a href="/privacy/">More on privacy</a>.</p></div>
           <div class="qa"><h3>What do the privacy levels do?</h3><p>Every tab can run at one of seven levels: Normal blocks trackers, Private saves nothing, Shadow seals each site off, Mask makes you look like everyone else, Ghost gives each tab a new identity, Disposable is gone when you close it, and Ghost Internet combines all of it. Pick one on <code>lb://privacy</code> or with the shield button.</p></div>
-          <div class="qa"><h3>Is my browsing history synced?</h3><p>No. History stays in a file on this PC and is never synced or shared. Private levels are not recorded at all.</p></div>
+          <div class="qa"><h3>Is my browsing history synced?</h3><p>Yes, while you are signed in on Windows: the latest 3,000 pages (address, title and time), encrypted on your PC before they are sent. Private levels are not recorded at all. To stop syncing, sign out.</p></div>
+          <div class="qa"><h3>What is lb://insights?</h3><p>A page that shows how you use the browser: time per site, media time, visits, searches and ads blocked per day. Open it with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd>. The figures stay in a file on this PC and are never synced or sent. <b>Settings → Keep usage insights on this PC</b> turns them off and deletes them. Windows only.</p></div>
+          <div class="qa"><h3>Where do the community statistics come from?</h3><p>From shared site suggestions. Each report adds one to a site's count for that day and for the sender's country. The server looks up the country from the IP address when the report arrives and keeps only the two-letter code. Sites with fewer than 5 reports and countries with fewer than 10 are not shown.</p></div>
         </div>
       </section>
       <section class="hp-group" id="sync">
         <h2>Sync and passwords</h2>
         <div class="qas">
-          <div class="qa"><h3>How does sync work?</h3><p>Sign in under <b>⋮ → Account &amp; Sync</b>. Bookmarks, passwords, autofill, settings and Web Store extensions then sync about every two minutes. Everything is encrypted on your device with AES-256-GCM, using a passphrase only you know. The server only ever stores ciphertext.</p></div>
+          <div class="qa"><h3>How does sync work?</h3><p>Sign in under <b>⋮ → Account &amp; Sync</b>. Sync is then always on: bookmarks, passwords, autofill, settings (with your profile picture), Web Store extensions and, on Windows, your latest 3,000 history entries sync about every two minutes. Everything is encrypted on your device with AES-256-GCM, using a passphrase only you know. The server only ever stores ciphertext.</p></div>
+          <div class="qa"><h3>How do I stop syncing or delete my account?</h3><p>Sign out on <code>lb://account</code> to stop syncing on that PC. Your data stays on the server until the account is deleted. For now, deletion is done by email: write to <a href="mailto:contact@404friends.ge">contact@404friends.ge</a> from the account's address and we delete the account and everything stored with it.</p></div>
           <div class="qa"><h3>I forgot my sync passphrase.</h3><p>We cannot recover or reset it, because it never leaves your device. That is what keeps your synced data unreadable to anyone else, including us. Data already on your PCs stays where it is.</p></div>
           <div class="qa"><h3>Where are my passwords stored?</h3><p>On Windows, in your profile folder, encrypted with Windows DPAPI. On Linux, sealed with a key kept in your keyring (GNOME Keyring or KWallet). Open the password manager with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>.</p></div>
           <div class="qa"><h3>Does sync work between Windows and Linux?</h3><p>Yes. Both use the same account and the same encryption, so bookmarks, passwords and autofill move between them.</p></div>
@@ -437,7 +464,7 @@
         <h2>Linux</h2>
         <div class="qas">
           <div class="qa"><h3>Which distributions are supported?</h3><p>64-bit (amd64) systems with GTK 4.10+, libadwaita 1.4+ and WebKitGTK 6.0, such as Ubuntu 24.04 or newer and Debian 13 or newer. The .deb installs these libraries for you; the tarball expects them to be there. <a href="/download/#requirements">System requirements</a>.</p></div>
-          <div class="qa"><h3>What is missing on Linux?</h3><p>Encrypted sync and the password manager work, on the same account as Windows. Importing from other browsers, the bookmarks bar, tab groups, AI agents and self-installing updates are Windows only for now.</p></div>
+          <div class="qa"><h3>What is missing on Linux?</h3><p>Encrypted sync and the password manager work, on the same account as Windows. Importing from other browsers, the bookmarks bar, tab groups, AI agents, usage insights, history sync and self-installing updates are Windows only for now.</p></div>
           <div class="qa"><h3>How do I update on Linux?</h3><p>The browser shows a notice when a new version is out. Download the new .deb and install it with <code>sudo apt install ./lightbrowser_*_amd64.deb</code>.</p></div>
           <div class="qa"><h3>Where are my settings on Linux?</h3><p>Settings, session and sync data are in <code>~/.config/lightbrowser</code>. Cache and the compiled ad filter are in <code>~/.cache/lightbrowser</code>.</p></div>
         </div>
@@ -544,7 +571,7 @@
           <span>Made by <b>404 Friends</b><small>404friends.ge</small></span>
         </a>
       </div>
-      <div class="fcol"><h2>Product</h2><ul><li><a href="/features/">Features</a></li><li><a href="/ai/">AI agents</a></li><li><a href="/performance/">Performance</a></li><li><a href="/compare/">Compare</a></li><li><a href="/architecture/">How it works</a></li><li><a href="/download/">Download</a></li><li><a href="/releases/">Release notes</a></li></ul></div>
+      <div class="fcol"><h2>Product</h2><ul><li><a href="/features/">Features</a></li><li><a href="/ai/">AI agents</a></li><li><a href="/performance/">Performance</a></li><li><a href="/compare/">Compare</a></li><li><a href="/trends/">Trends</a></li><li><a href="/architecture/">How it works</a></li><li><a href="/download/">Download</a></li><li><a href="/releases/">Release notes</a></li></ul></div>
       <div class="fcol"><h2>Trust</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/security/">Security</a></li><li><a href="/legal/privacy/">Privacy policy</a></li><li><a href="/legal/terms/">Terms of use</a></li><li><a href="/legal/accessibility/">Accessibility</a></li><li><a href="/legal/notices/">Open-source notices</a></li></ul></div>
       <div class="fcol"><h2>Resources</h2><ul><li><a href="/help/" aria-current="page">Help & FAQ</a></li><li><a href="/press/">Press kit</a></li><li><a href="https://github.com/ddatunashvili/light_browser/releases" target="_blank" rel="noopener">Releases on GitHub</a></li><li><a href="https://github.com/ddatunashvili/light_browser/issues" target="_blank" rel="noopener">Report a bug</a></li></ul></div>
       <div class="fcol"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="mailto:contact@404friends.ge">Contact</a></li><li><a href="https://404friends.ge" target="_blank" rel="noopener">404 Friends</a></li></ul></div>
@@ -556,6 +583,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=5789dbb9a8"></script>
+  <script src="/app.js?v=1b89ccaf1b"></script>
 </body>
 </html>

@@ -43,7 +43,7 @@ for s in slugs:
         pr = "1.0" if s == "" else "0.5" if s.startswith("legal/") else "0.8"
         urls.append(f"  <url><loc>{loc}</loc><lastmod>2026-11-30</lastmod><priority>{pr}</priority>{alts}</url>")
 core.write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
-core.write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://lightbrowser.net/sitemap.xml\n")
+core.write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: https://lightbrowser.net/sitemap.xml\n")
 
 # 404 (GitHub Pages serves /404.html for unknown paths)
 nf = '''    <section class="phead nf">
