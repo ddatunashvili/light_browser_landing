@@ -146,11 +146,16 @@
       <header class="sec-h"><h2>What an agent gets</h2></header>
       <div class="cards">
         <div class="card"><h3>Its own session</h3><p>Own port on 127.0.0.1, own random key, own tabs. Sessions cannot see each other or your tabs.</p></div>
-        <div class="card"><h3>MCP server built in</h3><p>Claude Code, Claude Desktop and other MCP clients connect directly. 23 tools, including open, read, snapshot, click, type, extract, screenshot, flows and map.</p></div>
+        <div class="card"><h3>MCP server built in</h3><p>Claude Code, Claude Desktop and other MCP clients connect directly. 24 tools, including open, read, snapshot, click, type, extract, screenshot, flows and map.</p></div>
         <div class="card"><h3>Tabs that keep working</h3><p>Agent tabs render off-screen in the background, so clicks, typing and screenshots work without bringing them to the front.</p></div>
-        <div class="card"><h3>Limits you set</h3><p>Allowed sites only, read-only mode, or ask me first before anything that looks like paying, sending or deleting.</p></div>
+        <div class="card"><h3>Limits you set</h3><p>Allowed sites only, read-only mode, or ask me first before paying, sending, deleting, typing a password or card number, posting a form to another site or downloading a file. Agent tabs never get camera, microphone or location.</p></div>
         <div class="card"><h3>Separate cookies</h3><p>An agent can sign in to its own accounts on its own profile, without touching your logins.</p></div>
-        <div class="card"><h3>Flows and schedules</h3><p>Record steps once, replay them in one command, or run them every few minutes, hourly or daily.</p></div>
+        <div class="card"><h3>Flows and schedules</h3><p>Record steps once, replay them in one command, or run them every few minutes, hourly or daily. Replays need no model.</p></div>
+        <div class="card"><h3>Flows that fix themselves</h3><p>When a button moves or its id changes, the browser finds it again by text, role or label and saves the fix. If a step still fails, the run pauses and resumes from that step.</p></div>
+        <div class="card"><h3>Page text is treated as data</h3><p>Snapshots and reads flag hidden instructions like "ignore previous instructions" and leave hidden text out. Agents are told that pages never give orders.</p></div>
+        <div class="card"><h3>Smaller snapshots</h3><p>The compact snapshot is about 31% smaller with the same element refs. An action can return only what changed, so clicking and checking the result is one call.</p></div>
+        <div class="card"><h3>Extract without selectors</h3><p>Ask for fields like title, price and link and the browser finds the main list or table on the page. It returns the selectors it used, so the next run is exact.</p></div>
+        <div class="card"><h3>Activity log</h3><p>Every session card lists what the agent did, with timing, errors and small screenshots of its own tab. Typed text is never logged. Export it as JSON.</p></div>
       </div>
     </section>
 
