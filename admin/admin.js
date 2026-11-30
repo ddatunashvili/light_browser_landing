@@ -92,7 +92,11 @@
     filter: 'M22 3H2l8 9.5V19l4 2v-8.5z', box: 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8', mega: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14',
     mail: 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6', spark: 'M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2zM19 3v4M21 5h-4',
     chat: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z', file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5',
-    server: 'M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01', key: 'M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zM15.5 7.5l3 3L22 7l-3-3'
+    server: 'M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01', key: 'M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zM15.5 7.5l3 3L22 7l-3-3',
+    chart: 'M3 3v18h18M7 15l4-4 3 3 5-6', bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',
+    flag: 'M4 22V4M4 4h13l-2.5 4L17 12H4', zap: 'M13 2L3 14h9l-1 8 10-12h-9z',
+    db: 'M12 8c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+    user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'
   };
   function icon(name, size) {
     return sv('svg', { class: 'lba-ic', width: size || 16, height: size || 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' },
@@ -160,7 +164,7 @@
     if (!S.mockReady) {
       S.mockReady = new Promise(function (res, rej) {
         var s = document.createElement('script');
-        s.src = 'mock.js?v=7e1fd269b1';
+        s.src = 'mock.js?v=283b4c1b70';
         s.onload = function () { if (window.LBMock) res(window.LBMock); else rej(new Error('mock.js did not load')); };
         s.onerror = function () { rej(new Error('Could not load mock.js')); };
         document.head.appendChild(s);
@@ -271,6 +275,7 @@
     if (S.access && !silent) api('POST', '/auth/logout', { refresh: storedRefresh() }).catch(function () { /* best effort */ });
     clearTokens();
     S.me = null;
+    clearInterval(S.bellTimer); closeBell(); S.bell = null;
     runLeave();
     closeAllLayers();
     if (MOCK) { try { sessionStorage.setItem('lb-admin-mock-out', '1'); } catch (e) { /* ignore */ } }
@@ -835,7 +840,7 @@
       var plot = svg.parentNode, sc = plot.clientWidth / W;
       showTip(wrap, plot, X(i) * sc, Y(Math.max.apply(null, o.series.map(function (s) { return s.values[i] || 0; }))) * sc,
         [h('b', null, o.tipLabel ? o.tipLabel(o.labels[i]) : fmtDay(o.labels[i] + (String(o.labels[i]).length === 10 ? 'T00:00:00' : ''))),
-          o.series.map(function (s) { return h('span', { class: 'tr' }, h('i', { class: 'sw s-' + s.cls }), s.name, h('em', null, (o.tipFmt || num)(s.values[i] || 0))); })]);
+          o.series.map(function (s) { return h('span', { class: 'tr' }, h('i', { class: 'sw s-' + s.cls }), s.name, h('em', null, (o.tipFmt || num)(s.values[i] || 0))); }), o.tipExtra ? o.tipExtra(i) : null]);
     }
     function hide() { guide.setAttribute('visibility', 'hidden'); dots.forEach(function (d) { d.setAttribute('visibility', 'hidden'); }); wrap.tip.hidden = true; }
     hit.addEventListener('pointermove', function (e) {
@@ -863,7 +868,7 @@
       svg.appendChild(sv('text', { class: 'yt', x: L - 8, y: Y(g) + 4 }, compact(g)));
     }
     var bw = pw / n, gap = Math.min(4, bw * 0.25);
-    var wrap = chartWrap(svg, o.legendName ? legendEl([{ name: o.legendName, cls: o.cls }]) : null);
+    var wrap = chartWrap(svg, o.legendName && !o.noLegend ? legendEl([{ name: o.legendName, cls: o.cls }]) : null);
     var ticks = Math.min(n, 7);
     for (var t = 0; t < ticks; t++) {
       var ti = ticks === 1 ? 0 : Math.round(t * (n - 1) / (ticks - 1));
@@ -876,7 +881,7 @@
       gEl.appendChild(sv('rect', { class: 'bar s-' + (o.cls || 'lb'), x: x, y: y, width: Math.max(1, bw - gap), height: Math.max(0, T + ph - y), rx: Math.min(3, bw / 4) }));
       function show() {
         var plot = svg.parentNode, sc = plot.clientWidth / W;
-        showTip(wrap, plot, (x + bw / 2) * sc, y * sc, [h('b', null, o.tipLabel ? o.tipLabel(o.labels[i]) : fmtDay(o.labels[i] + 'T00:00:00')), h('span', { class: 'tr' }, h('i', { class: 'sw s-' + (o.cls || 'lb') }), o.legendName || 'Value', h('em', null, num(v)))]);
+        showTip(wrap, plot, (x + bw / 2) * sc, y * sc, [h('b', null, o.tipLabel ? o.tipLabel(o.labels[i]) : fmtDay(o.labels[i] + 'T00:00:00')), h('span', { class: 'tr' }, h('i', { class: 'sw s-' + (o.cls || 'lb') }), o.legendName || o.name || 'Value', h('em', null, num(v)))]);
       }
       gEl.addEventListener('pointerenter', show);
       gEl.addEventListener('focus', show);
@@ -947,6 +952,53 @@
     });
     return wrap;
   }
+  /* stacked columns: o.labels, o.pos [{name, cls, values}] stack up from 0, o.neg {name, cls, values} stacks down */
+  function stackChart(o) { return responsive(stackChart0, o); }
+  function stackChart0(o, cw) {
+    var W = Math.max(260, cw || 600), H = o.height || 230, L = 44, R = 12, T = 12, B = 28;
+    var n = o.labels.length, pw = W - L - R, ph = H - T - B;
+    var posSum = o.labels.map(function (_, i) { return o.pos.reduce(function (s, x) { return s + (x.values[i] || 0); }, 0); });
+    var negMax = o.neg ? Math.max.apply(null, o.neg.values.concat([0])) : 0;
+    var nm = niceMax(Math.max.apply(null, posSum.concat([1]))), top = nm[0], step = nm[1];
+    var bot = negMax ? Math.ceil(negMax / step - 1e-9) * step : 0, span = top + bot;
+    function Y(v) { return T + (top - v) / span * ph; }
+    var svg = sv('svg', { class: 'lba-svg', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': o.label || 'Stacked column chart' });
+    for (var g = -bot; g <= top + 1e-9; g += step) {
+      svg.appendChild(sv('line', { class: Math.abs(g) < 1e-9 ? 'g zero' : 'g', x1: L, x2: W - R, y1: Y(g), y2: Y(g) }));
+      svg.appendChild(sv('text', { class: 'yt', x: L - 8, y: Y(g) + 4 }, g < 0 ? '-' + compact(-g) : compact(g)));
+    }
+    var all = o.pos.concat(o.neg ? [o.neg] : []);
+    var wrap = chartWrap(svg, legendEl(all));
+    var bw = pw / n, gap = Math.max(2, Math.min(14, bw * 0.32)), barW = Math.max(2, bw - gap);
+    var every = Math.max(1, Math.ceil(n / (W < 500 ? 4 : 7)));
+    for (var ti = (n - 1) % every; ti < n; ti += every) {
+      svg.appendChild(sv('text', { class: 'xt', x: L + ti * bw + bw / 2, y: H - 8 }, o.xfmt ? o.xfmt(o.labels[ti]) : shortDay(o.labels[ti])));
+    }
+    o.labels.forEach(function (lab, i) {
+      var x = L + i * bw + gap / 2, gEl = sv('g', { class: 'col', tabindex: 0 });
+      gEl.appendChild(sv('rect', { class: 'colbg', x: L + i * bw, y: T, width: bw, height: ph }));
+      var acc = 0;
+      o.pos.forEach(function (s) {
+        var v = s.values[i] || 0; if (v <= 0) return;
+        var y1 = Y(acc + v), y0 = Y(acc) - (acc ? 2 : 0);
+        gEl.appendChild(sv('rect', { class: 'bar s-' + s.cls, x: x, y: y1, width: barW, height: Math.max(1, y0 - y1), rx: 2 }));
+        acc += v;
+      });
+      if (o.neg && o.neg.values[i] > 0) {
+        var yz = Y(0) + 2, yn = Y(-o.neg.values[i]);
+        gEl.appendChild(sv('rect', { class: 'bar s-' + o.neg.cls, x: x, y: yz, width: barW, height: Math.max(1, yn - yz), rx: 2 }));
+      }
+      function show() {
+        var plot = svg.parentNode, sc = plot.clientWidth / W;
+        showTip(wrap, plot, (x + barW / 2) * sc, Y(posSum[i]) * sc, [h('b', null, o.tipLabel ? o.tipLabel(lab) : 'Week of ' + fmtDay(String(lab).length === 10 ? lab + 'T00:00:00' : lab)),
+          all.map(function (s) { var v = s.values[i] || 0; return h('span', { class: 'tr' }, h('i', { class: 'sw s-' + s.cls }), s.name, h('em', null, (s === o.neg && v ? '-' : '') + num(v))); })]);
+      }
+      gEl.addEventListener('pointerenter', show); gEl.addEventListener('focus', show);
+      gEl.addEventListener('pointerleave', function () { wrap.tip.hidden = true; }); gEl.addEventListener('blur', function () { wrap.tip.hidden = true; });
+      svg.appendChild(gEl);
+    });
+    return wrap;
+  }
 
   // ---------- auth screens ----------
   function authShell(title, sub) {
@@ -1001,18 +1053,113 @@
       e.preventDefault();
       if (!/^\d{6}$/.test(inp.value)) { msgBox(m, 'The code has 6 digits.'); inp.focus(); return; }
       busy(go, api('POST', '/auth/mfa', { mfa_token: token, code: inp.value }, { noAuth: true }), null, true).then(function (d) {
-        if (!d || !d.access) throw apiError(500, 'No session in the answer.');
-        setTokens(d.access, d.refresh);
-        try { sessionStorage.removeItem('lb-admin-mock-out'); } catch (er) { /* ignore */ }
-        startSession(d.admin || { email: email, role: 'viewer' });
-        if (location.hash === '#setup' || location.hash === '#login') location.hash = '#dashboard';
+        finishLogin(d, email);
       }).catch(function (er) { inp.value = ''; inp.focus(); msgBox(m, er.status === 401 ? 'The code is wrong or expired. Try the next code.' : er.status === 503 ? STATUS_TEXT[503] : er.message); });
     });
+    if (!setupInfo) target.appendChild(altSignIn(token, email, m, form));
     setTimeout(function () { inp.focus(); }, 30);
+  }
+  function finishLogin(d, email) {
+    if (!d || !d.access) throw apiError(500, 'No session in the answer.');
+    setTokens(d.access, d.refresh);
+    try { sessionStorage.removeItem('lb-admin-mock-out'); } catch (er) { /* ignore */ }
+    startSession(d.admin || { email: email, role: 'viewer' });
+    if (location.hash === '#setup' || location.hash === '#login') location.hash = '#dashboard';
+  }
+  // other ways past the code step: a one time recovery code, or a passkey
+  function altSignIn(token, email, m, codeForm) {
+    var recForm = null;
+    var recB = h('button', { type: 'button', class: 'lba-textbtn' }, icon('key', 14), h('span', null, 'Use a recovery code'));
+    var pkB = btn('Use a passkey', { icon: 'lock', small: true });
+    recB.addEventListener('click', function () {
+      if (recForm) { recForm.querySelector('input').focus(); return; }
+      var inp = h('input', { class: 'lba-input lba-reccode', type: 'text', autocomplete: 'off', spellcheck: false, maxLength: 14, placeholder: 'xxxx-xxxx-xx', 'aria-label': 'Recovery code' });
+      var go = btn('Sign in with recovery code', { kind: 'primary', submit: true });
+      recForm = h('form', { novalidate: true, class: 'lba-mfa' }, h('label', { class: 'lba-field' }, h('span', { class: 'lba-flabel' }, 'Recovery code'), inp,
+        h('span', { class: 'lba-hint' }, 'One of the 10 codes you saved. Each code works once.')), h('div', { class: 'lba-arow' }, btn('Use the app code', { onClick: function () { recForm.remove(); recForm = null; codeForm.hidden = false; codeForm.querySelector('input').focus(); } }), go));
+      codeForm.hidden = true;
+      codeForm.parentNode.insertBefore(recForm, codeForm.nextSibling);
+      recForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = inp.value.trim().toLowerCase().replace(/\s+/g, '');
+        if (/^[a-z2-7]{10}$/.test(v)) v = v.slice(0, 4) + '-' + v.slice(4, 8) + '-' + v.slice(8);
+        if (!/^[a-z2-7]{4}-[a-z2-7]{4}-[a-z2-7]{2}$/.test(v)) { msgBox(m, 'A recovery code looks like abcd-efgh-23.'); inp.focus(); return; }
+        msgBox(m, '');
+        busy(go, api('POST', '/auth/mfa', { mfa_token: token, recovery_code: v }, { noAuth: true }), null, true).then(function (d) { finishLogin(d, email); })
+          .catch(function (er) { inp.select(); msgBox(m, er.status === 401 ? 'This recovery code is wrong or was used before.' : er.message); });
+      });
+      inp.focus();
+    });
+    pkB.addEventListener('click', function () {
+      msgBox(m, '');
+      busy(pkB, api('POST', '/auth/passkey/options', { mfa_token: token }, { noAuth: true }).then(passkeyGet).then(function (resp) {
+        return api('POST', '/auth/passkey', { mfa_token: token, response: resp }, { noAuth: true });
+      }), null, true).then(function (d) { finishLogin(d, email); })
+        .catch(function (er) { msgBox(m, er.status === 401 ? 'The passkey was not accepted. Use your code instead.' : er.status === 404 ? 'No passkey is set up for this account.' : er.message); });
+    });
+    return h('div', { class: 'lba-altauth' }, h('span', { class: 'lba-faint lba-small' }, 'No phone with you?'), recB, pkB);
+  }
+
+  // ---------- passkeys (WebAuthn, JSON in @simplewebauthn format) ----------
+  function b64uToBuf(s) {
+    s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+    var bin = atob(s), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u.buffer;
+  }
+  function bufToB64u(b) {
+    var u = new Uint8Array(b), s = '';
+    for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function credList(list) { return (list || []).map(function (c) { return Object.assign({}, c, { id: b64uToBuf(c.id) }); }); }
+  function creationOpts(j) {
+    var P = window.PublicKeyCredential;
+    if (P && P.parseCreationOptionsFromJSON) { try { return P.parseCreationOptionsFromJSON(j); } catch (e) { /* manual below */ } }
+    return Object.assign({}, j, { challenge: b64uToBuf(j.challenge), user: Object.assign({}, j.user, { id: b64uToBuf(j.user.id) }), excludeCredentials: credList(j.excludeCredentials) });
+  }
+  function requestOpts(j) {
+    var P = window.PublicKeyCredential;
+    if (P && P.parseRequestOptionsFromJSON) { try { return P.parseRequestOptionsFromJSON(j); } catch (e) { /* manual below */ } }
+    return Object.assign({}, j, { challenge: b64uToBuf(j.challenge), allowCredentials: credList(j.allowCredentials) });
+  }
+  function credJSON(c) {
+    if (typeof c.toJSON === 'function') { try { return c.toJSON(); } catch (e) { /* manual below */ } }
+    var r = c.response, out = { id: c.id, rawId: bufToB64u(c.rawId), type: c.type, clientExtensionResults: c.getClientExtensionResults ? c.getClientExtensionResults() : {}, response: { clientDataJSON: bufToB64u(r.clientDataJSON) } };
+    if (c.authenticatorAttachment) out.authenticatorAttachment = c.authenticatorAttachment;
+    if (r.attestationObject) { out.response.attestationObject = bufToB64u(r.attestationObject); if (r.getTransports) out.response.transports = r.getTransports(); }
+    if (r.authenticatorData) {
+      out.response.authenticatorData = bufToB64u(r.authenticatorData); out.response.signature = bufToB64u(r.signature);
+      if (r.userHandle) out.response.userHandle = bufToB64u(r.userHandle);
+    }
+    return out;
+  }
+  function waError(e) {
+    var n = e && e.name;
+    if (n === 'NotAllowedError') return apiError(0, 'The passkey prompt was closed or timed out.');
+    if (n === 'InvalidStateError') return apiError(0, 'This passkey is already registered.');
+    if (n === 'SecurityError') return apiError(0, 'Passkeys only work on lightbrowser.net or localhost over a secure connection.');
+    return e && e.status != null ? e : apiError(0, e && e.message ? e.message : 'The passkey did not work.');
+  }
+  function waReady() {
+    if (!window.PublicKeyCredential || !navigator.credentials) return Promise.reject(apiError(0, 'This browser does not support passkeys.'));
+    return Promise.resolve();
+  }
+  function passkeyCreate(d) {
+    if (MOCK) return Promise.resolve({ id: 'mock-' + Date.now().toString(36), rawId: 'bW9jaw', type: 'public-key', response: { clientDataJSON: 'e30', attestationObject: 'bW9jaw', transports: ['internal'] }, clientExtensionResults: {} });
+    return waReady().then(function () { return navigator.credentials.create({ publicKey: creationOpts(d && d.options ? d.options : d) }); })
+      .then(function (c) { if (!c) throw apiError(0, 'No passkey was created.'); return credJSON(c); }, function (e) { throw waError(e); });
+  }
+  function passkeyGet(d) {
+    if (MOCK) return Promise.resolve({ id: 'mock-key', rawId: 'bW9jaw', type: 'public-key', response: { clientDataJSON: 'e30', authenticatorData: 'bW9jaw', signature: 'bW9jaw' }, clientExtensionResults: {} });
+    return waReady().then(function () { return navigator.credentials.get({ publicKey: requestOpts(d && d.options ? d.options : d) }); })
+      .then(function (c) { if (!c) throw apiError(0, 'No passkey was chosen.'); return credJSON(c); }, function (e) { throw waError(e); });
   }
   // ---------- shell and routing ----------
   var SECTIONS = [
     { group: 'Overview', id: 'dashboard', label: 'Dashboard', icon: 'grid', render: secDashboard },
+    { group: 'Overview', id: 'analytics', label: 'Analytics', icon: 'chart', render: secAnalytics },
+    { group: 'Overview', id: 'alerts', label: 'Alerts', icon: 'bell', render: secAlerts },
     { group: 'People', id: 'users', label: 'Users', icon: 'users', render: secUsers },
     { group: 'People', id: 'security', label: 'Security', icon: 'shield', render: secSecurity },
     { group: 'People', id: 'audit', label: 'Audit log', icon: 'list', render: secAudit },
@@ -1024,13 +1171,17 @@
     { group: 'Sites', id: 'newtab', label: 'Recommendations / New tab', icon: 'star', render: secNewtab },
     { group: 'Browser', id: 'filters', label: 'Filters', icon: 'filter', render: secFilters },
     { group: 'Browser', id: 'releases', label: 'Releases & updates', icon: 'box', render: secReleases },
+    { group: 'Browser', id: 'crashes', label: 'Crashes', icon: 'zap', render: secCrashes },
+    { group: 'Browser', id: 'flags', label: 'Feature flags', icon: 'flag', render: secFlags },
     { group: 'Browser', id: 'announcements', label: 'Announcements', icon: 'mega', render: secAnnouncements },
     { group: 'Browser', id: 'email', label: 'Email', icon: 'mail', render: secEmail, min: 'admin' },
     { group: 'Browser', id: 'ai', label: 'AI & MCP', icon: 'spark', render: secAi },
     { group: 'Support', id: 'feedback', label: 'Feedback', icon: 'chat', render: secFeedback },
     { group: 'Support', id: 'content', label: 'Website content', icon: 'file', render: secContent },
     { group: 'System', id: 'server', label: 'Server', icon: 'server', render: secServer },
-    { group: 'System', id: 'admins', label: 'Admins', icon: 'key', render: secAdmins, min: 'owner' }
+    { group: 'System', id: 'backups', label: 'Backups', icon: 'db', render: secBackups, min: 'owner' },
+    { group: 'System', id: 'admins', label: 'Admins', icon: 'key', render: secAdmins, min: 'owner' },
+    { group: 'System', id: 'account', label: 'My account', icon: 'user', render: secAccount }
   ];
   function runLeave() { var l = S.leave; S.leave = []; l.forEach(function (f) { try { f(); } catch (e) { /* ignore */ } }); }
   function onLeave(fn) { S.leave.push(fn); }
@@ -1064,11 +1215,17 @@
     scrim.addEventListener('click', function () { setMenu(false); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     var theme = btn('', { icon: 'sun', small: true, aria: 'Switch light or dark theme', title: 'Theme', onClick: toggleTheme });
-    var bar = h('header', { class: 'lba-bar' }, menu, h('h1', { id: 'lba-title' }, ''), h('span', { class: 'lba-grow' }),
+    var cmd = h('button', { type: 'button', class: 'lba-cmdbtn', 'aria-label': 'Open command palette', 'aria-keyshortcuts': 'Control+K', title: 'Search sections, actions and users' },
+      icon('search', 15), h('span', null, 'Search'), h('kbd', null, 'Ctrl K'));
+    cmd.addEventListener('click', openPalette);
+    var bar = h('header', { class: 'lba-bar' }, menu, h('h1', { id: 'lba-title' }, ''), h('span', { class: 'lba-grow' }), cmd,
       MOCK ? h('span', { class: 'lba-pill warn', title: 'Data comes from mock.js' }, 'Demo data') : null,
-      h('span', { class: 'lba-barrole' }, roleBadge(S.me.role)), theme);
+      h('span', { class: 'lba-barrole' }, roleBadge(S.me.role)), bellButton(), theme);
     var main = h('main', { class: 'lba-main', id: 'lba-main', tabindex: -1 }, bar, h('div', { class: 'lba-content', id: 'lba-content' }));
     app.appendChild(h('div', { class: 'lba-shell' }, side, scrim, main));
+    clearInterval(S.bellTimer);
+    S.bellTimer = setInterval(refreshBell, 60000);
+    refreshBell();
   }
   function toggleTheme() {
     var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -1081,6 +1238,7 @@
     var sec = SECTIONS.filter(function (s) { return s.id === parts[0]; })[0] || SECTIONS[0];
     runLeave();
     closeAllLayers();
+    closeBell();
     S.section = sec.id;
     Array.prototype.forEach.call(document.querySelectorAll('.lba-nav a'), function (a) { if (a.dataset.id === sec.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $('#lba-title').textContent = sec.label;
@@ -1091,6 +1249,8 @@
       return;
     }
     try { sec.render(content, parts[1] || ''); } catch (e) { content.appendChild(errorState(e)); if (window.console) console.error(e); }
+    var after = S.after; S.after = null;
+    if (after) setTimeout(after, 0);
     var main = $('#lba-main'); if (main) main.scrollTop = 0;
     window.scrollTo(0, 0);
   }
@@ -1106,6 +1266,7 @@
   function secDashboard(root) {
     var range = '30d';
     var body = h('div', { class: 'lba-stack' });
+    root.appendChild(weeklyCard());
     root.appendChild(toolbar(rangePicker(range, function (r) { range = r; reload(); }), h('span', { class: 'lba-grow' }),
       h('span', { class: 'lba-faint lba-small' }, 'Export'), exportBtns('users_daily', function () { return range; })));
     root.appendChild(body);
@@ -1159,6 +1320,8 @@
   function secUsers(root) {
     var t = dataTable({
       server: true, placeholder: 'Search by email or id', sort: ['created', 'desc'], caption: 'Users',
+      actions: can('admin') ? h('span', { class: 'lba-btnrow' }, csvBtn('users', { title: 'Download users as CSV, without emails' }),
+        can('owner') ? csvBtn('users', { label: 'CSV with emails', params: function () { return { email: 1 }; }, title: 'Owner only. The download is audited.' }) : null) : null,
       columns: [
         { key: 'email', label: 'Email', render: function (r) { return h('span', { class: 'lba-strong' }, r.email); } },
         { key: 'created_at', label: 'Created', sort: 'created', date: true, render: function (r) { return dateCell(r.created_at); } },
@@ -1342,7 +1505,7 @@
   // ---------- Audit ----------
   function secAudit(root) {
     var t = dataTable({
-      placeholder: 'Search the latest 1,000 entries', caption: 'Audit log', pageSize: 50, sort: ['at', 'desc'],
+      placeholder: 'Search the latest 1,000 entries', caption: 'Audit log', pageSize: 50, sort: ['at', 'desc'], actions: can('admin') ? csvBtn('audit') : null,
       columns: [
         { key: 'at', label: 'Time', sort: true, date: true, render: function (r) { return dateCell(r.at); } },
         { key: 'admin_email', label: 'Admin', sort: true },
@@ -2015,13 +2178,15 @@
         { key: 'x', label: '', render: function (r) {
           var cmp = btn('Compare', { small: true });
           cmp.addEventListener('click', function () { compareVersion(r.version, cur, cmp); });
+          var vw = btn('View', { small: true });
+          vw.addEventListener('click', function () { viewVersion(r.version, vw); });
           var rb = w && r.version !== cur ? btn('Roll back', { small: true, kind: 'danger-ghost' }) : null;
           if (rb) rb.addEventListener('click', function () {
             confirmDlg({ title: 'Roll back to version ' + r.version + '?', text: 'This saves the text of version ' + r.version + ' as a new version. Browsers get it at the next update.', ok: 'Roll back', danger: true }).then(function (y) {
               if (y) busy(rb, api('POST', '/filters/rollback', { version: r.version }), 'Rolled back to version ' + r.version).then(function () { t.reload(); }).catch(function () {});
             });
           });
-          return h('span', { class: 'lba-btnrow' }, r.version !== cur ? cmp : null, rb);
+          return h('span', { class: 'lba-btnrow' }, vw, r.version !== cur ? cmp : null, rb);
         } }
       ],
       load: function () { return api('GET', '/filters').then(function (d) { cur = d.version; return d.history || []; }); }
@@ -2030,7 +2195,7 @@
     p.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
   function compareVersion(v, cur, b) {
-    busy(b, Promise.all([api('GET', '/filters' + qs({ version: v })), api('GET', '/filters')])).then(function (r) {
+    busy(b, Promise.all([getFilterVersion(v), api('GET', '/filters')])).then(function (r) {
       var dv = diffView(diffLines(String(r[0].text || ''), String(r[1].text || '')));
       var m = modal('Version ' + v + ' against version ' + cur, { sub: '+' + dv.add + ' lines, -' + dv.del + ' lines', wide: true });
       m.body.appendChild(dv.el);
@@ -2051,6 +2216,10 @@
           return selectEl([['new', 'New'], ['in_progress', 'In progress'], ['done', 'Done']], r.status, { small: true, label: 'Status for ' + r.host, onChange: function (v) {
             api('PATCH', '/filter-reports/' + enc(r.id), { status: v }).then(function () { r.status = v; toast('Status saved'); }, errToast);
           } });
+        } },
+        { key: 'x', label: '', render: function (r) {
+          if (!can('admin') || r.status === 'done') return null;
+          return btn('Add exception', { small: true, icon: 'plus', title: 'Stop blocking on this site', onClick: function () { addException(r, t); } });
         } }
       ],
       onRow: w ? function (r) {
@@ -2065,6 +2234,7 @@
   // ---------- Releases ----------
   function secReleases(root, sub) {
     root.appendChild(tabs([
+      { id: 'health', label: 'Adoption', render: releaseHealth },
       { id: 'list', label: 'Releases', render: releasesList },
       { id: 'policy', label: 'Update policy', render: updatePolicy }
     ], sub, setSub));
@@ -2149,6 +2319,7 @@
   function secAnnouncements(root) {
     var w = can('admin');
     var addB = w ? btn('New announcement', { kind: 'primary', icon: 'plus' }) : null;
+    if (addB) addB.dataset.act = 'new-announcement';
     var t = dataTable({
       placeholder: 'Search announcements', sort: ['starts_at', 'desc'], caption: 'Announcements', actions: addB,
       columns: [
@@ -2406,7 +2577,7 @@
   function feedbackInbox(p) {
     var status = 'new';
     var t = dataTable({
-      placeholder: 'Search feedback', sort: ['at', 'desc'], caption: 'Feedback',
+      placeholder: 'Search feedback', sort: ['at', 'desc'], caption: 'Feedback', actions: csvBtn('feedback'),
       toolbar: seg([['new', 'New'], ['in_progress', 'In progress'], ['done', 'Done'], ['', 'All']], status, function (v) { status = v; t.resetPage(); t.refresh(); }, 'Status'),
       filter: function (r) { return !status || r.status === status; },
       columns: [
@@ -2671,12 +2842,765 @@
     root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
 
+  // ---------- shared helpers for round 2 ----------
+  function ratio(x) { x = Number(x) || 0; return x > 1 ? x / 100 : x; }
+  function fromPct(x) { return (Number(x) || 0) / 100; }   // backend *_pct fields are 0 to 100
+  function deltaEl(p, upIsBad) {
+    if (p == null || isNaN(p)) return h('span', { class: 'lba-faint' }, 'no earlier data');
+    p = Number(p);
+    var up = p >= 0, good = upIsBad ? !up : up;
+    return h('span', { class: good ? 'lba-up' : 'lba-down' }, (up ? '+' : '') + (Math.round(p * 10) / 10) + '%');
+  }
+  function bytes(n) {
+    n = Number(n) || 0;
+    if (n >= 1073741824) return (n / 1073741824).toFixed(2) + ' GB';
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + ' MB';
+    if (n >= 1024) return Math.round(n / 1024) + ' KB';
+    return n + ' B';
+  }
+  function cmpVer(a, b) {
+    function p(v) { var m = String(v).match(/^(\d+)\.(\d+)(?:\.(\d+))?(.*)$/); return m ? [+m[1], +m[2], +(m[3] || 0), m[4] || ''] : [-1, 0, 0, String(v)]; }
+    var x = p(a), y = p(b);
+    for (var i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i];
+    if (x[3] === y[3]) return 0;
+    if (!x[3]) return 1;
+    if (!y[3]) return -1;
+    return x[3] < y[3] ? -1 : 1;
+  }
+  function rangeSeg(opts, value, onChange) { return seg(opts.map(function (d) { return [d, d + ' days']; }), value, onChange, 'Time range'); }
+  // GET /analytics/export.csv with the auth header, saved as a file
+  function downloadCsv(kind, extra) {
+    var params = Object.assign({ kind: kind }, extra || {});
+    var path = '/analytics/export.csv' + qs(params);
+    var name = 'lightbrowser-' + kind + (params.days ? '-' + params.days + 'd' : '') + (params.email ? '-with-emails' : '') + '-' + fmtDay(new Date()) + '.csv';
+    if (MOCK) return api('GET', path).then(function (d) { saveFile(name, d.body, 'text/csv'); });
+    return api('GET', path, undefined, { raw: true, timeout: 120000 }).then(function (r) { return r.blob(); }).then(function (b) { saveFile(name, b); });
+  }
+  function csvBtn(kind, opt) {
+    opt = opt || {};
+    var b = btn(opt.label || 'CSV', { icon: 'down', small: true, title: opt.title || 'Download as CSV' });
+    b.addEventListener('click', function () { busy(b, downloadCsv(kind, opt.params ? opt.params() : null), 'CSV downloaded').catch(function () { /* toasted */ }); });
+    return b;
+  }
+  function codeField() {
+    return { name: 'code', label: 'Current code from your authenticator app', required: true, mono: true, inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6, placeholder: '000000', pattern: /^\d{6}$/, patternMsg: 'The code has 6 digits.' };
+  }
+  // navigation with an optional follow up once the section has rendered
+  function goTo(hash, after) {
+    S.after = after || null;
+    if (location.hash === hash) route(); else location.hash = hash;
+  }
+  // click a button marked data-act once it exists (sections load async)
+  function clickAct(name) {
+    return function () {
+      var tries = 0;
+      (function look() {
+        var el = document.querySelector('[data-act="' + name + '"]');
+        if (el && !el.disabled) { el.click(); return; }
+        if (++tries < 30) setTimeout(look, 100);
+      })();
+    };
+  }
+
+  // ---------- Dashboard: this week ----------
+  function weeklyCard() {
+    var c = card('This week', { sub: 'Last 7 days compared with the 7 days before', actions: h('a', { href: '#analytics', class: 'lba-link' }, 'Open analytics') });
+    loadBlock(c.body, function () { return api('GET', '/analytics/weekly'); }, function (w) {
+      w = w || {};
+      var o = w.open_reports || {}, open = (o.vuln || 0) + (o.filter || 0) + (o.feedback || 0);
+      if (w.week_start) c.querySelector('.lba-csub').textContent = 'Since ' + shortDay(w.week_start) + ', compared with the 7 days before';
+      var kp = h('div', { class: 'lba-kpis lba-kmini' },
+        kpi('Signups', num(w.signups), deltaEl(w.signups_delta_pct)),
+        kpi('Active 7 days', num(w.active_7d), deltaEl(w.active_delta_pct)),
+        kpi('Crash reports', num(w.crashes), deltaEl(w.crashes_delta_pct, true)),
+        kpi('Open reports', num(open), num(o.vuln) + ' security, ' + num(o.filter) + ' broken site, ' + num(o.feedback) + ' feedback'),
+        kpi('Unread alerts', num(w.alerts_unread), w.alerts_unread ? h('a', { href: '#alerts', class: 'lba-link' }, 'Review') : 'All clear'));
+      var gained = w.top_sites_gained || [];
+      var side = h('div', { class: 'lba-wkside' }, h('h4', { class: 'lba-h4' }, 'Sites gaining most'),
+        gained.length ? h('ol', { class: 'lba-mini' }, gained.slice(0, 5).map(function (s) {
+          return h('li', null, h('span', { class: 'lba-host' }, h('b', null, s.host)), h('span', { class: 'lba-up' }, '+' + num(s.delta)));
+        })) : emptyState('No change worth showing.'));
+      c.body.appendChild(h('div', { class: 'lba-weekly' }, kp, side));
+    }, 3);
+    return c;
+  }
+
+  // ---------- Analytics ----------
+  function secAnalytics(root) {
+    var days = 90;
+    var body = h('div', { class: 'lba-stack' });
+    root.appendChild(toolbar(rangeSeg([30, 90, 180], days, function (v) { days = v; reload(); }), h('span', { class: 'lba-grow' }),
+      h('span', { class: 'lba-faint lba-small' }, 'Aggregates only. Groups under 5 users fold into Other.'),
+      csvBtn('analytics', { params: function () { return { days: days }; }, title: 'Download the daily series as CSV' })));
+    root.appendChild(body);
+    var reload = function () { loadBlock(body, function () { return api('GET', '/analytics/users' + qs({ days: days })); }, function (d) { renderAnalytics(body, d || {}); }, 8, 'cards'); };
+    reload();
+  }
+  function renderAnalytics(body, d) {
+    var t = d.totals || {}, series = d.series || [];
+    var newDelta = t.new_prev_7d ? (t.new_7d - t.new_prev_7d) / t.new_prev_7d * 100 : null;
+    body.appendChild(h('div', { class: 'lba-kpis' },
+      kpi('Users', num(t.users), 'all accounts'),
+      kpi('Active today', num(t.active_1d), 'DAU'),
+      kpi('Active 7 days', num(t.active_7d), 'WAU'),
+      kpi('Active 30 days', num(t.active_30d), t.users ? 'MAU, ' + pct(t.active_30d / t.users) + ' of all' : 'MAU'),
+      kpi('Stickiness', pct(ratio(t.stickiness)), 'DAU divided by MAU'),
+      kpi('New in 7 days', num(t.new_7d), [deltaEl(newDelta), ' vs ' + num(t.new_prev_7d)])));
+
+    var c1 = card('Active users and signups', { sub: 'Accounts that synced: each day, in the last 7 days and in the last 30 days' });
+    if (series.length) {
+      var labels = series.map(function (x) { return x.day; });
+      c1.body.appendChild(lineChart({
+        labels: labels, height: 270, label: 'Daily, weekly and monthly active users',
+        series: [
+          { name: 'DAU', cls: 'lb', values: series.map(function (x) { return x.dau || 0; }) },
+          { name: 'WAU', cls: 'a', values: series.map(function (x) { return x.wau || 0; }) },
+          { name: 'MAU', cls: 'b', values: series.map(function (x) { return x.mau || 0; }) }],
+        tipExtra: function (i) { return h('span', { class: 'tr' }, h('i', { class: 'sw s-ink' }), 'Signups', h('em', null, num(series[i].signups || 0))); }
+      }));
+      c1.body.appendChild(h('h4', { class: 'lba-h4' }, 'Signups per day'));
+      c1.body.appendChild(columnChart({ labels: labels, values: series.map(function (x) { return x.signups || 0; }), cls: 'ink', name: 'Signups', height: 130, label: 'Signups per day' }));
+    } else c1.body.appendChild(emptyState('No days in this range.'));
+    body.appendChild(c1);
+
+    var lc = d.lifecycle || [];
+    var c2 = card('Lifecycle', { sub: 'Active accounts per week by type. Dormant accounts were active the week before but not this week.' });
+    c2.body.appendChild(lc.length ? stackChart({
+      labels: lc.map(function (x) { return x.week; }), label: 'Weekly lifecycle of active accounts',
+      pos: [{ name: 'New', cls: 'lb', values: lc.map(function (x) { return x.new || 0; }) },
+        { name: 'Returning', cls: 'a', values: lc.map(function (x) { return x.returning || 0; }) },
+        { name: 'Resurrected', cls: 'b', values: lc.map(function (x) { return x.resurrected || 0; }) }],
+      neg: { name: 'Dormant', cls: 'ink', values: lc.map(function (x) { return x.dormant || 0; }) }
+    }) : emptyState('Not enough weeks yet.'));
+    var eng = d.engagement || [];
+    var c3 = card('Engagement', { sub: 'Accounts by number of active days in the last 30 days' });
+    c3.body.appendChild(eng.length ? columnChart({
+      labels: eng.map(function (x) { return x.bucket; }), values: eng.map(function (x) { return x.users || 0; }), cls: 'lb', name: 'Accounts', height: 230, label: 'Accounts by active days',
+      xfmt: function (l) { return /day/.test(l) ? '1 day' : l + ' days'; }, tipLabel: function (l) { return (/day/.test(l) ? '1 day' : l + ' days') + ' active'; }
+    }) : emptyState());
+    body.appendChild(grid('two', c2, c3));
+
+    var c4 = card('Retention by signup week', { sub: 'Share of each weekly signup cohort that synced again in week 0, 1, 2 and later', cls: 'flush' });
+    c4.body.appendChild((d.cohorts || []).length ? cohortTable(d.cohorts) : emptyState('Not enough signups yet.'));
+    body.appendChild(c4);
+
+    var act = d.activation || {}, ch = d.churn || {};
+    var c5 = card('Activation and churn');
+    c5.body.appendChild(h('div', { class: 'lba-kpis lba-kmini' },
+      kpi('Activation', pct(fromPct(act.pct)), num(act.synced_day1) + ' of ' + num(act.signed_up_30d) + ' synced by day 2'),
+      kpi('Churn', pct(fromPct(ch.pct)), num(ch.active_prev_30d_now_inactive) + ' went quiet')));
+    c5.body.appendChild(h('dl', { class: 'lba-dl lba-dlsm' },
+      dlRow('Activation', 'Signups in the last 30 days that synced on the signup day or the day after.'),
+      dlRow('Churn', 'Accounts active in the 30 days before that had no activity in the last 30 days.')));
+    var c6 = card('Devices per account', { sub: 'Active sessions per account' });
+    c6.body.appendChild(barChart({ items: (d.devices_per_user || []).map(function (x) { return { label: x.devices + (x.devices === '1' ? ' device' : ' devices'), value: x.users }; }), cls: 'lb', label: 'Accounts by device count', unit: 'Accounts' }));
+    var c7 = card('Platforms', { sub: 'Accounts by operating system' });
+    c7.body.appendChild(barChart({ items: (d.platforms || []).map(function (x) { return { label: x.platform, value: x.users }; }), cls: 'lb', label: 'Accounts by platform', unit: 'Accounts' }));
+    body.appendChild(grid('three', c5, c6, c7));
+    var c8 = card('Versions', { sub: 'Accounts by browser version' });
+    c8.body.appendChild(barChart({ items: (d.versions || []).map(function (x) { return { label: x.version, value: x.users }; }), cls: 'lb', label: 'Accounts by version', unit: 'Accounts', labelW: 110 }));
+    var c9 = card('Signup countries', { sub: 'Signups in the last 90 days. Counted at signup, never stored on the account.' });
+    c9.body.appendChild(barChart({ items: (d.countries || []).map(function (x) { var cc = String(x.cc || ''); return { label: cc.toLowerCase() === 'other' ? 'Other' : (countryName(cc.toUpperCase()) || cc), value: x.signups }; }), cls: 'lb', label: 'Signups by country', unit: 'Signups', labelW: 120, max: 12 }));
+    body.appendChild(grid('two', c8, c9));
+  }
+  // cohort retention as a heat table: one hue, darker means more retained
+  function cohortTable(cohorts) {
+    var maxW = 0;
+    cohorts.forEach(function (c) { maxW = Math.max(maxW, (c.retention || []).length); });
+    var head = [h('th', { scope: 'col' }, 'Signup week'), h('th', { class: 'num', scope: 'col' }, 'Signups')];
+    for (var k = 0; k < maxW; k++) head.push(h('th', { class: 'num', scope: 'col', title: 'Week ' + k + ' after signup' }, 'W' + k));
+    var rows = cohorts.map(function (c) {
+      var r = c.retention || [], scale = 100;
+      var tds = [h('th', { scope: 'row', class: 'lba-mono' }, shortDay(c.week)), h('td', { class: 'num' }, num(c.size))];
+      for (var j = 0; j < maxW; j++) {
+        var v = r[j];
+        if (v == null) { tds.push(h('td', { class: 'lba-hc none', 'aria-label': 'Not yet' })); continue; }
+        var p = v / scale, a = 0.07 + 0.93 * Math.min(1, p / 0.6);
+        var fill = h('i', { 'aria-hidden': 'true' });
+        fill.style.opacity = a.toFixed(2);
+        var td = h('td', { class: 'lba-hc' + (a > 0.7 ? ' on' : ''), tabindex: 0, title: 'Week of ' + shortDay(c.week) + ', week ' + j + ': ' + pct(p) + ' of ' + num(c.size) + ' signups' }, fill, h('span', null, pct(p, 0)));
+        tds.push(td);
+      }
+      return h('tr', null, tds);
+    });
+    return h('div', { class: 'lba-twrap' }, h('table', { class: 'lba-t compact lba-cohort' }, h('caption', { class: 'lba-sr' }, 'Weekly retention by signup cohort'), h('thead', null, h('tr', null, head)), h('tbody', null, rows)));
+  }
+
+  // ---------- Releases: adoption ----------
+  function releaseHealth(p) {
+    var days = 90, body = h('div', { class: 'lba-stack' });
+    p.appendChild(toolbar(rangeSeg([30, 90, 180], days, function (v) { days = v; reload(); }), h('span', { class: 'lba-grow' }), h('span', { class: 'lba-faint lba-small' }, 'Devices that synced, counted once per day')));
+    p.appendChild(body);
+    var reload = function () { loadBlock(body, function () { return api('GET', '/analytics/releases' + qs({ days: days })); }, function (d) { renderReleaseHealth(body, d || {}); }, 6, 'cards'); };
+    reload();
+  }
+  function renderReleaseHealth(body, d) {
+    var vers = d.versions || [], adop = d.adoption || [];
+    var dev7 = vers.reduce(function (s, x) { return s + (x.devices_7d || 0); }, 0);
+    var uniq = {};
+    vers.forEach(function (x) { uniq[x.version] = 1; });
+    body.appendChild(h('div', { class: 'lba-kpis' },
+      kpi('Latest version', d.latest || 'unknown', null, 'mono'),
+      kpi('On latest', pct(fromPct(d.on_latest_pct)), 'of devices active in 7 days'),
+      kpi('Devices 7 days', num(dev7)),
+      kpi('Versions in use', num(Object.keys(uniq).length))));
+    // pivot day x version, newest three versions get the categorical slots, the rest is Other
+    var dayIdx = {}, daysL = [], byVer = {};
+    adop.forEach(function (a) {
+      if (dayIdx[a.day] == null) { dayIdx[a.day] = daysL.length; daysL.push(a.day); }
+      byVer[a.version] = byVer[a.version] || {};
+      byVer[a.version][a.day] = (byVer[a.version][a.day] || 0) + (a.devices || 0);
+    });
+    daysL.sort();
+    var totals = daysL.map(function (dd) { return Object.keys(byVer).reduce(function (s, v) { return s + (byVer[v][dd] || 0); }, 0); });
+    // the three versions with the biggest share over the last 7 days get the slots, ordered newest first so colours stay put
+    var recent = {}, from = Math.max(0, daysL.length - 7);
+    Object.keys(byVer).forEach(function (v) { if (v === 'other') return; recent[v] = 0; for (var i = from; i < daysL.length; i++) recent[v] += totals[i] ? (byVer[v][daysL[i]] || 0) / totals[i] : 0; });
+    var top3 = Object.keys(recent).sort(function (a, b) { return recent[b] - recent[a]; }).slice(0, 3).sort(function (a, b) { return cmpVer(b, a); }), cls = ['lb', 'a', 'b'];
+    function share(v, i, dd) { return totals[i] ? Math.round(v / totals[i] * 1000) / 10 : 0; }
+    var series = top3.map(function (v, k) { return { name: v, cls: cls[k], values: daysL.map(function (dd, i) { return share(byVer[v][dd] || 0, i); }) }; });
+    series.push({ name: 'Other', cls: 'ink', values: daysL.map(function (dd, i) { var o = totals[i]; top3.forEach(function (v) { o -= byVer[v][dd] || 0; }); return share(o, i); }) });
+    var c1 = card('Adoption', { sub: 'Share of devices per day. The three biggest versions of the last 7 days, the rest as Other.' });
+    c1.body.appendChild(daysL.length ? lineChart({ labels: daysL, series: series, height: 260, label: 'Version adoption over time', fmt: function (v) { return v + '%'; }, tipFmt: function (v) { return v + '%'; },
+      tipExtra: function (i) { return h('span', { class: 'tr' }, 'Devices', h('em', null, num(totals[i]))); } }) : emptyState('No version data yet.'));
+    body.appendChild(c1);
+    var c2 = card('Versions', { cls: 'flush', sub: 'Devices by version and platform' });
+    c2.body.appendChild(dataTable({
+      placeholder: 'Search versions', sort: ['devices_7d', 'desc'], compact: true, pageSize: 25, caption: 'Versions',
+      columns: [
+        { key: 'version', label: 'Version', sort: true, value: function (r) { return r.version; }, render: function (r) { return h('span', null, h('b', { class: 'lba-mono' }, r.version), r.version === d.latest ? h('span', { class: 'lba-pill ok lba-ml' }, 'latest') : null); } },
+        { key: 'platform', label: 'Platform', sort: true },
+        { key: 'devices_7d', label: 'Devices 7 days', num: true, sort: true, render: function (r) { return num(r.devices_7d); } },
+        { key: 'share', label: 'Share', num: true, sort: true, value: function (r) { return r.devices_7d || 0; }, render: function (r) { return dev7 ? pct((r.devices_7d || 0) / dev7) : '0%'; } },
+        { key: 'devices_30d', label: 'Devices 30 days', num: true, sort: true, render: function (r) { return num(r.devices_30d); } },
+        { key: 'first_seen', label: 'First seen', sort: true, date: true, render: function (r) { return h('span', { class: 'lba-mono' }, fmtDay(r.first_seen)); } }
+      ],
+      load: function () { return vers; }
+    }).el);
+    body.appendChild(c2);
+  }
+
+  // ---------- Crashes ----------
+  function secCrashes(root) {
+    var days = 30, version = '', known = {};
+    var verSel = selectEl([['', 'All versions']], '', { label: 'Version', onChange: function (v) { version = v; reload(); } });
+    root.appendChild(toolbar(rangeSeg([7, 30, 90], days, function (v) { days = v; reload(); }), verSel, h('span', { class: 'lba-grow' }),
+      csvBtn('crashes', { params: function () { return { days: days, version: version }; }, title: 'Download crash counts as CSV' })));
+    root.appendChild(h('p', { class: 'lba-note' }, icon('lock', 14), 'Opt in reports only. They carry version, platform, kind and a code signature, never URLs, page titles, file paths or IDs.'));
+    var body = h('div', { class: 'lba-stack' });
+    root.appendChild(body);
+    var reload = function () {
+      loadBlock(body, function () { return api('GET', '/crashes' + qs({ days: days, version: version })); }, function (d) {
+        d = d || {};
+        (d.by_version || []).forEach(function (x) { if (!known[x.version]) { known[x.version] = 1; verSel.appendChild(h('option', { value: x.version }, x.version)); } });
+        renderCrashes(body, d, days);
+      }, 6, 'cards');
+    };
+    reload();
+  }
+  function renderCrashes(body, d, days) {
+    var byDay = d.by_day || [], byVer = d.by_version || [], top = d.top || [];
+    var total = byDay.reduce(function (s, x) { return s + (x.n || 0); }, 0);
+    var worst = byVer.filter(function (x) { return (x.devices_7d || 0) >= 20; }).sort(function (a, b) { return (b.rate_per_1k || 0) - (a.rate_per_1k || 0); })[0];
+    body.appendChild(h('div', { class: 'lba-kpis' },
+      kpi('Crash reports', num(total), 'in ' + days + ' days'),
+      kpi('Per day', String(byDay.length ? Math.round(total / byDay.length * 10) / 10 : 0), 'average'),
+      kpi('Highest rate', worst ? (worst.rate_per_1k || 0) + ' per 1k' : 'none', worst ? worst.version + ' on ' + worst.platform : 'versions with 20 or more devices'),
+      kpi('Signatures', num(top.length), 'distinct crash points')));
+    var c1 = card('Crash reports per day');
+    c1.body.appendChild(byDay.length ? columnChart({ labels: byDay.map(function (x) { return x.day; }), values: byDay.map(function (x) { return x.n || 0; }), cls: 'lb', name: 'Crash reports', height: 190, label: 'Crash reports per day' }) : emptyState('No crash reports in this range.'));
+    var rates = byVer.map(function (x) { return x.rate_per_1k || 0; }).sort(function (a, b) { return a - b; });
+    var median = rates.length ? rates[Math.floor(rates.length / 2)] : 0;
+    var c2 = card('By version', { cls: 'flush', sub: 'Rate is crash reports in the last 7 days per 1,000 devices. Marked when twice the median or more.' });
+    c2.body.appendChild(dataTable({
+      search: false, sort: ['rate_per_1k', 'desc'], compact: true, pageSize: 10, caption: 'Crashes by version', empty: 'No crashes.',
+      columns: [
+        { key: 'version', label: 'Version', sort: true, render: function (r) { return h('b', { class: 'lba-mono' }, r.version); } },
+        { key: 'platform', label: 'Platform', sort: true },
+        { key: 'n', label: 'Reports', num: true, sort: true, render: function (r) { return num(r.n); } },
+        { key: 'devices_7d', label: 'Devices', num: true, sort: true, render: function (r) { return num(r.devices_7d); } },
+        { key: 'rate_per_1k', label: 'Per 1k', num: true, sort: true, render: function (r) { var v = r.rate_per_1k || 0, hi = median > 0 && v >= 2 * median; return h('span', { class: hi ? 'lba-bad' : '', title: hi ? 'Twice the median rate or more' : null }, String(v), hi ? ' high' : ''); } }
+      ],
+      load: function () { return byVer; }
+    }).el);
+    body.appendChild(c1);
+    body.appendChild(c2);
+    var c3 = card('Top signatures', { cls: 'flush', sub: 'Where the browser crashed, grouped by code location' });
+    c3.body.appendChild(dataTable({
+      placeholder: 'Search signatures', sort: ['n', 'desc'], compact: true, pageSize: 10, caption: 'Top crash signatures', empty: 'No crashes.',
+      columns: [
+        { key: 'signature', label: 'Signature', sort: true, render: function (r) { return h('code', { class: 'lba-wrap lba-sig' }, r.signature); } },
+        { key: 'kind', label: 'Kind', sort: true, render: function (r) { return pill(r.kind || 'unknown', 'mute'); } },
+        { key: 'n', label: 'Reports', num: true, sort: true, render: function (r) { return num(r.n); } },
+        { key: 'versions', label: 'Versions', text: function (r) { return (r.versions || []).join(', '); }, render: function (r) { return h('span', { class: 'lba-mono lba-small' }, cut((r.versions || []).join(', '), 40)); } },
+        { key: 'first_seen', label: 'First seen', sort: true, date: true, render: function (r) { return h('span', { class: 'lba-mono' }, fmtDay(r.first_seen)); } },
+        { key: 'last_seen', label: 'Last seen', sort: true, date: true, render: function (r) { return time(r.last_seen); } }
+      ],
+      load: function () { return top; }
+    }).el);
+    body.appendChild(c3);
+  }
+
+  // ---------- Feature flags ----------
+  var FLAG_PLATFORMS = [['windows', 'Windows'], ['linux', 'Linux']];
+  function flagPlatforms(r) { return Array.isArray(r.platforms) ? r.platforms : String(r.platforms || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+  function secFlags(root) {
+    var w = can('admin');
+    var addB = w ? btn('New flag', { kind: 'primary', icon: 'plus' }) : null;
+    if (addB) addB.dataset.act = 'new-flag';
+    var t = dataTable({
+      placeholder: 'Search flags', sort: ['key', 'asc'], caption: 'Feature flags', actions: addB,
+      columns: [
+        { key: 'key', label: 'Key', sort: true, render: function (r) { return h('code', null, r.key); } },
+        { key: 'description', label: 'Description', render: function (r) { return h('span', { class: 'lba-wrap' }, r.description || ''); } },
+        { key: 'enabled', label: 'On', sort: true, value: function (r) { return r.enabled ? 1 : 0; }, render: function (r) { return flagToggle(r, w); } },
+        { key: 'percent', label: 'Rollout', num: true, sort: true, render: function (r) { return rolloutCell(r.percent); } },
+        { key: 'min_version', label: 'From version', render: function (r) { return r.min_version ? h('span', { class: 'lba-mono' }, r.min_version) : h('span', { class: 'lba-faint' }, 'any'); } },
+        { key: 'platforms', label: 'Platforms', text: function (r) { return flagPlatforms(r).join(' '); }, render: function (r) { var p = flagPlatforms(r); return p.length ? h('span', { class: 'lba-btnrow' }, p.map(function (x) { return pill(x, 'mute'); })) : h('span', { class: 'lba-faint' }, 'all'); } },
+        { key: 'updated_at', label: 'Updated', sort: true, date: true, render: function (r) { return r.updated_at ? h('span', { title: r.updated_by ? 'By ' + r.updated_by : '' }, time(r.updated_at)) : h('span', { class: 'lba-faint' }, 'Never'); } }
+      ],
+      load: function () { return api('GET', '/flags'); },
+      onRow: w ? function (r) { editFlag(r, t); } : null
+    });
+    if (addB) addB.addEventListener('click', function () { editFlag(null, t); });
+    root.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'Served at /v1/flags. Each install keeps a random bucket from 0 to 99 on the device. A flag is on when it is enabled, the version and platform match, and the bucket is below the rollout percent.'));
+    if (!w) root.appendChild(roNote('admin'));
+    root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
+  }
+  function rolloutCell(p) {
+    p = Math.max(0, Math.min(100, Number(p) || 0));
+    var fill = h('i');
+    fill.style.width = p + '%';
+    return h('span', { class: 'lba-roll' }, h('span', { class: 'lba-rollbar', 'aria-hidden': 'true' }, fill), h('span', null, p + '%'));
+  }
+  function flagToggle(r, w) {
+    var cb = h('input', { type: 'checkbox', class: 'lba-switch', checked: !!r.enabled, disabled: !w, 'aria-label': 'Enable ' + r.key });
+    cb.addEventListener('change', function () {
+      var v = cb.checked; cb.disabled = true;
+      api('PATCH', '/flags/' + enc(r.key), { enabled: v }).then(function () { r.enabled = v; toast(r.key + (v ? ' is on' : ' is off')); }, function (e) { cb.checked = !v; errToast(e); }).finally(function () { cb.disabled = false; });
+    });
+    return cb;
+  }
+  function editFlag(r, t) {
+    var isNew = !r, plats = r ? flagPlatforms(r) : [];
+    var fields = [
+      { name: 'key', label: 'Key', required: true, mono: true, value: r && r.key, disabled: !isNew, placeholder: 'vertical_tabs', pattern: /^[a-z][a-z0-9_.-]{1,63}$/, patternMsg: 'Start with a letter, then 1 to 63 lowercase letters, digits, _ . or -.', full: true },
+      { name: 'description', label: 'Description', maxlength: 255, value: r && r.description, full: true, placeholder: 'What the flag turns on' },
+      { name: 'percent', label: 'Rollout percent', type: 'number', required: true, min: 0, max: 100, step: 1, value: r ? r.percent : 0 },
+      { name: 'min_version', label: 'From version', mono: true, value: r && r.min_version, placeholder: 'Any', validate: function (v) { return v && !RX.version.test(v) ? 'Use a version like 1.4.2.' : ''; } },
+      { name: 'enabled', label: 'Enabled', type: 'checkbox', value: r ? !!r.enabled : false, hint: 'Off means off for everyone.' }
+    ];
+    FLAG_PLATFORMS.forEach(function (p) { fields.push({ name: 'p_' + p[0], label: p[1], type: 'checkbox', value: plats.indexOf(p[0]) >= 0, hint: p[0] === 'windows' ? 'Leave both empty for all platforms.' : null }); });
+    var fm = formModal(isNew ? 'New feature flag' : 'Edit ' + r.key, fields, function (v) {
+      var out = { description: v.description, enabled: v.enabled, percent: v.percent, min_version: v.min_version || '', platforms: FLAG_PLATFORMS.filter(function (p) { return v['p_' + p[0]]; }).map(function (p) { return p[0]; }).join(',') };
+      if (isNew) out.key = v.key;
+      return (isNew ? api('POST', '/flags', out) : api('PATCH', '/flags/' + enc(r.key), out)).then(function () { t.reload(); });
+    }, { cols: true, wide: true, okMsg: isNew ? 'Flag created' : 'Flag saved', extra: function (f) {
+      var num0 = f.input('percent');
+      var range = h('input', { type: 'range', class: 'lba-range', min: 0, max: 100, step: 1, value: num0.value || 0, 'aria-label': 'Rollout percent slider' });
+      range.addEventListener('input', function () { num0.value = range.value; });
+      num0.addEventListener('input', function () { range.value = num0.value; });
+      num0.parentNode.insertBefore(h('div', { class: 'lba-rangerow' }, range), num0.nextSibling);
+      return document.createTextNode('');
+    } });
+    if (!isNew) {
+      var del = btn('Delete', { kind: 'danger-ghost' });
+      del.classList.add('left');
+      del.addEventListener('click', function () {
+        confirmDlg({ title: 'Delete ' + r.key + '?', text: 'Browsers treat a missing flag as off at their next check.', ok: 'Delete flag', danger: true, typeText: r.key }).then(function (y) {
+          if (y) busy(del, api('DELETE', '/flags/' + enc(r.key)), 'Flag deleted').then(function () { fm.modal.close(); t.reload(); }).catch(function () {});
+        });
+      });
+      fm.modal.foot.insertBefore(del, fm.modal.foot.firstChild);
+    }
+  }
+
+  // ---------- Alerts ----------
+  var ALERT_KINDS = [['admin_login_failed_burst', 'Many failed admin sign ins'], ['admin_new_ip', 'Admin sign in from a new network'], ['recovery_code_used', 'Recovery code used'],
+    ['passkey_added', 'Passkey added'], ['maintenance_changed', 'Maintenance mode changed'], ['server_started', 'Server started'], ['error_burst', 'Burst of server errors'],
+    ['crash_spike', 'Crash spike on a version'], ['signup_spike', 'Signup spike'], ['filters_published', 'Filters published']];
+  var SEV_KIND = { critical: 'bad', warning: 'warn', info: 'mute' };
+  function sevPill(s) { return pill(s || 'info', SEV_KIND[s] || 'mute'); }
+  function secAlerts(root) {
+    var show = 'unread';
+    var allB = btn('Mark all read', { icon: 'check', small: true });
+    var t = dataTable({
+      placeholder: 'Search alerts', sort: ['at', 'desc'], caption: 'Alerts', actions: allB, empty: show === 'unread' ? 'No unread alerts.' : 'No alerts.',
+      toolbar: seg([['unread', 'Unread'], ['all', 'All']], show, function (v) { show = v; t.resetPage(); t.reload(); }, 'Show'),
+      rowClass: function (r) { return r.read ? '' : 'lba-unread'; },
+      columns: [
+        { key: 'at', label: 'Time', sort: true, date: true, render: function (r) { return dateCell(r.at); } },
+        { key: 'severity', label: 'Severity', sort: true, value: function (r) { return ['info', 'warning', 'critical'].indexOf(r.severity); }, render: function (r) { return sevPill(r.severity); } },
+        { key: 'title', label: 'Alert', text: function (r) { return r.title + ' ' + (r.detail || ''); }, render: function (r) { return h('span', { class: 'lba-host lba-wrap' }, h('b', null, r.title), r.detail ? h('span', null, r.detail) : null); } },
+        { key: 'kind', label: 'Kind', sort: true, render: function (r) { return h('code', null, r.kind); } },
+        { key: 'x', label: '', render: function (r) {
+          if (r.read) return h('span', { class: 'lba-faint lba-small' }, 'Read');
+          return btn('Mark read', { small: true, onClick: function (e) {
+            busy(e.currentTarget, api('POST', '/alerts/read', { ids: [r.id] })).then(function () { r.read = true; t.refresh(); refreshBell(); }).catch(function () {});
+          } });
+        } }
+      ],
+      load: function () { return api('GET', '/alerts' + qs({ unread: show === 'unread' ? 1 : '', limit: 500 })); }
+    });
+    allB.addEventListener('click', function () { busy(allB, api('POST', '/alerts/read', { all: true }), 'All alerts marked read').then(function () { t.reload(); refreshBell(); }).catch(function () {}); });
+    root.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'The server checks every minute for failed sign ins, error and crash bursts, signup spikes and admin changes. Alerts never go out by email.'));
+    root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
+    root.appendChild(alertSettingsCard());
+  }
+  function alertSettingsCard() {
+    var w = can('admin');
+    var c = card('Alert settings', { sub: 'Muted kinds do not raise the badge and are not sent to Telegram' });
+    loadBlock(c.body, function () { return api('GET', '/alerts/settings'); }, function (d) {
+      d = d || {};
+      var muted = d.muted_kinds || [], boxes = {};
+      var gridEl = h('div', { class: 'lba-checkgrid' }, ALERT_KINDS.map(function (k) {
+        var cb = h('input', { type: 'checkbox', class: 'lba-cb', checked: muted.indexOf(k[0]) >= 0, disabled: !w, id: 'mute-' + k[0] });
+        boxes[k[0]] = cb;
+        return h('label', { class: 'lba-check', htmlFor: 'mute-' + k[0] }, cb, h('span', null, k[1], ' ', h('code', { class: 'lba-faint' }, k[0])));
+      }));
+      c.body.appendChild(h('span', { class: 'lba-flabel' }, 'Mute these kinds'));
+      c.body.appendChild(gridEl);
+      c.body.appendChild(h('dl', { class: 'lba-dl lba-mt' }, dlRow('Telegram', d.telegram_configured ? pill('configured', 'ok') : h('span', { class: 'lba-faint' }, 'Not set up. Set ALERT_TELEGRAM_BOT_TOKEN and ALERT_TELEGRAM_CHAT_ID on the server for warning and critical alerts.'))));
+      if (!w) { c.body.appendChild(roNote('admin')); return; }
+      var save = btn('Save settings', { kind: 'primary' });
+      save.addEventListener('click', function () {
+        var out = Object.keys(boxes).filter(function (k) { return boxes[k].checked; });
+        busy(save, api('PUT', '/alerts/settings', { muted_kinds: out }), 'Alert settings saved').then(function () { refreshBell(); }).catch(function () {});
+      });
+      c.body.appendChild(h('div', { class: 'lba-savebar' }, save));
+    }, 4);
+    return c;
+  }
+  // top bar bell with unread badge and a dropdown
+  function bellButton() {
+    var badge = h('span', { class: 'lba-badge', hidden: true });
+    var b = h('button', { type: 'button', class: 'lba-bell', 'aria-label': 'Alerts', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', title: 'Alerts' }, icon('bell', 18), badge);
+    S.bell = { btn: b, badge: badge, pop: null };
+    b.addEventListener('click', function () { if (S.bell.pop) closeBell(); else openBell(); });
+    return h('div', { class: 'lba-bellwrap' }, b);
+  }
+  function setBadge(n) {
+    if (!S.bell) return;
+    n = Number(n) || 0;
+    S.bell.badge.hidden = !n;
+    S.bell.badge.textContent = n > 99 ? '99+' : String(n);
+    S.bell.btn.setAttribute('aria-label', n ? 'Alerts, ' + n + ' unread' : 'Alerts');
+  }
+  function refreshBell() {
+    if (!S.me || !S.bell) return Promise.resolve();
+    return api('GET', '/alerts' + qs({ unread: 1, limit: 8 })).then(function (d) { setBadge(d && d.unread != null ? d.unread : listOf(d).items.length); return d; }, function () { /* the bell stays quiet on errors */ });
+  }
+  function openBell() {
+    var B = S.bell; if (!B) return;
+    var pop = h('div', { class: 'lba-bellpop', role: 'dialog', 'aria-label': 'Unread alerts' });
+    B.pop = pop; B.btn.setAttribute('aria-expanded', 'true');
+    var list = h('div', { class: 'lba-belllist' }, skeleton(3));
+    var markAll = btn('Mark all read', { small: true, icon: 'check' });
+    var openAll = h('a', { href: '#alerts', class: 'lba-link' }, 'Open all alerts');
+    openAll.addEventListener('click', closeBell);
+    pop.appendChild(h('div', { class: 'lba-bellhead' }, h('b', null, 'Unread alerts'), h('span', { class: 'lba-grow' }), markAll));
+    pop.appendChild(list);
+    pop.appendChild(h('div', { class: 'lba-bellfoot' }, openAll));
+    B.btn.parentNode.appendChild(pop);
+    function none() { clear(list); list.appendChild(emptyState('No unread alerts.')); }
+    function draw(d) {
+      clear(list);
+      var items = listOf(d).items;
+      setBadge(d && d.unread != null ? d.unread : items.length);
+      if (!items.length) { none(); return; }
+      items.forEach(function (a) {
+        var mr = h('button', { type: 'button', class: 'lba-x', 'aria-label': 'Mark read: ' + a.title, title: 'Mark read' }, icon('check', 14));
+        var row = h('div', { class: 'lba-bellitem ' + (a.severity || 'info') }, icon(a.severity === 'info' ? 'info' : 'alert', 15),
+          h('div', { class: 'lba-bellt' }, h('b', null, a.title), a.detail ? h('span', null, cut(a.detail, 140)) : null, h('span', { class: 'lba-faint lba-small' }, time(a.at))), mr);
+        mr.addEventListener('click', function () {
+          api('POST', '/alerts/read', { ids: [a.id] }).then(function () { row.remove(); refreshBell(); if (!list.querySelector('.lba-bellitem')) none(); }, errToast);
+        });
+        list.appendChild(row);
+      });
+    }
+    api('GET', '/alerts' + qs({ unread: 1, limit: 8 })).then(draw, function (e) { clear(list); list.appendChild(errorState(e)); });
+    markAll.addEventListener('click', function () { busy(markAll, api('POST', '/alerts/read', { all: true })).then(function () { draw({ items: [], unread: 0 }); }).catch(function () {}); });
+    B.out = function (e) { if (!pop.contains(e.target) && !B.btn.contains(e.target)) closeBell(); };
+    B.key = function (e) { if (e.key === 'Escape' && !S.layers.length) { e.preventDefault(); closeBell(); B.btn.focus(); } };
+    setTimeout(function () { document.addEventListener('mousedown', B.out); }, 0);
+    document.addEventListener('keydown', B.key);
+    setTimeout(function () { markAll.focus(); }, 20);
+  }
+  function closeBell() {
+    var B = S.bell; if (!B || !B.pop) return;
+    B.pop.remove(); B.pop = null; B.btn.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('mousedown', B.out); document.removeEventListener('keydown', B.key);
+  }
+
+  // ---------- Command palette (Ctrl+K) ----------
+  function paletteBase() {
+    var out = [];
+    SECTIONS.forEach(function (s) {
+      if (s.min && !can(s.min)) return;
+      out.push({ group: 'Section', icon: s.icon, label: s.label, keys: s.id + ' ' + s.group, run: function () { goTo('#' + s.id); } });
+    });
+    function act(label, ic, run, keys) { out.push({ group: 'Action', icon: ic, label: label, keys: keys || '', run: run }); }
+    if (can('admin')) {
+      act('Turn maintenance mode on or off', 'server', toggleMaintenance, 'toggle maintenance 503');
+      act('New announcement', 'mega', function () { goTo('#announcements', clickAct('new-announcement')); }, 'create banner');
+      act('New feature flag', 'flag', function () { goTo('#flags', clickAct('new-flag')); }, 'create rollout');
+      act('Download users as CSV', 'down', function () { downloadCsv('users').then(function () { toast('CSV downloaded'); }, errToast); }, 'export');
+    }
+    if (can('owner')) act('Make a backup now', 'db', function () { goTo('#backups', clickAct('backup-now')); }, 'database dump');
+    act('Mark all alerts read', 'check', function () { api('POST', '/alerts/read', { all: true }).then(function () { toast('All alerts marked read'); refreshBell(); }, errToast); }, 'bell notifications');
+    act('Generate recovery codes', 'key', function () { goTo('#account', clickAct('recovery-codes')); }, 'account security 2fa');
+    act('Add a passkey', 'lock', function () { goTo('#account', clickAct('add-passkey')); }, 'account security webauthn');
+    act('Sign out other sessions', 'out', function () { goTo('#account', clickAct('revoke-others')); }, 'account');
+    act('Switch light or dark theme', 'sun', toggleTheme, 'dark mode');
+    act('Sign out', 'out', function () { signOut('You are signed out.'); }, 'logout');
+    return out;
+  }
+  function openPalette() {
+    if (!S.me) return;
+    if (S.palette) { S.palette.close(); return; }
+    var m = modal('Command palette');
+    S.palette = m;
+    m.panel.classList.add('lba-cmdk');
+    m.head.hidden = true;
+    var input = h('input', { class: 'lba-input lba-search lba-cmdin', type: 'text', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'lba-cmdlist', 'aria-autocomplete': 'list',
+      'aria-label': 'Search sections, actions and users', placeholder: 'Go to a section, run an action or find a user by email', autocomplete: 'off', spellcheck: false });
+    var list = h('ul', { class: 'lba-cmdlist', id: 'lba-cmdlist', role: 'listbox', 'aria-label': 'Results' });
+    var status = h('p', { class: 'lba-cmdhint', 'aria-live': 'polite' });
+    m.body.appendChild(h('div', { class: 'lba-sbox lba-cmdbox' }, icon('search', 16), input));
+    m.body.appendChild(list);
+    m.body.appendChild(status);
+    var base = paletteBase(), items = [], users = [], cur = 0, seq = 0, searching = false;
+    function render() {
+      var q = input.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+      items = base.filter(function (it) { var s = (it.label + ' ' + it.keys + ' ' + it.group).toLowerCase(); return words.every(function (w) { return s.indexOf(w) >= 0; }); }).concat(users);
+      if (cur >= items.length) cur = Math.max(0, items.length - 1);
+      clear(list);
+      items.forEach(function (it, i) {
+        var li = h('li', { id: 'lba-cmd-' + i, role: 'option', class: 'lba-cmdopt', 'aria-selected': 'false' }, icon(it.icon || 'info', 15), h('span', { class: 'lba-cmdl' }, it.label), h('span', { class: 'lba-cmdg' }, it.group));
+        li.addEventListener('mousemove', function () { if (cur !== i) { cur = i; mark(); } });
+        li.addEventListener('click', function () { run(i); });
+        list.appendChild(li);
+      });
+      status.textContent = items.length ? (searching ? 'Searching users. ' : '') + items.length + (items.length === 1 ? ' result. ' : ' results. ') + 'Arrows move, Enter opens, Esc closes.'
+        : searching ? 'Searching users.' : q.length >= 3 ? 'No matches. Users are found by email.' : 'No matches.';
+      mark();
+    }
+    function mark() {
+      Array.prototype.forEach.call(list.children, function (li, i) { li.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
+      var el = list.children[cur];
+      if (el) { input.setAttribute('aria-activedescendant', el.id); el.scrollIntoView({ block: 'nearest' }); } else input.removeAttribute('aria-activedescendant');
+    }
+    function run(i) { var it = items[i]; if (!it) return; m.close(); setTimeout(it.run, 0); }
+    var findUsers = debounce(function () {
+      var q = input.value.trim(), my = ++seq;
+      if (q.length < 3) { searching = false; users = []; render(); return; }
+      api('GET', '/users' + qs({ q: q, limit: 6 })).then(function (d) {
+        if (my !== seq || m.closed) return;
+        searching = false;
+        users = listOf(d).items.slice(0, 6).map(function (u) { return { group: 'User', icon: 'users', label: u.email || ('id ' + u.id), keys: '', run: function () { goTo('#users', function () { openUser(u.id); }); } }; });
+        render();
+      }, function () { if (my === seq) { searching = false; users = []; render(); } });
+    }, 250);
+    input.addEventListener('input', function () { cur = 0; users = []; searching = input.value.trim().length >= 3; render(); findUsers(); });
+    input.addEventListener('keydown', function (e) {
+      var n = items.length;
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (n) { cur = (cur + 1) % n; mark(); } }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (n) { cur = (cur - 1 + n) % n; mark(); } }
+      else if (e.key === 'Home' && e.ctrlKey) { e.preventDefault(); cur = 0; mark(); }
+      else if (e.key === 'End' && e.ctrlKey) { e.preventDefault(); cur = Math.max(0, n - 1); mark(); }
+      else if (e.key === 'Enter') { e.preventDefault(); run(cur); }
+    });
+    m.onClose = function () { S.palette = null; };
+    render();
+    setTimeout(function () { input.focus(); }, 40);
+  }
+  function toggleMaintenance() {
+    api('GET', '/server/status').then(function (d) {
+      var on = !!(d && d.maintenance && d.maintenance.on);
+      function done() { if (S.section === 'server') route(); }
+      if (on) {
+        confirmDlg({ title: 'Turn off maintenance?', text: 'Sync and sign in work again for everyone right away.', ok: 'Turn off' }).then(function (y) {
+          if (y) api('PUT', '/server/maintenance', { on: false, message: '' }).then(function () { toast('Maintenance is off'); done(); }, errToast);
+        });
+      } else {
+        formModal('Turn on maintenance', [{ name: 'message', label: 'Message for users', type: 'textarea', rows: 3, required: true, maxlength: 300, placeholder: 'We are updating the sync server. Back in about 15 minutes.' }],
+          function (v) { return api('PUT', '/server/maintenance', { on: true, message: v.message }).then(done); },
+          { ok: 'Turn on', danger: true, okMsg: 'Maintenance is on', sub: 'All users lose sync and cannot sign in until you turn it off.' });
+      }
+    }, errToast);
+  }
+
+  // ---------- My account ----------
+  function secAccount(root) {
+    var sec = card('Sign in security', { sub: 'Second factors for ' + S.me.email });
+    var sess = card('Sessions', { cls: 'flush', sub: 'Where you are signed in to this panel' });
+    root.appendChild(grid('two', sec, h('div', { class: 'lba-stack' }, accountTips())));
+    root.appendChild(sess);
+    var reload = loadBlock(sec.body, function () { return api('GET', '/me/security'); }, function (d) { renderSecurity(sec.body, d || {}, function () { reload(); }); }, 6);
+    renderSessions(sess);
+  }
+  function accountTips() {
+    var c = card('Good practice');
+    c.body.appendChild(h('ul', { class: 'lba-tips' },
+      h('li', null, 'Keep the recovery codes offline, in a password manager or on paper. Each one works once.'),
+      h('li', null, 'Add a passkey on a second device so you can sign in when your phone is not around.'),
+      h('li', null, 'Revoke sessions you do not recognise, then change your password.')));
+    return c;
+  }
+  function renderSecurity(box, d, reload) {
+    var left = d.recovery_codes_left || 0, keys = d.passkeys || [];
+    box.appendChild(h('dl', { class: 'lba-dl' },
+      dlRow('Authenticator app', d.totp ? pill('on', 'ok') : pill('off', 'bad')),
+      dlRow('Recovery codes', left ? h('span', { class: left <= 3 ? 'lba-bad' : '' }, num(left) + ' of 10 left' + (left <= 3 ? '. Generate a new set soon.' : '')) : h('span', { class: 'lba-bad' }, 'None. Generate a set now.')),
+      dlRow('Passkeys', keys.length ? num(keys.length) : h('span', { class: 'lba-faint' }, 'None'))));
+    var gen = btn(left ? 'Generate new codes' : 'Generate recovery codes', { icon: 'key' });
+    gen.dataset.act = 'recovery-codes';
+    gen.addEventListener('click', function () {
+      formModal('Generate recovery codes', [codeField()], function (v) {
+        return api('POST', '/me/recovery-codes', { code: v.code }).then(function (r) { showCodes((r && r.codes) || []); reload(); });
+      }, { ok: 'Generate', sub: left ? 'Your current codes stop working once the new set is made.' : 'Each code signs you in once when you do not have your phone.' });
+    });
+    box.appendChild(h('div', { class: 'lba-btnline' }, gen));
+    box.appendChild(h('h4', { class: 'lba-h4' }, 'Passkeys'));
+    if (!keys.length) box.appendChild(emptyState('No passkeys yet.'));
+    else box.appendChild(h('div', { class: 'lba-twrap' }, h('table', { class: 'lba-t compact' },
+      h('thead', null, h('tr', null, h('th', null, 'Name'), h('th', null, 'Added'), h('th', null, 'Last used'), h('th', null, ''))),
+      h('tbody', null, keys.map(function (k) {
+        var rm = btn('Remove', { small: true, kind: 'danger-ghost' });
+        rm.addEventListener('click', function () {
+          confirmDlg({ title: 'Remove ' + (k.name || 'this passkey') + '?', text: 'You cannot sign in with it anymore. Your authenticator app and recovery codes still work.', ok: 'Remove', danger: true }).then(function (y) {
+            if (y) busy(rm, api('DELETE', '/me/passkeys/' + enc(k.id)), 'Passkey removed').then(reload).catch(function () {});
+          });
+        });
+        return h('tr', null, h('td', { 'data-label': 'Name' }, h('b', null, k.name || 'Passkey')), h('td', { 'data-label': 'Added' }, dateCell(k.created_at)), h('td', { 'data-label': 'Last used' }, k.last_used ? time(k.last_used) : h('span', { class: 'lba-faint' }, 'Never')), h('td', { class: 'num', 'data-label': '' }, rm));
+      })))));
+    var addK = btn('Add a passkey', { icon: 'plus' });
+    addK.dataset.act = 'add-passkey';
+    addK.addEventListener('click', function () {
+      if (!MOCK && !window.PublicKeyCredential) { toast('This browser does not support passkeys.', 'err'); return; }
+      formModal('Add a passkey', [{ name: 'name', label: 'Name', required: true, maxlength: 64, placeholder: 'Laptop fingerprint', hint: 'So you can tell your passkeys apart.' }, codeField()], function (v) {
+        return api('POST', '/me/passkeys/options', { code: v.code }).then(passkeyCreate).then(function (resp) {
+          return api('POST', '/me/passkeys', { name: v.name, response: resp });
+        }).then(function () { toast('Passkey added'); reload(); });
+      }, { ok: 'Continue', sub: 'Your browser then asks for a fingerprint, face, PIN or security key.' });
+    });
+    box.appendChild(h('div', { class: 'lba-btnline' }, addK));
+  }
+  function showCodes(codes) {
+    var text = 'Light Browser admin recovery codes\nAccount: ' + S.me.email + '\nCreated: ' + fmtDate(new Date()) + '\n\n' + codes.join('\n') + '\n\nEach code works once. Keep this file offline.\n';
+    var m = modal('Save your recovery codes', { sub: 'They show only this once. Each code signs you in one time.' });
+    m.body.appendChild(h('ol', { class: 'lba-codes' }, codes.map(function (c) { return h('li', null, h('code', null, c)); })));
+    m.body.appendChild(h('p', { class: 'lba-warnline' }, icon('alert', 14), 'Close this only after you copied or downloaded the codes.'));
+    m.foot.appendChild(copyBtn(codes.join('\n'), 'Copy all'));
+    m.foot.appendChild(btn('Download .txt', { icon: 'down', small: true, onClick: function () { saveFile('lightbrowser-admin-recovery-codes.txt', text, 'text/plain'); } }));
+    m.foot.appendChild(btn('I saved them', { kind: 'primary', onClick: m.close }));
+  }
+  function renderSessions(c) {
+    var others = btn('Sign out other sessions', { icon: 'out', small: true });
+    others.dataset.act = 'revoke-others';
+    c.actions.appendChild(others);
+    var t = dataTable({
+      search: false, sort: ['last_used', 'desc'], compact: true, pageSize: 10, caption: 'Your sessions',
+      columns: [
+        { key: 'user_agent_label', label: 'Browser', sort: true, render: function (r) { return h('span', null, r.user_agent_label || 'Unknown browser', r.current ? h('span', { class: 'lba-pill acc lba-ml' }, 'this session') : null); } },
+        { key: 'ip_prefix', label: 'Network', cls: 'lba-mono' },
+        { key: 'created_at', label: 'Signed in', sort: true, date: true, render: function (r) { return dateCell(r.created_at); } },
+        { key: 'last_used', label: 'Last used', sort: true, date: true, render: function (r) { return r.last_used ? time(r.last_used) : h('span', { class: 'lba-faint' }, 'Never'); } },
+        { key: 'expires_at', label: 'Expires', sort: true, date: true, render: function (r) { return dateCell(r.expires_at); } },
+        { key: 'x', label: '', render: function (r) {
+          if (r.current) return null;
+          return btn('Revoke', { small: true, kind: 'danger-ghost', onClick: function (e) {
+            var b = e.currentTarget;
+            confirmDlg({ title: 'Revoke this session?', text: (r.user_agent_label || 'This browser') + ' from ' + (r.ip_prefix || 'an unknown network') + ' is signed out.', ok: 'Revoke', danger: true }).then(function (y) {
+              if (y) busy(b, api('DELETE', '/me/sessions/' + enc(r.id)), 'Session revoked').then(function () { t.remove(function (x) { return x.id === r.id; }); }).catch(function () {});
+            });
+          } });
+        } }
+      ],
+      load: function () { return api('GET', '/me/sessions'); }
+    });
+    others.addEventListener('click', function () {
+      confirmDlg({ title: 'Sign out other sessions?', text: 'Every session except this one ends now.', ok: 'Sign out others', danger: true }).then(function (y) {
+        if (y) busy(others, api('POST', '/me/sessions/revoke-others'), 'Other sessions signed out').then(function () { t.reload(); }).catch(function () {});
+      });
+    });
+    c.body.appendChild(t.el);
+  }
+
+  // ---------- Backups ----------
+  function secBackups(root) {
+    var mk = btn('Make a backup now', { kind: 'primary', icon: 'plus' });
+    mk.dataset.act = 'backup-now';
+    var info = h('span', { class: 'lba-faint lba-small' });
+    var t = dataTable({
+      search: false, sort: ['created_at', 'desc'], caption: 'Backups', toolbar: info, actions: mk, empty: 'No backups yet.',
+      columns: [
+        { key: 'name', label: 'File', sort: true, cls: 'lba-mono' },
+        { key: 'size', label: 'Size', num: true, sort: true, render: function (r) { return bytes(r.size); } },
+        { key: 'created_at', label: 'Created', sort: true, date: true, render: function (r) { return dateCell(r.created_at); } },
+        { key: 'x', label: '', render: function (r) { return btn('Download', { small: true, icon: 'down', onClick: function () { downloadBackup(r); } }); } }
+      ],
+      load: function () { return api('GET', '/server/backups').then(function (d) { info.textContent = d && d.last_backup_at ? 'Last backup ' + ago(d.last_backup_at) + ', ' + fmtDate(d.last_backup_at) : 'No backup recorded'; return d; }); }
+    });
+    mk.addEventListener('click', function () { busy(mk, api('POST', '/server/backups', undefined, { timeout: 300000 }), 'Backup created').then(function () { t.reload(); }).catch(function () {}); });
+    root.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'The server writes a gzip SQL dump every 24 hours and keeps the last 7. Downloads need your current code and are written to the audit log.'));
+    root.appendChild(h('p', { class: 'lba-note lba-warnnote' }, icon('alert', 14), 'A backup holds every table, including account emails and encrypted sync data. Keep downloaded files encrypted and delete them when done.'));
+    root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
+  }
+  function downloadBackup(r) {
+    formModal('Download ' + r.name, [codeField()], function (v) {
+      var path = '/server/backups/' + enc(r.name) + '/download';
+      if (MOCK) return api('POST', path, { code: v.code }).then(function (d) { saveFile(r.name, new Blob([d.body], { type: d.type })); });
+      return api('POST', path, { code: v.code }, { raw: true, timeout: 300000 }).then(function (res) { return res.blob(); }).then(function (b) { saveFile(r.name, b); });
+    }, { ok: 'Download', okMsg: 'Download started', sub: bytes(r.size) + ', created ' + fmtDate(r.created_at) + '. Type the current code from your authenticator app.' });
+  }
+
+  // ---------- Filters: past versions and exceptions ----------
+  function getFilterVersion(n) {
+    return api('GET', '/filters/versions/' + enc(n)).catch(function (e) {
+      if (e.status === 404 || e.status === 400) return api('GET', '/filters' + qs({ version: n }));
+      throw e;
+    });
+  }
+  function viewVersion(v, b) {
+    busy(b, getFilterVersion(v)).then(function (d) {
+      var text = String(d && d.text || '');
+      var m = modal('Filters, version ' + v, { sub: num(text.split('\n').length) + ' lines' + (d && d.at ? ', saved ' + fmtDate(d.at) : '') + (d && d.admin ? ' by ' + d.admin : ''), wide: true });
+      var ta = h('textarea', { class: 'lba-input mono lba-verta', readOnly: true, rows: 22, wrap: 'off', spellcheck: false, 'aria-label': 'Filter list, version ' + v });
+      ta.value = text;
+      m.body.appendChild(ta);
+      m.foot.appendChild(copyBtn(text, 'Copy text'));
+      m.foot.appendChild(btn('Download', { icon: 'down', small: true, onClick: function () { saveFile('lightbrowser-filters-v' + v + '.txt', text, 'text/plain'); } }));
+      m.foot.appendChild(btn('Close', { onClick: m.close }));
+    }).catch(function () {});
+  }
+  function reportHost(r) {
+    if (r.host) return r.host;
+    try { return new URL(r.url).hostname; } catch (e) { return ''; }
+  }
+  function addException(r, t) {
+    formModal('Add an exception', [{ name: 'host', label: 'Site', type: 'host', required: true, value: reportHost(r), hint: 'Usually the site from the report. Subdomains are included.' }], function (v) {
+      var host = v.host.toLowerCase();
+      return api('POST', '/filter-reports/' + enc(r.id) + '/exception', { host: host }).then(function (res) {
+        r.status = 'done'; t.refresh();
+        toast('Exception for ' + host + ' saved' + (res && res.version ? ' as filters version ' + res.version : '') + '. The report is marked done.');
+      });
+    }, { ok: 'Add exception', sub: 'Adds @@||site^$document to the filters as a new version, so the ad blocker stops blocking on that site.' });
+  }
+
   // ---------- boot ----------
   function boot() {
     var host = location.hostname;
     if (location.protocol === 'http:' && host !== 'localhost' && host !== '127.0.0.1' && host !== '[::1]') $('#lba-http').hidden = false;
     try { var th = localStorage.getItem('lb-admin-theme'); if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); } catch (e) { /* ignore */ }
     startIdleWatch();
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'k' || e.key === 'K')) {
+        if (!S.me) return;
+        e.preventDefault();
+        openPalette();
+      }
+    });
     window.addEventListener('hashchange', function () {
       if (S.me) route();
       else if (location.hash === '#setup' || location.hash === '#login') showAuth('login');

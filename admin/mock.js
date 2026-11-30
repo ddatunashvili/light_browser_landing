@@ -282,6 +282,207 @@
   var latency = [];
   for (i = 95; i >= 0; i--) { var p50 = Math.round(14 + rnd() * 9 + (i > 40 && i < 46 ? 30 : 0)); latency.push({ t: iso(NOW - i * 15 * 60000), p50: p50, p95: Math.round(p50 * (2.6 + rnd() * 1.6)) }); }
 
+  // ---------- round 2: analytics, releases, crashes, flags, alerts, account, backups ----------
+  var memo = {};
+  function memoize(k, fn) { if (!memo[k]) memo[k] = fn(); return clone(memo[k]); }
+  function r1(x) { return Math.round(x * 10) / 10; }
+  function sumKey(from, to, key) { var s = 0; for (var k = Math.max(0, from); k <= to; k++) s += daily[k][key]; return s; }
+  function wauAt(k) { var s = 0; for (var j = k - 6; j <= k; j++) s += daily[j].active; return Math.round(s / 7 * 1.74); }
+  function mauAt(k) { var s = 0; for (var j = k - 29; j <= k; j++) s += daily[j].active; return Math.round(s / 30 * 2.57); }
+  var COUNTRY_SHARE = [['GE', 0.583], ['US', 0.061], ['DE', 0.048], ['TR', 0.041], ['UA', 0.034], ['AM', 0.031], ['RU', 0.027], ['PL', 0.019], ['GB', 0.017], ['IL', 0.012], ['NL', 0.009], ['KZ', 0.008], ['FR', 0.006], ['CA', 0.004], ['IT', 0.003]];
+  function analyticsUsers(n) {
+    n = Math.max(7, Math.min(NDAYS - 40, n || 90));
+    return memoize('au' + n, function () {
+      var last = NDAYS - 1, series = [];
+      for (var k = NDAYS - n; k <= last; k++) series.push({ day: daily[k].day, dau: daily[k].active, wau: wauAt(k), mau: mauAt(k), signups: daily[k].signups });
+      var mau = mauAt(last), dau = daily[last].active;
+      var lifecycle = [], cohorts = [];
+      for (var w = 11; w >= 0; w--) {
+        var end = last - w * 7, wau = wauAt(end), prev = wauAt(end - 7), nw = sumKey(end - 6, end, 'signups');
+        var res = Math.round(wau * (0.052 + rnd() * 0.021));
+        lifecycle.push({ week: daily[end - 6].day, new: nw, returning: Math.max(0, wau - nw - res), resurrected: res, dormant: Math.round(prev * (0.108 + rnd() * 0.034)) });
+        var size = nw, ret = [100];
+        for (var j = 1; j <= w; j++) ret.push(r1(100 * (0.203 + 0.312 * Math.exp(-(j - 1) / 2.4)) * (0.94 + rnd() * 0.12)));
+        cohorts.push({ week: daily[end - 6].day, size: size, retention: ret });
+      }
+      var engShare = [0.268, 0.214, 0.183, 0.139, 0.097, 0.099], engNames = ['1 day', '2-3', '4-7', '8-14', '15-21', '22-30'];
+      var engagement = engNames.map(function (b, i) { return { bucket: b, users: Math.round(mau * engShare[i] * (0.95 + rnd() * 0.1)) }; });
+      var since30 = NOW - 30 * DAY, dc = { '1': 0, '2': 0, '3': 0, '4+': 0 };
+      users.forEach(function (u) { if (u.last_sync && new Date(u.last_sync).getTime() > since30) dc[u.devices >= 4 ? '4+' : String(u.devices)]++; });
+      var su30 = sumKey(last - 29, last, 'signups'), su90 = sumKey(last - 89, last, 'signups');
+      var other = 0, countries = [];
+      COUNTRY_SHARE.forEach(function (c) { var v = Math.round(su90 * c[1] * (0.9 + rnd() * 0.2)); if (v < 5) other += v; else countries.push({ cc: c[0], signups: v }); });
+      countries.push({ cc: 'other', signups: other + Math.round(su90 * 0.097) });
+      var vtot = VERSIONS.reduce(function (s, v) { return s + v[1]; }, 0);
+      var synced1 = Math.round(su30 * (0.664 + rnd() * 0.04)), churned = Math.round(mauAt(last - 30) * (0.131 + rnd() * 0.02));
+      return {
+        totals: { users: users.length, active_1d: dau, active_7d: wauAt(last), active_30d: mau, stickiness: Math.round(dau / mau * 1000) / 1000, new_7d: sumKey(last - 6, last, 'signups'), new_prev_7d: sumKey(last - 13, last - 7, 'signups') },
+        series: series, lifecycle: lifecycle, engagement: engagement, cohorts: cohorts,
+        activation: { signed_up_30d: su30, synced_day1: synced1, pct: r1(synced1 / su30 * 100) },
+        churn: { active_prev_30d_now_inactive: churned, pct: r1(churned / mauAt(last - 30) * 100) },
+        devices_per_user: ['1', '2', '3', '4+'].map(function (k) { var t = dc['1'] + dc['2'] + dc['3'] + dc['4+']; return { devices: k, users: Math.round(mau * dc[k] / t) }; }),
+        platforms: [['Windows', 0.792], ['Linux', 0.208]].map(function (p) { return { platform: p[0], users: Math.round(mau * p[1] * (0.97 + rnd() * 0.06)) }; }),
+        versions: VERSIONS.map(function (v) { return { version: v[0], users: Math.round(mau * v[1] / vtot * (0.94 + rnd() * 0.12)) }; }),
+        countries: countries
+      };
+    });
+  }
+  // version adoption: each release ramps up over a few days and fades once the next stable ships
+  var REL = [['1.1.0', 236, false], ['1.2.9', 160, false], ['1.3.4', 92, false], ['1.3.5', 70, false], ['1.4.0', 47, false], ['1.4.1', 28, false], ['1.4.2', 9, false], ['1.5.0-beta.1', 16, true], ['1.5.0-beta.2', 4, true]];
+  function versionShares(ago) {
+    var w = {}, tot = 0;
+    REL.forEach(function (r, i) {
+      if (r[1] < ago) return;
+      var a = 1 - Math.exp(-(r[1] - ago + 0.5) / 3.2), f = 1;
+      var next = REL.slice(i + 1).filter(function (x) { return x[2] === r[2] && x[1] >= ago; })[0];
+      if (next) f = 0.035 + 0.965 * Math.exp(-(next[1] - ago) / 6.5);
+      if (r[2]) f *= 0.11;
+      if (next && r[2]) f *= 0.2;
+      w[r[0]] = a * f; tot += a * f;
+    });
+    Object.keys(w).forEach(function (k) { w[k] /= tot; });
+    return w;
+  }
+  function releasesHealth(n) {
+    n = Math.max(7, Math.min(365, n || 90));
+    return memoize('rh' + n, function () {
+      var adoption = [];
+      for (var ago = n - 1; ago >= 0; ago--) {
+        var k = NDAYS - 1 - ago, devs = Math.round(daily[k].active * 1.31), sh = versionShares(ago);
+        Object.keys(sh).forEach(function (v) { var d = Math.round(devs * sh[v] * (0.97 + rnd() * 0.06)); if (d > 0) adoption.push({ day: daily[k].day, version: v, devices: d }); });
+      }
+      var dev7 = Math.round(wauAt(NDAYS - 1) * 1.31), dev30 = Math.round(mauAt(NDAYS - 1) * 1.31);
+      var sh7 = versionShares(3), sh30 = versionShares(14), versions = [];
+      REL.forEach(function (r) {
+        [['windows', 0.79], ['linux', 0.21]].forEach(function (p) {
+          var d7 = Math.round(dev7 * (sh7[r[0]] || 0) * p[1] * (0.95 + rnd() * 0.1)), d30 = Math.round(dev30 * Math.max(sh30[r[0]] || 0, sh7[r[0]] || 0) * p[1] * (1 + rnd() * 0.15));
+          if (d30 >= 5) versions.push({ version: r[0], platform: p[0], devices_7d: d7, devices_30d: Math.max(d7, d30), first_seen: iso(NOW - r[1] * DAY) });
+        });
+      });
+      return { versions: versions, adoption: adoption, latest: '1.4.2', on_latest_pct: r1((sh7['1.4.2'] || 0) * 100) };
+    });
+  }
+  var CRASH_RATE = { '1.1.0': 5.2, '1.2.9': 4.4, '1.3.4': 3.8, '1.3.5': 4.1, '1.4.0': 2.7, '1.4.1': 3.4, '1.4.2': 1.9, '1.5.0-beta.1': 13.8, '1.5.0-beta.2': 9.6 };
+  var SIGS = [
+    ['EXCEPTION_ACCESS_VIOLATION@LightBrowser.exe+0x1a2b3', 'browser', ['1.4.1', '1.4.2'], 0.21], ['EXCEPTION_BREAKPOINT@WebView2Loader.dll+0x8f10', 'engine', ['1.4.0', '1.4.1', '1.4.2'], 0.16],
+    ['GPU_PROCESS_LOST@d3d11.dll+0x3c4e2', 'gpu', ['1.4.2', '1.5.0-beta.2'], 0.12], ['RENDERER_OOM@msedge.dll+0x77b01c', 'renderer', ['1.3.5', '1.4.0', '1.4.1', '1.4.2'], 0.11],
+    ['SIGSEGV@liblightbrowser.so+0x4d2a8', 'browser', ['1.4.1', '1.4.2'], 0.09], ['STATUS_STACK_BUFFER_OVERRUN@LightBrowser.exe+0x9e77', 'browser', ['1.5.0-beta.1', '1.5.0-beta.2'], 0.08],
+    ['SIGABRT@libwebkit2gtk-4.1.so.0+0x1f3c90', 'engine', ['1.4.2'], 0.06], ['EXCEPTION_ACCESS_VIOLATION@SyncWorker.dll+0x2210', 'browser', ['1.3.4', '1.3.5'], 0.05],
+    ['GPU_HANG@nvwgf2umx.dll+0x5a1e3c', 'gpu', ['1.4.1', '1.4.2'], 0.04], ['RENDERER_KILLED@msedge.dll+0x12ab40', 'renderer', ['1.4.2'], 0.035],
+    ['SIGBUS@libEGL_mesa.so.0+0x2b4f', 'gpu', ['1.4.0', '1.4.1'], 0.025], ['EXCEPTION_INT_DIVIDE_BY_ZERO@AdblockEngine.dll+0x41c', 'browser', ['1.5.0-beta.2'], 0.02]
+  ];
+  function crashData(n, version) {
+    n = Math.max(1, Math.min(365, n || 30));
+    var base = memoize('cr', function () {
+      var perDay = [];
+      for (var ago = 364; ago >= 0; ago--) {
+        var k = NDAYS - 1 - ago, devs = daily[k].active * 1.31, sh = versionShares(ago), row = { day: daily[k].day, v: {} };
+        Object.keys(sh).forEach(function (v) {
+          var x = devs * sh[v] * (CRASH_RATE[v] || 3) / 1000 * 1.3 * (0.7 + rnd() * 0.6);
+          if (v === '1.5.0-beta.2' && ago === 2) x += 19;
+          row.v[v] = Math.round(x);
+        });
+        perDay.push(row);
+      }
+      return perDay;
+    });
+    var days = base.slice(base.length - n);
+    var by_day = days.map(function (d) { var s = 0; Object.keys(d.v).forEach(function (v) { if (!version || v === version) s += d.v[v]; }); return { day: d.day, n: s }; });
+    var rh = releasesHealth(90), byv = {}, byv7 = {};
+    days.forEach(function (d) { Object.keys(d.v).forEach(function (v) { byv[v] = (byv[v] || 0) + d.v[v]; }); });
+    base.slice(base.length - 7).forEach(function (d) { Object.keys(d.v).forEach(function (v) { byv7[v] = (byv7[v] || 0) + d.v[v]; }); });
+    var by_version = [];
+    rh.versions.forEach(function (r) {
+      if (version && r.version !== version) return;
+      var share = r.platform === 'windows' ? 0.74 : 0.26, cnt = Math.round((byv[r.version] || 0) * share);
+      if (!cnt) return;
+      var c7 = (byv7[r.version] || 0) * share;
+      by_version.push({ version: r.version, platform: r.platform, n: cnt, devices_7d: r.devices_7d, rate_per_1k: r.devices_7d ? r1(c7 / r.devices_7d * 1000) : 0 });
+    });
+    var total = by_day.reduce(function (s, x) { return s + x.n; }, 0);
+    var top = SIGS.filter(function (s) { return !version || s[2].indexOf(version) >= 0; }).map(function (s, i) {
+      var first = REL.filter(function (r) { return r[0] === s[2][0]; })[0];
+      return { signature: s[0], kind: s[1], n: Math.max(1, Math.round(total * s[3] * (0.85 + (i % 3) * 0.1))), versions: s[2], first_seen: iso(NOW - Math.min(n + 40, (first ? first[1] : 60) - 1) * DAY), last_seen: iso(NOW - (i * 3 + 1) * 3600e3 * (1 + i % 4)) };
+    }).sort(function (a, b) { return b.n - a.n; });
+    return { by_day: by_day, by_version: by_version, top: top };
+  }
+  var flags = [
+    { key: 'vertical_tabs', description: 'Vertical tab strip on the left side', enabled: true, percent: 25, min_version: '1.4.2', platforms: 'windows', updated_at: iso(NOW - 2 * DAY - 5 * 3600e3), updated_by: 'mariam@lightbrowser.net' },
+    { key: 'ai_side_panel', description: 'AI assistant side panel', enabled: true, percent: 100, min_version: '1.5.0-beta.1', platforms: '', updated_at: iso(NOW - 16 * DAY), updated_by: 'owner@lightbrowser.net' },
+    { key: 'new_tab_v2', description: 'New tab page with recommended sites and weather', enabled: true, percent: 10, min_version: '1.4.0', platforms: 'windows,linux', updated_at: iso(NOW - 6 * DAY), updated_by: 'owner@lightbrowser.net' },
+    { key: 'reading_list_sync', description: 'Sync the reading list across devices', enabled: false, percent: 0, min_version: '', platforms: '', updated_at: iso(NOW - 31 * DAY), updated_by: 'mariam@lightbrowser.net' },
+    { key: 'gpu_raster_linux', description: 'GPU rasterization on Linux', enabled: true, percent: 50, min_version: '1.4.1', platforms: 'linux', updated_at: iso(NOW - 9 * DAY), updated_by: 'luka@lightbrowser.net' },
+    { key: 'remote_filter_list', description: 'Merge the server filter list on top of the built in lists', enabled: true, percent: 100, min_version: '1.4.2', platforms: '', updated_at: iso(NOW - 8 * DAY), updated_by: 'owner@lightbrowser.net' }
+  ];
+  var ALERT_SEED = [
+    ['crash_spike', 'warning', 'Crash spike on 1.5.0-beta.2', '43 crash reports today, 3.8 times the 7 day daily average of 11.', 2 * 3600e3],
+    ['admin_new_ip', 'warning', 'Admin sign in from a new network', 'mariam@lightbrowser.net signed in from 31.146.82.0/24, not seen in the last 90 days.', 5 * 3600e3],
+    ['filters_published', 'info', 'Filters published, version 14', 'luka@lightbrowser.net added an exception for imovies.cc.', 9 * 3600e3],
+    ['admin_login_failed_burst', 'critical', 'Many failed admin sign ins', '7 failed admin sign ins in 15 minutes from 185.220.101.0/24.', 20 * 3600e3],
+    ['server_started', 'info', 'Server started', 'Version 9f3c2ab after a deploy.', 26 * 3600e3],
+    ['signup_spike', 'info', 'Signup spike', '112 signups today, 5.6 times the 14 day average of 20.', 3 * DAY],
+    ['error_burst', 'warning', 'Burst of server errors', '24 error lines in 5 minutes. Most: sync push rejected: payload too large.', 4 * DAY],
+    ['maintenance_changed', 'info', 'Maintenance mode turned off', 'owner@lightbrowser.net turned maintenance off after 11 minutes.', 6 * DAY],
+    ['maintenance_changed', 'info', 'Maintenance mode turned on', 'owner@lightbrowser.net: We are updating the sync server.', 6 * DAY + 660e3],
+    ['passkey_added', 'info', 'Passkey added', 'owner@lightbrowser.net added the passkey MacBook Touch ID.', 9 * DAY],
+    ['recovery_code_used', 'warning', 'Recovery code used', 'luka@lightbrowser.net signed in with a recovery code. 9 codes left.', 12 * DAY],
+    ['server_started', 'info', 'Server started', 'Version 77de10f after a deploy.', 13 * DAY],
+    ['crash_spike', 'warning', 'Crash spike on 1.5.0-beta.1', '29 crash reports today, 4.1 times the 7 day daily average of 7.', 15 * DAY],
+    ['filters_published', 'info', 'Filters published, version 13', 'mariam@lightbrowser.net saved 3 new rules.', 18 * DAY],
+    ['admin_new_ip', 'warning', 'Admin sign in from a new network', 'owner@lightbrowser.net signed in from 212.58.102.0/24, not seen in the last 90 days.', 21 * DAY]
+  ];
+  var alerts = ALERT_SEED.map(function (a, i) { return { id: i + 1, at: iso(NOW - a[4]), kind: a[0], severity: a[1], title: a[2], detail: a[3], read: i >= 4 }; });
+  var alertSettings = { muted_kinds: ['server_started'], telegram_configured: false };
+  function addAlert(kind, severity, title, detail) { alerts.unshift({ id: alerts.length + 100, at: iso(Date.now()), kind: kind, severity: severity, title: title, detail: detail, read: false }); }
+  var B32 = 'abcdefghijklmnopqrstuvwxyz234567';
+  function b32(n) { var s = ''; for (var k = 0; k < n; k++) s += B32[Math.floor(Math.random() * 32)]; return s; }
+  function b64u(n) { var s = ''; var c = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'; for (var k = 0; k < n; k++) s += c[Math.floor(Math.random() * 64)]; return s; }
+  var security = { totp: true, recovery_codes_left: 7, passkeys: [
+    { id: 11, name: 'MacBook Touch ID', created_at: iso(NOW - 9 * DAY), last_used: iso(NOW - 26 * 3600e3) },
+    { id: 12, name: 'YubiKey 5C', created_at: iso(NOW - 41 * DAY), last_used: iso(NOW - 19 * DAY) }] };
+  var mySessions = [
+    { id: 501, created_at: iso(NOW - 3600e3), last_used: iso(NOW - 40e3), expires_at: iso(NOW + 30 * DAY - 3600e3), ip_prefix: '31.146.82.0/24', current: true, user_agent_label: 'Chrome on Windows' },
+    { id: 498, created_at: iso(NOW - 3 * DAY), last_used: iso(NOW - 7 * 3600e3), expires_at: iso(NOW + 27 * DAY), ip_prefix: '31.146.82.0/24', current: false, user_agent_label: 'Light Browser on Windows' },
+    { id: 471, created_at: iso(NOW - 12 * DAY), last_used: iso(NOW - 2 * DAY), expires_at: iso(NOW + 18 * DAY), ip_prefix: '188.129.240.0/24', current: false, user_agent_label: 'Safari on iPhone' },
+    { id: 455, created_at: iso(NOW - 19 * DAY), last_used: iso(NOW - 15 * DAY), expires_at: iso(NOW + 11 * DAY), ip_prefix: '2a0b:6204:1c1::/48', current: false, user_agent_label: 'Firefox on Linux' }
+  ];
+  var backups = [];
+  for (i = 6; i >= 0; i--) {
+    var bt = new Date(NOW - i * DAY); bt.setHours(3, 12 + (i % 3), 0, 0);
+    backups.push({ name: 'lightbrowser-' + dayStr(bt.getTime()) + '-0312.sql.gz', size: Math.round((44.1 - i * 0.37) * 1048576 + ri(0, 400000)), created_at: iso(bt.getTime()) });
+  }
+  backups.reverse();
+  function weekly() {
+    var last = NDAYS - 1, s7 = sumKey(last - 6, last, 'signups'), sp = sumKey(last - 13, last - 7, 'signups');
+    var a7 = wauAt(last), ap = wauAt(last - 7), cr = crashData(14);
+    var c7 = cr.by_day.slice(7).reduce(function (s, x) { return s + x.n; }, 0), cp = cr.by_day.slice(0, 7).reduce(function (s, x) { return s + x.n; }, 0);
+    return {
+      week_start: daily[last - 6].day, signups: s7, signups_delta_pct: r1((s7 - sp) / sp * 100), active_7d: a7, active_delta_pct: r1((a7 - ap) / ap * 100),
+      top_sites_gained: [['chatgpt.com', 1843], ['tkt.ge', 1127], ['wolt.com', 906], ['myauto.ge', 611], ['claude.ai', 488]].map(function (x) { return { host: x[0], delta: x[1] }; }),
+      open_reports: { vuln: reports.filter(function (r) { return ['fixed', 'wontfix', 'duplicate'].indexOf(r.status) < 0; }).length, filter: filterReports.filter(function (r) { return r.status !== 'done'; }).length, feedback: feedback.filter(function (f) { return f.status === 'new'; }).length },
+      crashes: c7, crashes_delta_pct: r1((c7 - cp) / cp * 100), alerts_unread: alerts.filter(function (a) { return !a.read && alertSettings.muted_kinds.indexOf(a.kind) < 0; }).length
+    };
+  }
+  function exportCsv(kind, P) {
+    var rows;
+    if (kind === 'users') {
+      needRole('admin');
+      var withEmail = P.get('email') === '1';
+      if (withEmail) needRole('owner');
+      rows = users.slice(0, 400).map(function (u) {
+        var r = { id: u.id, created_at: u.created_at, last_active: u.last_sync || '', devices: u.devices, platforms: u.devices > 1 ? 'Windows;Linux' : 'Windows', versions: '1.4.2', locked: u.locked ? 1 : 0 };
+        if (withEmail) r.email = u.email;
+        return r;
+      });
+    } else if (kind === 'feedback') rows = feedback.map(function (f) { return { id: f.id, at: f.at, status: f.status, version: f.version, platform: f.platform, lang: f.lang, text: f.text }; });
+    else if (kind === 'audit') { needRole('admin'); rows = audit.map(function (a) { return { at: a.at, admin: a.admin_email, action: a.action, target: a.target, detail: a.detail }; }); }
+    else if (kind === 'crashes') rows = crashData(+P.get('days') || 30, P.get('version') || '').by_day;
+    else if (kind === 'analytics') rows = analyticsUsers(+P.get('days') || 90).series;
+    else throw err(400, 'kind must be users, feedback, audit, crashes or analytics');
+    log('export.csv', kind, P.toString());
+    return { body: csv(rows), type: 'text/csv' };
+  }
+
   // ---------- helpers ----------
   function page(list, P) { var off = +P.get('offset') || 0, lim = Math.min(200, +P.get('limit') || 50); return { items: clone(list.slice(off, off + lim)), total: list.length }; }
   function sortBy(list, key, dir) {
@@ -339,9 +540,22 @@
       return { mfa_required: true, mfa_token: 'mfa.' + btoa(body.email) };
     }
     if (p === '/auth/mfa' && method === 'POST') {
-      if (!/^\d{6}$/.test(body.code || '')) throw err(401, 'Wrong code.');
+      if (body.recovery_code != null) {
+        if (!/^[a-z2-7]{4}-[a-z2-7]{4}-[a-z2-7]{2}$/.test(String(body.recovery_code))) throw err(401, 'Wrong recovery code.');
+        security.recovery_codes_left = Math.max(0, security.recovery_codes_left - 1);
+        addAlert('recovery_code_used', 'warning', 'Recovery code used', 'A recovery code was used to sign in. ' + security.recovery_codes_left + ' codes left.');
+      } else if (!/^\d{6}$/.test(body.code || '')) throw err(401, 'Wrong code.');
       var email = ''; try { email = atob(String(body.mfa_token).slice(4)); } catch (e) { email = 'owner@lightbrowser.net'; }
       return session(email, roleFromEmail(email));
+    }
+    if (p === '/auth/passkey/options' && method === 'POST') {
+      if (!/^mfa\./.test(String(body.mfa_token || ''))) throw err(401, 'Session ended.');
+      return { challenge: b64u(43), timeout: 60000, rpId: 'lightbrowser.net', userVerification: 'preferred', allowCredentials: security.passkeys.map(function () { return { id: b64u(22), type: 'public-key', transports: ['internal', 'usb'] }; }) };
+    }
+    if (p === '/auth/passkey' && method === 'POST') {
+      if (!body.response || !body.response.id) throw err(401, 'The passkey was not accepted.');
+      var pem = ''; try { pem = atob(String(body.mfa_token).slice(4)); } catch (e) { pem = 'owner@lightbrowser.net'; }
+      return session(pem, roleFromEmail(pem));
     }
     if (p === '/auth/refresh' && method === 'POST') {
       var mm = String(body.refresh || '').match(/^mock-refresh\.(\w+)\.(.*)$/);
@@ -625,6 +839,98 @@
         return Object.assign(clone(adm), outA);
       }
       if (method === 'DELETE') { ADMINS = ADMINS.filter(function (a) { return String(a.id) !== m[1]; }); log('admin.remove', m[1]); return { ok: true }; }
+    }
+    // round 2
+    if (p === '/analytics/users') return analyticsUsers(+P.get('days') || 90);
+    if (p === '/analytics/weekly') return weekly();
+    if (p === '/analytics/releases') return releasesHealth(+P.get('days') || 90);
+    if (p === '/analytics/export.csv') return exportCsv(P.get('kind'), P);
+    if (p === '/crashes') return crashData(+P.get('days') || 30, P.get('version') || '');
+    if (p === '/flags') {
+      if (method === 'GET') return { items: clone(flags) };
+      needRole('admin');
+      if (!/^[a-z][a-z0-9_.-]{1,63}$/.test(body.key || '')) throw err(400, 'key must be 2-64 chars [a-z0-9_.-]', { field: 'key' });
+      if (flags.some(function (f) { return f.key === body.key; })) throw err(409, 'A flag with this key exists.', { field: 'key' });
+      var nf = Object.assign({ description: '', enabled: false, percent: 0, min_version: '', platforms: '' }, body, { updated_at: iso(Date.now()), updated_by: me.email });
+      flags.push(nf); log('flag.create', nf.key); return nf;
+    }
+    if ((m = p.match(/^\/flags\/([^/]+)$/))) {
+      needRole('admin');
+      var fk = decodeURIComponent(m[1]), fl = flags.filter(function (f) { return f.key === fk; })[0];
+      if (!fl) throw err(404, 'No such flag.');
+      if (method === 'PATCH') {
+        if (body.percent != null && (body.percent < 0 || body.percent > 100)) throw err(400, 'percent must be 0-100', { field: 'percent' });
+        Object.assign(fl, body, { key: fk, updated_at: iso(Date.now()), updated_by: me.email }); log('flag.update', fk, JSON.stringify(body)); return clone(fl);
+      }
+      if (method === 'DELETE') { flags = flags.filter(function (f) { return f.key !== fk; }); log('flag.delete', fk); return { ok: true }; }
+    }
+    if (p === '/alerts' && method === 'GET') {
+      var un = P.get('unread') === '1';
+      var al = alerts.filter(function (a) { return !un || (!a.read && alertSettings.muted_kinds.indexOf(a.kind) < 0); });
+      return { items: clone(al.slice(0, +P.get('limit') || 50)), unread: alerts.filter(function (a) { return !a.read && alertSettings.muted_kinds.indexOf(a.kind) < 0; }).length };
+    }
+    if (p === '/alerts/read' && method === 'POST') { alerts.forEach(function (a) { if (body.all || (body.ids || []).indexOf(a.id) >= 0) a.read = true; }); return { ok: true }; }
+    if (p === '/alerts/settings') {
+      if (method === 'GET') return clone(alertSettings);
+      needRole('admin');
+      alertSettings.muted_kinds = (body.muted_kinds || []).slice(); log('alerts.settings', 'muted', alertSettings.muted_kinds.join(',')); return clone(alertSettings);
+    }
+    if (p === '/me/security') return clone(security);
+    if (p === '/me/recovery-codes' && method === 'POST') {
+      if (!/^\d{6}$/.test(body.code || '')) throw err(401, 'The code is wrong or expired.', { field: 'code' });
+      var codes = [];
+      for (var rc = 0; rc < 10; rc++) codes.push(b32(4) + '-' + b32(4) + '-' + b32(2));
+      security.recovery_codes_left = 10; log('me.recovery_codes', me.email, 'new set'); return { codes: codes };
+    }
+    if (p === '/me/passkeys/options' && method === 'POST') {
+      if (!/^\d{6}$/.test(body.code || '')) throw err(401, 'The code is wrong or expired.', { field: 'code' });
+      return { challenge: b64u(43), rp: { name: 'Light Browser admin', id: 'lightbrowser.net' }, user: { id: b64u(16), name: me.email, displayName: me.email },
+        pubKeyCredParams: [{ alg: -8, type: 'public-key' }, { alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }], timeout: 60000, attestation: 'none',
+        excludeCredentials: security.passkeys.map(function () { return { id: b64u(22), type: 'public-key' }; }), authenticatorSelection: { residentKey: 'preferred', userVerification: 'preferred' } };
+    }
+    if (p === '/me/passkeys' && method === 'POST') {
+      if (!body.response || !body.name) throw err(400, 'name and response are required');
+      var pk = { id: Date.now(), name: String(body.name).slice(0, 64), created_at: iso(Date.now()), last_used: null };
+      security.passkeys.push(pk); addAlert('passkey_added', 'info', 'Passkey added', me.email + ' added the passkey ' + pk.name + '.'); log('me.passkey_add', pk.name); return { id: pk.id, name: pk.name };
+    }
+    if ((m = p.match(/^\/me\/passkeys\/(.+)$/)) && method === 'DELETE') { security.passkeys = security.passkeys.filter(function (k) { return String(k.id) !== m[1]; }); log('me.passkey_remove', m[1]); return { ok: true }; }
+    if (p === '/me/sessions') return { items: clone(mySessions) };
+    if (p === '/me/sessions/revoke-others' && method === 'POST') { mySessions = mySessions.filter(function (x) { return x.current; }); log('me.sessions_revoke_others', me.email); return { ok: true }; }
+    if ((m = p.match(/^\/me\/sessions\/(.+)$/)) && method === 'DELETE') {
+      var ms = mySessions.filter(function (x) { return String(x.id) === m[1]; })[0];
+      if (!ms) throw err(404, 'No such session.');
+      if (ms.current) throw err(409, 'Use sign out for the current session.');
+      mySessions = mySessions.filter(function (x) { return x !== ms; }); return { ok: true };
+    }
+    if (p === '/server/backups') {
+      needRole('owner');
+      if (method === 'GET') return { items: clone(backups), last_backup_at: backups[0] ? backups[0].created_at : null };
+      var nd2 = new Date();
+      var nb = { name: 'lightbrowser-' + dayStr(Date.now()) + '-' + String(nd2.getHours()).padStart(2, '0') + String(nd2.getMinutes()).padStart(2, '0') + '.sql.gz', size: Math.round(44.6 * 1048576 + ri(0, 300000)), created_at: iso(Date.now()) };
+      backups.unshift(nb); if (backups.length > 7) backups.pop(); log('backup.create', nb.name); return nb;
+    }
+    if ((m = p.match(/^\/server\/backups\/([^/]+)\/download$/)) && method === 'POST') {
+      needRole('owner');
+      if (!/^\d{6}$/.test(body.code || '')) throw err(401, 'The code is wrong or expired.', { field: 'code' });
+      var bn = decodeURIComponent(m[1]);
+      if (!backups.some(function (b) { return b.name === bn; })) throw err(404, 'No such backup.');
+      log('backup.download', bn);
+      return { body: '-- Light Browser logical backup. Demo file from mock mode, plain text.\n-- ' + bn + '\nINSERT INTO users (id, created_at) VALUES (1, NOW());\n', type: 'application/gzip' };
+    }
+    if ((m = p.match(/^\/filters\/versions\/(\d+)$/))) {
+      var fv2 = filterVersions.filter(function (x) { return x.version === +m[1]; })[0];
+      if (!fv2) throw err(404, 'No such version.');
+      return clone(fv2);
+    }
+    if ((m = p.match(/^\/filter-reports\/([^/]+)\/exception$/)) && method === 'POST') {
+      needRole('admin');
+      var hostx = String(body.host || '').toLowerCase();
+      if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,62}$/.test(hostx)) throw err(400, 'host is not valid', { field: 'host' });
+      var curv = filterVersions[filterVersions.length - 1], nv2 = curv.version + 1;
+      filterVersions.push({ version: nv2, at: iso(Date.now()), admin: me.email, text: curv.text + '\n@@||' + hostx + '^$document' });
+      filterReports.forEach(function (x) { if (x.id === m[1]) x.status = 'done'; });
+      addAlert('filters_published', 'info', 'Filters published, version ' + nv2, me.email + ' added an exception for ' + hostx + '.');
+      log('filters.exception', hostx, 'version ' + nv2); return { version: nv2 };
     }
     throw err(404, 'The mock has no answer for ' + method + ' ' + p + '.');
   }
