@@ -96,50 +96,5 @@ def perf_extra(lang):
     return "\n".join(out)
 
 def page(lang):
-    s = C[lang]
-    groups = []
-    for title, sub, unit, vals, top in GROUPS[lang]:
-        rows = "".join(f'<li{" class=\"me\"" if i == 0 else ""}><span class="bn">{n}</span><span class="bt"><i style="--w:{max(1.5, v / top * 100):.1f}%"></i></span><b>{fmt(v, lang)} <small>{unit}</small></b></li>' for i, (n, v) in enumerate(zip(NAMES, vals)))
-        groups.append(f'        <figure class="bgrp reveal"><figcaption><b>{title}</b><span>{sub}</span></figcaption><ul class="bars">{rows}</ul></figure>')
-    why = "\n".join(f'        <div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in s["why"])
-    honest = "".join(f"<li>{x}</li>" for x in s["honest"])
-    method = "".join(f"<li>{x}</li>" for x in s["method"])
-    extra = perf_extra(lang)
-    main = page_head(s["k"], s["h1"], s["lead"], f'      <p class="updated">{s["date"]}</p>') + f'''
-    <section class="block">
-      <header class="sec-h"><h2>{s["ch_h"]}</h2><p class="intro">{s["ch_p"]}</p></header>
-      <div class="bench-grid">
-{chr(10).join(groups)}
-      </div>
-    </section>
-
-    <section class="block">
-      <header class="sec-h"><h2>{s["why_h"]}</h2></header>
-      <div class="cards two">
-{why}
-      </div>
-    </section>
-
-    <section class="block" id="resources">
-      <header class="sec-h"><h2>{s["rm_h"]}</h2><p class="intro">{s["rm_p"]}</p></header>
-{extra}
-    </section>
-
-    <section class="block">
-      <div class="honest">
-        <h3>{s["honest_h"]}</h3>
-        <ul>{honest}</ul>
-      </div>
-      <div class="honest">
-        <h3>{s["method_h"]}</h3>
-        <ul>{method}</ul>
-      </div>
-    </section>
-
-    <section class="block">
-      <header class="sec-h"><h2>{s["ai_h"]}</h2><p class="intro">{s["ai_p"]}</p></header>
-      <a class="btn ghost" href="{href("ai/", lang)}#bench">{s["ai_l"]} {ICON["arrow"]}</a>
-    </section>
-
-{cta_band(lang)}'''
-    return dict(title=s["title"], desc=s["desc"], main=main, cls="sub")
+    import perf_page
+    return dict(title=C[lang]["title"], desc=C[lang]["desc"], main=perf_page.body(lang, C[lang]), cls="sub")

@@ -229,3 +229,24 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+// Chart tooltips: any element with data-tip (SVG points, bars). Mouse, touch and keyboard focus.
+(function () {
+  var tip;
+  function show(el, x, y) {
+    if (!tip) { tip = document.createElement('div'); tip.className = 'ch-tip'; tip.setAttribute('role', 'status'); document.body.appendChild(tip); }
+    tip.textContent = el.getAttribute('data-tip');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(innerWidth - w - 8, Math.max(8, x - w / 2)) + 'px';
+    tip.style.top = Math.max(8, y - h - 14) + 'px';
+    tip.classList.add('on');
+  }
+  function hide() { if (tip) tip.classList.remove('on'); }
+  function at(e) { return e.target.closest && e.target.closest('[data-tip]'); }
+  document.addEventListener('pointerover', function (e) { var el = at(e); if (el) show(el, e.clientX, e.clientY); });
+  document.addEventListener('pointermove', function (e) { var el = at(e); if (el) show(el, e.clientX, e.clientY); else hide(); });
+  document.addEventListener('pointerleave', hide);
+  document.addEventListener('focusin', function (e) { var el = at(e); if (!el) return; var r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.top); });
+  document.addEventListener('focusout', hide);
+  addEventListener('scroll', hide, { passive: true });
+})();

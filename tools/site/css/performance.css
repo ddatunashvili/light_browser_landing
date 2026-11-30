@@ -1,5 +1,4 @@
 .honest + .honest { margin-top: 18px; }
-#resources table.data td:first-child, #resources table.data th:first-child { min-width: 190px; }
-#resources table.data td { white-space: normal; }
-#resources table.data td.num { white-space: nowrap; }
-#resources .shots2 { margin-bottom: 40px; }
+.ch-grid.one { grid-template-columns: minmax(0, 1fr); }
+.block.first { padding-top: 64px; }
+.bench-grid .ch-bars { margin: 0; }

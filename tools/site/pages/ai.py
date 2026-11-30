@@ -96,8 +96,35 @@ def fmt(n, lang):
     s = f"{n:,}"
     return s.replace(",", " ") if lang == "ka" else s
 
+TOOLS = ["Light Browser", "Playwright MCP", "Claude in Chrome"]
+# tokens per task (5 pages): LB, Playwright MCP, Claude in Chrome
+TOK = [("read", 6154, 80842, 8762), ("struct", 10496, 80842, 15206), ("recheck", 25, 80842, 15206), ("hn", 855, 12388, 4466), ("all5", 6479, 80361, 9067)]
+AX = {
+ "en": dict(kpi=[("14×", "fewer tokens to scrape 30 stories", "855 vs 12,388 with Playwright MCP"),
+                 ("1.8 s", "to read 5 pages in parallel", "Playwright MCP 7.5 s, one after another"),
+                 ("205", "pages per minute with 8 agents", "Playwright MCP 149"),
+                 ("3.6 GB", "for 8 agents at once", "Playwright MCP 8.7 GB, 104 processes")],
+            tok_p="Fewer is better. Each task is scaled on its own, so bars compare tools within a task.",
+            tasks={"read": "Read the main text", "struct": "Page structure to act on", "recheck": "Check again after a change",
+                   "hn": "Scrape 30 Hacker News stories", "all5": "Read all 5 pages"},
+            thr_t="Throughput", thr_s="pages per minute, higher is better", mem_t="Peak memory", mem_s="whole process tree, lower is better",
+            agents="agents", ppm="pages/min", tv1="Show the token table", tv2="Show the multi-agent table", unit="tokens"),
+ "ka": dict(kpi=[("14×", "ნაკლები ტოკენი 30 სტატიის ამოსაღებად", "855, Playwright MCP-ში — 12 388"),
+                 ("1.8 წმ", "5 გვერდის პარალელურად წასაკითხად", "Playwright MCP — 7.5 წმ, თანმიმდევრობით"),
+                 ("205", "გვერდი წუთში 8 აგენტით", "Playwright MCP — 149"),
+                 ("3.6 GB", "8 აგენტზე ერთდროულად", "Playwright MCP — 8.7 GB, 104 პროცესი")],
+            tok_p="რაც ნაკლებია, მით უკეთესი. თითო ამოცანა საკუთარ მასშტაბშია, ამიტომ ზოლები ინსტრუმენტებს ერთი ამოცანის ფარგლებში ადარებს.",
+            tasks={"read": "მთავარი ტექსტის წაკითხვა", "struct": "გვერდის სტრუქტურა მოქმედებისთვის", "recheck": "ხელახალი შემოწმება ცვლილების შემდეგ",
+                   "hn": "Hacker News-ის 30 სტატიის ამოღება", "all5": "5-ვე გვერდის წაკითხვა"},
+            thr_t="გამტარუნარიანობა", thr_s="გვერდი წუთში, რაც მეტია, მით უკეთესი", mem_t="მეხსიერების პიკი", mem_s="ყველა პროცესის ჯამი, რაც ნაკლებია, მით უკეთესი",
+            agents="აგენტი", ppm="გვ./წთ", tv1="ტოკენების ცხრილის ჩვენება", tv2="რამდენიმე აგენტის ცხრილის ჩვენება", unit="ტოკენი"),
+}
+
 def page(lang):
-    s = C[lang]
+    import charts
+    s = C[lang]; X = AX[lang]
+    nf = (lambda v: f"{v:,}".replace(",", " ")) if lang == "ka" else (lambda v: f"{v:,}")
+    tokbars = [charts.rel_bars(X["tasks"][k], "", list(zip(TOOLS, [a, b, c])), X["unit"], fmtv=nf) for k, a, b, c in TOK]
     feats = "\n".join(f'        <div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in s["feats"])
     th = "".join(f'<th{" class=\"num\"" if i else ""}>{c}</th>' for i, c in enumerate(s["t1_cols"]))
     rows = "\n".join(f'          <tr><td>{a}</td><td class="num me-c"><b>{b}</b></td><td class="num">{c}</td><td class="num">{d}</td></tr>' for a, b, c, d in s["t1"])
@@ -141,27 +168,24 @@ def page(lang):
 
     <section class="block" id="bench">
       <header class="sec-h"><p class="kicker">{s["bench_k"]}</p><h2>{s["bench_h"]}</h2><p class="intro">{s["bench_p"]}</p></header>
+      {charts.tiles(X["kpi"])}
+
       <h3 class="tbl-h">{s["t1_h"]}</h3>
-      <div class="tbl-wrap"><table class="data ai-t">
-        <thead><tr>{th}</tr></thead>
-        <tbody>
-{rows}
-        </tbody>
-      </table></div>
+      <p class="tbl-intro">{X["tok_p"]}</p>
+      {charts.legend(TOOLS)}
+      <div class="bench-grid">
+{chr(10).join(tokbars)}
+      </div>
       <p class="tbl-cap">{s["t1_cap"]}</p>
+      {charts.table_view(X["tv1"], f'<div class="tbl-wrap"><table class="data ai-t"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>')}
 
       <h3 class="tbl-h">{s["m_h"]}</h3>
       <p class="tbl-intro">{s["m_p"]}</p>
-      <div class="bench-grid ai-bars">
-{chr(10).join(bars)}
+      <div class="ch-grid">
+        {charts.line_chart(X["thr_t"], X["thr_s"], [1, 2, 4, 8], X["agents"], [("Light Browser", [m[1] for m in MULTI]), ("Playwright MCP", [m[2] for m in MULTI])], X["ppm"], lambda v: f"{v:,.0f}", W=470)}
+        {charts.line_chart(X["mem_t"], X["mem_s"], [1, 2, 4, 8], X["agents"], [("Light Browser", [m[7] for m in MULTI]), ("Playwright MCP", [m[8] for m in MULTI])], "GB", lambda v: f"{v:g}", W=470)}
       </div>
-      <div class="tbl-wrap"><table class="data">
-        <thead><tr>{mth}</tr></thead>
-        <tbody>
-{chr(10).join(mrows)}
-        </tbody>
-      </table></div>
-      <p class="tbl-cap">{legend}</p>
+      {charts.table_view(X["tv2"], f'<div class="tbl-wrap"><table class="data"><thead><tr>{mth}</tr></thead><tbody>{chr(10).join(mrows)}</tbody></table></div><p class="tbl-cap">{legend}</p>')}
 
       <h3 class="tbl-h">{s["cap_h"]}</h3>
       <div class="tbl-wrap"><table class="data"><tbody>
