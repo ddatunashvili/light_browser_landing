@@ -160,7 +160,7 @@
     if (!S.mockReady) {
       S.mockReady = new Promise(function (res, rej) {
         var s = document.createElement('script');
-        s.src = 'mock.js';
+        s.src = 'mock.js?v=59080e32be';
         s.onload = function () { if (window.LBMock) res(window.LBMock); else rej(new Error('mock.js did not load')); };
         s.onerror = function () { rej(new Error('Could not load mock.js')); };
         document.head.appendChild(s);
