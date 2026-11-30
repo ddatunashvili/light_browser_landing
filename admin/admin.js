@@ -160,7 +160,7 @@
     if (!S.mockReady) {
       S.mockReady = new Promise(function (res, rej) {
         var s = document.createElement('script');
-        s.src = 'mock.js?v=59080e32be';
+        s.src = 'mock.js?v=7e1fd269b1';
         s.onload = function () { if (window.LBMock) res(window.LBMock); else rej(new Error('mock.js did not load')); };
         s.onerror = function () { rej(new Error('Could not load mock.js')); };
         document.head.appendChild(s);
@@ -948,149 +948,6 @@
     return wrap;
   }
 
-  // ---------- QR code (byte mode, ECC M, versions 1 to 25), after ISO/IEC 18004 ----------
-  var QR = (function () {
-    var ECC = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28];
-    var BLK = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21];
-    function rawModules(v) {
-      var r = (16 * v + 128) * v + 64;
-      if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; }
-      return r;
-    }
-    function dataCodewords(v) { return Math.floor(rawModules(v) / 8) - ECC[v] * BLK[v]; }
-    function gmul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 0xFF; }
-    function rsDivisor(deg) {
-      var r = []; for (var i = 0; i < deg - 1; i++) r.push(0); r.push(1);
-      var root = 1;
-      for (i = 0; i < deg; i++) {
-        for (var j = 0; j < r.length; j++) { r[j] = gmul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; }
-        root = gmul(root, 2);
-      }
-      return r;
-    }
-    function rsRemainder(data, div) {
-      var r = div.map(function () { return 0; });
-      data.forEach(function (b) { var f = b ^ r.shift(); r.push(0); div.forEach(function (c, i) { r[i] ^= gmul(c, f); }); });
-      return r;
-    }
-    function bit(x, i) { return ((x >>> i) & 1) !== 0; }
-    function encode(text) {
-      var bytes = Array.prototype.slice.call(new TextEncoder().encode(text));
-      var ver = 1;
-      for (; ver <= 25; ver++) if (4 + (ver < 10 ? 8 : 16) + bytes.length * 8 <= dataCodewords(ver) * 8) break;
-      if (ver > 25) throw new Error('Text too long for a QR code');
-      var bits = [];
-      function put(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
-      put(4, 4); put(bytes.length, ver < 10 ? 8 : 16);
-      bytes.forEach(function (b) { put(b, 8); });
-      var cap = dataCodewords(ver) * 8;
-      put(0, Math.min(4, cap - bits.length));
-      put(0, (8 - bits.length % 8) % 8);
-      for (var padb = 0xEC; bits.length < cap; padb ^= 0xEC ^ 0x11) put(padb, 8);
-      var data = [], i, j;
-      for (i = 0; i < bits.length; i += 8) { var v = 0; for (j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; data.push(v); }
-      var nb = BLK[ver], el = ECC[ver], raw = Math.floor(rawModules(ver) / 8);
-      var nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = rsDivisor(el), blocks = [], k = 0;
-      for (i = 0; i < nb; i++) {
-        var dat = data.slice(k, k + shortLen - el + (i < nShort ? 0 : 1)); k += dat.length;
-        var ecc = rsRemainder(dat, div);
-        if (i < nShort) dat.push(0);
-        blocks.push(dat.concat(ecc));
-      }
-      var all = [];
-      for (i = 0; i < blocks[0].length; i++) for (j = 0; j < nb; j++) if (i !== shortLen - el || j >= nShort) all.push(blocks[j][i]);
-      var size = ver * 4 + 17, mod = [], fn = [];
-      for (i = 0; i < size; i++) { mod.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
-      function setF(x, y, d) { mod[y][x] = d; fn[y][x] = true; }
-      for (i = 0; i < size; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
-      function finder(cx, cy) {
-        for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
-          var d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy;
-          if (x >= 0 && x < size && y >= 0 && y < size) setF(x, y, d !== 2 && d !== 4);
-        }
-      }
-      finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
-      var pos = [];
-      if (ver > 1) {
-        var na = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2;
-        pos = [6]; for (var p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p);
-      }
-      pos.forEach(function (a, ai) {
-        pos.forEach(function (b, bi2) {
-          if ((ai === 0 && bi2 === 0) || (ai === 0 && bi2 === pos.length - 1) || (ai === pos.length - 1 && bi2 === 0)) return;
-          for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) setF(a + dx, b + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
-        });
-      });
-      function format(mask) {
-        var d = mask, r = d; // ECC level M: format bits 00
-        for (var i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
-        var b = ((d << 10) | r) ^ 0x5412;
-        for (i = 0; i <= 5; i++) setF(8, i, bit(b, i));
-        setF(8, 7, bit(b, 6)); setF(8, 8, bit(b, 7)); setF(7, 8, bit(b, 8));
-        for (i = 9; i < 15; i++) setF(14 - i, 8, bit(b, i));
-        for (i = 0; i < 8; i++) setF(size - 1 - i, 8, bit(b, i));
-        for (i = 8; i < 15; i++) setF(8, size - 15 + i, bit(b, i));
-        setF(8, size - 8, true);
-      }
-      format(0);
-      if (ver >= 7) {
-        var rr = ver; for (i = 0; i < 12; i++) rr = (rr << 1) ^ ((rr >>> 11) * 0x1F25);
-        var vb = (ver << 12) | rr;
-        for (i = 0; i < 18; i++) { var bb = bit(vb, i), a = size - 11 + i % 3, c = Math.floor(i / 3); setF(a, c, bb); setF(c, a, bb); }
-      }
-      var bi = 0;
-      for (var right = size - 1; right >= 1; right -= 2) {
-        if (right === 6) right = 5;
-        for (var vert = 0; vert < size; vert++) for (j = 0; j < 2; j++) {
-          var x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
-          if (!fn[y][x] && bi < all.length * 8) { mod[y][x] = bit(all[bi >>> 3], 7 - (bi & 7)); bi++; }
-        }
-      }
-      function applyMask(m) {
-        for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
-          var inv;
-          switch (m) {
-            case 0: inv = (x + y) % 2 === 0; break;
-            case 1: inv = y % 2 === 0; break;
-            case 2: inv = x % 3 === 0; break;
-            case 3: inv = (x + y) % 3 === 0; break;
-            case 4: inv = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; break;
-            case 5: inv = x * y % 2 + x * y % 3 === 0; break;
-            case 6: inv = (x * y % 2 + x * y % 3) % 2 === 0; break;
-            default: inv = ((x + y) % 2 + x * y % 3) % 2 === 0;
-          }
-          if (inv && !fn[y][x]) mod[y][x] = !mod[y][x];
-        }
-      }
-      function penalty() {
-        var s = 0, dark = 0, x, y, run, q;
-        for (y = 0; y < size; y++) { run = 1; for (x = 1; x <= size; x++) { if (x < size && mod[y][x] === mod[y][x - 1]) run++; else { if (run >= 5) s += run - 2; run = 1; } } }
-        for (x = 0; x < size; x++) { run = 1; for (y = 1; y <= size; y++) { if (y < size && mod[y][x] === mod[y - 1][x]) run++; else { if (run >= 5) s += run - 2; run = 1; } } }
-        for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++) { var c = mod[y][x]; if (c === mod[y][x + 1] && c === mod[y + 1][x] && c === mod[y + 1][x + 1]) s += 3; }
-        var pat = [true, false, true, true, true, false, true];
-        for (y = 0; y < size; y++) for (x = 0; x + 7 <= size; x++) {
-          var okR = true, okC = true;
-          for (q = 0; q < 7; q++) { if (mod[y][x + q] !== pat[q]) okR = false; if (mod[x + q][y] !== pat[q]) okC = false; }
-          if (okR) s += 40; if (okC) s += 40;
-        }
-        for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (mod[y][x]) dark++;
-        var total = size * size;
-        return s + (Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1) * 10;
-      }
-      var best = 0, bestScore = Infinity;
-      for (var m = 0; m < 8; m++) { applyMask(m); format(m); var sc = penalty(); if (sc < bestScore) { bestScore = sc; best = m; } applyMask(m); }
-      applyMask(best); format(best);
-      return { size: size, modules: mod };
-    }
-    function svgOf(text, px) {
-      var q = encode(text), n = q.size + 8, d = '';
-      for (var y = 0; y < q.size; y++) for (var x = 0; x < q.size; x++) if (q.modules[y][x]) d += 'M' + (x + 4) + ' ' + (y + 4) + 'h1v1h-1z';
-      return sv('svg', { class: 'lba-qr', viewBox: '0 0 ' + n + ' ' + n, width: px || 220, height: px || 220, role: 'img', 'aria-label': 'QR code for the authenticator app', 'shape-rendering': 'crispEdges' },
-        sv('rect', { width: n, height: n, fill: '#ffffff' }), sv('path', { d: d, fill: '#000000' }));
-    }
-    return { encode: encode, svg: svgOf };
-  })();
-
   // ---------- auth screens ----------
   function authShell(title, sub) {
     var app = clear($('#app'));
@@ -1106,7 +963,6 @@
   function msgBox(el, text, kind) { clear(el); if (text) el.appendChild(h('div', { class: 'lba-amsg ' + (kind || 'err'), role: 'alert' }, icon(kind === 'ok' ? 'check' : 'alert', 15), h('span', null, text))); }
   function showAuth(which, msg) {
     S.me = null;
-    if (which === 'setup' || location.hash === '#setup') return showSetup();
     var box = authShell('Sign in', 'Use your admin email and password. A code from your authenticator app comes next.');
     var m = h('div');
     var f = makeForm([
@@ -1116,7 +972,6 @@
     var go = btn('Continue', { kind: 'primary', submit: true });
     var form = h('form', { novalidate: true }, m, f.el, h('div', { class: 'lba-arow' }, go));
     box.appendChild(form);
-    box.appendChild(h('p', { class: 'lba-alink' }, 'Have a setup or invite token? ', h('a', { href: '#setup' }, 'Set up admin access')));
     if (msg) msgBox(m, msg, 'warn');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1155,65 +1010,6 @@
     });
     setTimeout(function () { inp.focus(); }, 30);
   }
-  /* Setup covers the first owner (token from the server log), invites and 2FA resets.
-     A linked admin types the current account password, which is not changed.
-     The token is spent only when POST /auth/mfa succeeds, so setup can be repeated. */
-  function showSetup() {
-    var box = authShell('Set up admin access', 'Use the one time token from the server log, from an invite, or from a 2FA reset.');
-    var m = h('div');
-    var f = makeForm([
-      { name: 'setup_token', label: 'Setup or invite token', required: true, mono: true, hint: 'From the server log at first start, or sent to you by the owner.' },
-      { name: 'email', label: 'Admin email', type: 'email', required: true, autocomplete: 'username', hint: 'The email the token was made for.' },
-      { name: 'linked', label: 'This email already has a Light Browser account', type: 'checkbox', hint: 'Then type that account password. The account is not changed.' },
-      { name: 'password', label: 'New admin password', type: 'password', required: true, autocomplete: 'new-password', hint: 'At least 12 characters. A long phrase is best.',
-        validate: function (v, all) { return !all.linked && v.length < 12 ? 'Use at least 12 characters.' : v.length > 256 ? 'Use at most 256 characters.' : ''; } },
-      { name: 'password2', label: 'Repeat password', type: 'password', autocomplete: 'new-password',
-        validate: function (v, all) { return !all.linked && v !== all.password ? 'The passwords do not match.' : ''; } }
-    ], { onInput: function () { sync(); } });
-    var linkedCb = f.input('linked'), pw = f.input('password'), pw2row = f.input('password2').closest('.lba-field');
-    var pwLabel = pw.closest('.lba-field').querySelector('.lba-flabel'), pwHint = pw.closest('.lba-field').querySelector('.lba-hint');
-    function sync() {
-      var linked = linkedCb.checked;
-      pw2row.hidden = linked;
-      pwLabel.firstChild.textContent = linked ? 'Current account password' : 'New admin password';
-      pwHint.textContent = linked ? 'The password you use for Light Browser sync. It stays the same.' : 'At least 12 characters. A long phrase is best.';
-      pw.setAttribute('autocomplete', linked ? 'current-password' : 'new-password');
-    }
-    sync();
-    var go = btn('Continue', { kind: 'primary', submit: true });
-    var form = h('form', { novalidate: true }, m, f.el, h('div', { class: 'lba-arow' }, go));
-    box.appendChild(form);
-    box.appendChild(h('p', { class: 'lba-alink' }, 'Already set up? ', h('a', { href: '#login' }, 'Sign in')));
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!f.validate()) return;
-      var v = f.values();
-      busy(go, api('POST', '/auth/setup', { setup_token: v.setup_token, email: v.email, password: v.password }, { noAuth: true }), null, true).then(function (d) {
-        clear(box);
-        var secret = String(d.totp_secret_base32 || ''), uri = String(d.totp_uri || '');
-        var qrHost = h('div', { class: 'lba-qrbox' });
-        try { qrHost.appendChild(QR.svg(uri, 220)); } catch (er) { qrHost.appendChild(emptyState('Could not draw the QR code. Use the secret below.')); }
-        box.appendChild(h('div', { class: 'lba-totp' },
-          d.linked_account ? h('div', { class: 'lba-amsg ok', role: 'status' }, icon('check', 15), h('span', null, 'Linked to your Light Browser account. Your password was not changed. Sign in with that account password.')) : null,
-          h('ol', { class: 'lba-steps' },
-            h('li', null, 'Open an authenticator app such as Aegis, 2FAS, Google Authenticator or 1Password.'),
-            h('li', null, 'Scan the QR code, or type the secret by hand.'),
-            h('li', null, 'Type the 6 digit code the app shows. Setup is finished only after this step.')),
-          qrHost,
-          h('div', { class: 'lba-field' }, h('span', { class: 'lba-flabel' }, 'Secret'), h('div', { class: 'lba-copyrow' }, h('code', { class: 'lba-secret' }, secret.replace(/(.{4})/g, '$1 ').trim()), copyBtn(secret))),
-          h('div', { class: 'lba-field' }, h('span', { class: 'lba-flabel' }, 'otpauth URI'), h('div', { class: 'lba-copyrow' }, h('code', { class: 'lba-uri' }, uri), copyBtn(uri))),
-          h('p', { class: 'lba-warnline' }, icon('alert', 14), 'This secret is shown once. Store it only in your authenticator app.')));
-        showMfa(d.mfa_token, v.email, box);
-        box.appendChild(h('p', { class: 'lba-alink' }, 'Code keeps failing? ',
-          h('a', { href: '#setup', onclick: function (ev) { ev.preventDefault(); showSetup(); } }, 'Start setup again'), ' with the same token. It makes a new secret.'));
-      }).catch(function (er) {
-        msgBox(m, er.status === 503 ? STATUS_TEXT[503]
-          : er.status === 400 && /12/.test(er.message) ? 'This email has no linked account, so it needs a new admin password of at least 12 characters.'
-          : er.status === 401 || er.status === 403 || er.status === 409 ? 'The token, email or password is wrong, or the token expired or was already used.' : er.message);
-      });
-    });
-  }
-
   // ---------- shell and routing ----------
   var SECTIONS = [
     { group: 'Overview', id: 'dashboard', label: 'Dashboard', icon: 'grid', render: secDashboard },
@@ -2837,20 +2633,9 @@
 
   // ---------- Admins ----------
   function isMe(r) { return String(r.id) === String(S.me.id) || r.email === S.me.email; }
-  // one time token view, used by invites and 2FA resets
-  function showToken(m, title, lead, token, expires) {
-    clear(m.body); clear(m.foot);
-    m.setTitle(title);
-    m.body.appendChild(h('p', null, lead));
-    m.body.appendChild(h('div', { class: 'lba-copyrow' }, h('code', { class: 'lba-secret' }, token || 'The server sent no token.'), token ? copyBtn(token) : null));
-    m.body.appendChild(h('p', { class: 'lba-warnline' }, icon('alert', 14), 'Shown once. It cannot be shown again. Send it over a private channel.'));
-    if (expires) m.body.appendChild(h('p', { class: 'lba-hint' }, 'Valid until ' + fmtDate(expires) + '. The person opens /admin/#setup and types it there.'));
-    m.foot.appendChild(btn('I saved it', { kind: 'primary', onClick: m.close }));
-  }
   function secAdmins(root) {
-    var addB = btn('Invite admin', { kind: 'primary', icon: 'plus' });
     var t = dataTable({
-      placeholder: 'Search admins', sort: ['created_at', 'asc'], caption: 'Admins', actions: addB,
+      placeholder: 'Search admins', sort: ['created_at', 'asc'], caption: 'Admins',
       columns: [
         { key: 'email', label: 'Email', sort: true, render: function (r) {
           return h('span', null, h('b', null, r.email), isMe(r) ? h('span', { class: 'lba-pill acc lba-ml' }, 'you') : null,
@@ -2871,41 +2656,16 @@
         { key: 'last_login', label: 'Last sign in', sort: true, date: true, render: function (r) { return r.last_login ? time(r.last_login) : h('span', { class: 'lba-faint' }, 'Never'); } },
         { key: 'x', label: '', render: function (r) {
           if (isMe(r)) return null;
-          var reset = btn('Reset 2FA', { small: true });
-          reset.addEventListener('click', function () {
-            confirmDlg({ title: 'Reset 2FA for ' + r.email + '?', text: 'Their sessions end now. They must enrol a new authenticator with a one time token before they can sign in again.', ok: 'Reset 2FA', danger: true }).then(function (y) {
-              if (!y) return;
-              busy(reset, api('PATCH', '/admins/' + enc(r.id), { reset_mfa: true })).then(function (d) {
-                var m = modal('2FA reset');
-                showToken(m, '2FA reset for ' + r.email, 'Send this one time token to ' + r.email + '. They use it on the setup page to enrol a new authenticator.', String(d && (d.invite_token || d.token) || ''), d && d.expires_at);
-                r.mfa_enrolled = false; t.refresh();
-              }).catch(function () {});
-            });
-          });
           var b = btn('Remove', { small: true, kind: 'danger-ghost' });
           b.addEventListener('click', function () {
             confirmDlg({ title: 'Remove ' + r.email + '?', text: 'Their sessions end now and they cannot sign in again.', ok: 'Remove admin', danger: true, typeText: r.email }).then(function (y) {
               if (y) busy(b, api('DELETE', '/admins/' + enc(r.id)), 'Admin removed').then(function () { t.remove(function (x) { return x.id === r.id; }); }).catch(function () {});
             });
           });
-          return h('span', { class: 'lba-btnrow' }, reset, b);
+          return h('span', { class: 'lba-btnrow' }, b);
         } }
       ],
       load: function () { return api('GET', '/admins'); }
-    });
-    addB.addEventListener('click', function () {
-      formModal('Invite an admin', [
-        { name: 'email', label: 'Email', type: 'email', required: true, hint: 'If this email has a Light Browser account, the admin is linked to it and signs in with that password.' },
-        { name: 'role', label: 'Role', type: 'select', options: [['viewer', 'Viewer: read only'], ['moderator', 'Moderator: sites, feedback, reports'], ['admin', 'Admin: everything except admins'], ['owner', 'Owner: everything']], value: 'viewer' }
-      ], function (v, f, m) {
-        return api('POST', '/admins', v).then(function (r) {
-          var token = String(r && (r.invite_token || r.token) || '');
-          showToken(m, 'Invite created', [ 'Send this one time token to ', h('b', null, v.email), '. ',
-            r && r.linked_account ? 'This email has a Light Browser account, so they set up 2FA with their account password.' : 'They choose an admin password and set up 2FA.' ], token, r && r.expires_at);
-          t.reload();
-          return false;
-        });
-      }, { ok: 'Create invite' });
     });
     root.appendChild(h('p', { class: 'lba-note' }, icon('key', 14), 'Viewer reads only. Moderator manages sites, feedback and reports. Admin does everything except admins. Owner does everything.'));
     root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
@@ -2919,8 +2679,7 @@
     startIdleWatch();
     window.addEventListener('hashchange', function () {
       if (S.me) route();
-      else if (location.hash === '#setup') showSetup();
-      else if (location.hash === '#login') showAuth('login');
+      else if (location.hash === '#setup' || location.hash === '#login') showAuth('login');
     });
     var h0 = location.hash;
     if (MOCK && h0 !== '#login' && h0 !== '#setup' && (!storedRefresh() || Q.get('as'))) {
@@ -2932,7 +2691,6 @@
         return;
       }
     }
-    if (h0 === '#setup') { showSetup(); return; }
     if (storedRefresh()) {
       refreshTokens().then(function () { return api('GET', '/me'); }).then(startSession, function (e) { showAuth('login', e && e.status === 503 ? STATUS_TEXT[503] : null); });
     } else showAuth('login');

@@ -55,9 +55,6 @@ body.ad.lba-noscroll { overflow: hidden; }
 .lba-amsg.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); background: color-mix(in srgb, var(--warn) 10%, transparent); }
 .lba-amsg .lba-ic { margin-top: 2px; }
 .lba-code6 { font: 600 1.5rem/1 var(--mono); letter-spacing: .4em; text-align: center; padding: 14px !important; }
-.lba-totp { display: grid; gap: 14px; }
-.lba-steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem; display: grid; gap: 4px; }
-.lba-qrbox { display: grid; place-items: center; padding: 6px; }
 .lba-qr { border-radius: 10px; background: #fff; max-width: 100%; height: auto; }
 .lba-copyrow { display: flex; gap: 8px; align-items: flex-start; }
 .lba-copyrow code { flex: 1; min-width: 0; word-break: break-all; padding: 8px 10px; line-height: 1.5; }
@@ -65,7 +62,6 @@ body.ad.lba-noscroll { overflow: hidden; }
 .lba-uri { font-size: .75rem !important; color: var(--muted); }
 .lba-warnline { display: flex; gap: 8px; align-items: center; color: var(--warn); font-size: .84rem; }
 .lba-mfa { border-top: 1px solid var(--bd); padding-top: 14px; }
-.lba-totp + .lba-mfa { margin-top: 2px; }
 
 /* ---------- shell ---------- */
 .lba-shell { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; }
