@@ -95,7 +95,7 @@
     server: 'M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01', key: 'M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zM15.5 7.5l3 3L22 7l-3-3'
   };
   function icon(name, size) {
-    return sv('svg', { class: 'ad-ic', width: size || 16, height: size || 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' },
+    return sv('svg', { class: 'lba-ic', width: size || 16, height: size || 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' },
       sv('path', { d: ICONS[name] || ICONS.info }));
   }
 
@@ -139,7 +139,7 @@
     return d ? d + 'd ' + hh + 'h' : hh ? hh + 'h ' + m + 'm' : m + 'm';
   }
   function time(v) { var d = toDate(v); return h('time', { datetime: d ? d.toISOString() : '', title: fmtDate(v) }, ago(v)); }
-  function dateCell(v) { return toDate(v) ? h('span', { class: 'ad-mono', title: ago(v) }, fmtDate(v)) : h('span', { class: 'ad-faint' }, 'Never'); }
+  function dateCell(v) { return toDate(v) ? h('span', { class: 'lba-mono', title: ago(v) }, fmtDate(v)) : h('span', { class: 'lba-faint' }, 'Never'); }
   function cut(s, n) { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
   function isoLocal(v) { var d = toDate(v); if (!d) return ''; return fmtDay(d) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
 
@@ -279,10 +279,10 @@
 
   // ---------- toasts, layers, dialogs ----------
   function toast(msg, kind) {
-    var box = $('#ad-toasts');
-    var t = h('div', { class: 'ad-toast ' + (kind || 'ok'), role: kind === 'err' ? 'alert' : 'status' },
+    var box = $('#lba-toasts');
+    var t = h('div', { class: 'lba-toast ' + (kind || 'ok'), role: kind === 'err' ? 'alert' : 'status' },
       icon(kind === 'err' ? 'alert' : kind === 'warn' ? 'info' : 'check'), h('span', null, msg),
-      h('button', { class: 'ad-x', type: 'button', 'aria-label': 'Dismiss', onclick: function () { t.remove(); } }, icon('x', 14)));
+      h('button', { class: 'lba-x', type: 'button', 'aria-label': 'Dismiss', onclick: function () { t.remove(); } }, icon('x', 14)));
     box.appendChild(t);
     setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 300); }, kind === 'err' ? 7000 : 4000);
   }
@@ -302,16 +302,16 @@
   function layer(kind, title, opt) {
     opt = opt || {};
     var prev = document.activeElement;
-    var scrim = h('div', { class: 'ad-scrim2 ' + kind });
-    var titleEl = h('h2', { class: 'ad-ltitle', id: 'lt' + Date.now() }, title);
-    var closeBtn = h('button', { class: 'ad-x', type: 'button', 'aria-label': 'Close' }, icon('x', 18));
-    var body = h('div', { class: 'ad-lbody' });
-    var foot = h('div', { class: 'ad-lfoot' });
-    var head = h('div', { class: 'ad-lhead' }, h('div', { class: 'ad-lht' }, titleEl, opt.sub ? h('p', { class: 'ad-lsub' }, opt.sub) : null), closeBtn);
-    var panel = h('div', { class: 'ad-' + kind + (opt.wide ? ' wide' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleEl.id }, head, body, foot);
+    var scrim = h('div', { class: 'lba-scrim2 ' + kind });
+    var titleEl = h('h2', { class: 'lba-ltitle', id: 'lt' + Date.now() }, title);
+    var closeBtn = h('button', { class: 'lba-x', type: 'button', 'aria-label': 'Close' }, icon('x', 18));
+    var body = h('div', { class: 'lba-lbody' });
+    var foot = h('div', { class: 'lba-lfoot' });
+    var head = h('div', { class: 'lba-lhead' }, h('div', { class: 'lba-lht' }, titleEl, opt.sub ? h('p', { class: 'lba-lsub' }, opt.sub) : null), closeBtn);
+    var panel = h('div', { class: 'lba-' + kind + (opt.wide ? ' wide' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleEl.id }, head, body, foot);
     scrim.appendChild(panel);
     document.body.appendChild(scrim);
-    document.body.classList.add('ad-noscroll');
+    document.body.classList.add('lba-noscroll');
     var L = {
       panel: panel, body: body, foot: foot, head: head, closed: false, onClose: null,
       close: function () {
@@ -319,7 +319,7 @@
         scrim.classList.add('out');
         setTimeout(function () { scrim.remove(); }, 180);
         S.layers = S.layers.filter(function (x) { return x !== L; });
-        if (!S.layers.length) document.body.classList.remove('ad-noscroll');
+        if (!S.layers.length) document.body.classList.remove('lba-noscroll');
         if (prev && prev.focus && document.contains(prev)) prev.focus();
         if (L.onClose) L.onClose();
       },
@@ -333,13 +333,13 @@
   }
   function closeAllLayers() { S.layers.slice().forEach(function (l) { l.close(); }); }
   function drawer(title, opt) {
-    S.layers.filter(function (l) { return l.panel.classList.contains('ad-drawer'); }).forEach(function (l) { l.close(); });
+    S.layers.filter(function (l) { return l.panel.classList.contains('lba-drawer'); }).forEach(function (l) { l.close(); });
     return layer('drawer', title, opt);
   }
   function modal(title, opt) { return layer('modal', title, opt); }
   function btn(label, opt) {
     opt = opt || {};
-    var b = h('button', { type: opt.submit ? 'submit' : 'button', class: 'ad-btn ' + (opt.kind || 'ghost') + (opt.small ? ' sm' : ''), disabled: !!opt.disabled, title: opt.title, 'aria-label': opt.aria },
+    var b = h('button', { type: opt.submit ? 'submit' : 'button', class: 'lba-btn ' + (opt.kind || 'ghost') + (opt.small ? ' sm' : ''), disabled: !!opt.disabled, title: opt.title, 'aria-label': opt.aria },
       opt.icon ? icon(opt.icon, opt.small ? 14 : 16) : null, label ? h('span', null, label) : null);
     if (opt.onClick) b.addEventListener('click', opt.onClick);
     return b;
@@ -354,11 +354,11 @@
     return new Promise(function (resolve) {
       var m = modal(o.title || 'Are you sure?');
       var done = false;
-      m.body.appendChild(h('p', { class: 'ad-ctext' }, o.text || ''));
+      m.body.appendChild(h('p', { class: 'lba-ctext' }, o.text || ''));
       var input = null;
       if (o.typeText) {
-        input = h('input', { class: 'ad-input', type: 'text', autocomplete: 'off', spellcheck: false, 'aria-label': 'Type to confirm' });
-        m.body.appendChild(h('label', { class: 'ad-field' }, h('span', { class: 'ad-flabel' }, 'Type ', h('b', { class: 'ad-mono' }, o.typeText), ' to confirm'), input));
+        input = h('input', { class: 'lba-input', type: 'text', autocomplete: 'off', spellcheck: false, 'aria-label': 'Type to confirm' });
+        m.body.appendChild(h('label', { class: 'lba-field' }, h('span', { class: 'lba-flabel' }, 'Type ', h('b', { class: 'lba-mono' }, o.typeText), ' to confirm'), input));
       }
       var ok = btn(o.ok || 'Confirm', { kind: o.danger ? 'danger' : 'primary', disabled: !!o.typeText });
       var cancel = btn('Cancel');
@@ -373,18 +373,18 @@
 
   // ---------- loading and error states ----------
   function skeleton(rows, kind) {
-    var w = h('div', { class: 'ad-skel ' + (kind || ''), 'aria-busy': 'true', 'aria-label': 'Loading' });
-    for (var i = 0; i < (rows || 4); i++) w.appendChild(h('div', { class: 'ad-sk' }));
+    var w = h('div', { class: 'lba-skel ' + (kind || ''), 'aria-busy': 'true', 'aria-label': 'Loading' });
+    for (var i = 0; i < (rows || 4); i++) w.appendChild(h('div', { class: 'lba-sk' }));
     return w;
   }
   function errorState(e, retry) {
     var status = e && e.status;
     var title = status === 403 ? 'No access' : status === 501 ? 'Not configured' : status === 503 ? 'Admin API not configured' : status === 404 ? 'Not available yet' : 'Could not load this';
-    return h('div', { class: 'ad-err', role: 'alert' }, icon(status === 403 ? 'lock' : 'alert', 22),
+    return h('div', { class: 'lba-err', role: 'alert' }, icon(status === 403 ? 'lock' : 'alert', 22),
       h('div', null, h('b', null, title), h('p', null, e && e.message ? e.message : 'Unknown error.')),
       retry ? btn('Try again', { icon: 'refresh', small: true, onClick: retry }) : null);
   }
-  function emptyState(text) { return h('div', { class: 'ad-empty' }, icon('info', 18), h('span', null, text || 'Nothing here yet.')); }
+  function emptyState(text) { return h('div', { class: 'lba-empty' }, icon('info', 18), h('span', null, text || 'Nothing here yet.')); }
   // load(): Promise, render(data, el)
   function loadBlock(el, load, render, rows, kind) {
     function run() {
@@ -398,14 +398,14 @@
   // ---------- small UI pieces ----------
   function card(title, opt) {
     opt = opt || {};
-    var body = h('div', { class: 'ad-cbody' });
-    var actions = h('div', { class: 'ad-cact' }, opt.actions || null);
-    var c = h('section', { class: 'ad-card' + (opt.cls ? ' ' + opt.cls : '') },
-      title || opt.actions ? h('header', { class: 'ad-chead' }, h('div', null, title ? h('h3', null, title) : null, opt.sub ? h('p', { class: 'ad-csub' }, opt.sub) : null), actions) : null, body);
+    var body = h('div', { class: 'lba-cbody' });
+    var actions = h('div', { class: 'lba-cact' }, opt.actions || null);
+    var c = h('section', { class: 'lba-card' + (opt.cls ? ' ' + opt.cls : '') },
+      title || opt.actions ? h('header', { class: 'lba-chead' }, h('div', null, title ? h('h3', null, title) : null, opt.sub ? h('p', { class: 'lba-csub' }, opt.sub) : null), actions) : null, body);
     c.body = body; c.actions = actions;
     return c;
   }
-  function pill(text, kind) { return h('span', { class: 'ad-pill ' + (kind || '') }, text); }
+  function pill(text, kind) { return h('span', { class: 'lba-pill ' + (kind || '') }, text); }
   var STATUS_KIND = {
     visible: 'ok', hidden: 'mute', banned: 'bad', review: 'warn', new: 'info', in_progress: 'warn', done: 'ok',
     locked: 'bad', active: 'ok', open: 'warn', triaged: 'info', fixed: 'ok', wont_fix: 'mute', disclosed: 'ok',
@@ -413,12 +413,12 @@
     owner: 'acc', admin: 'info', moderator: 'ok', viewer: 'mute', revoked: 'mute', error: 'bad', warn: 'warn', debug: 'mute'
   };
   function statusPill(s) { return pill(s === 'wontfix' ? 'will not fix' : String(s || 'unknown').replace(/_/g, ' '), STATUS_KIND[s] || 'mute'); }
-  function roleBadge(r) { return h('span', { class: 'ad-role ' + r, title: 'Your role' }, r); }
+  function roleBadge(r) { return h('span', { class: 'lba-role ' + r, title: 'Your role' }, r); }
   function kpi(label, value, sub, cls) {
-    return h('div', { class: 'ad-kpi' + (cls ? ' ' + cls : '') }, h('span', { class: 'ad-kl' }, label), h('b', { class: 'ad-kv' }, value), sub ? h('span', { class: 'ad-ks' }, sub) : null);
+    return h('div', { class: 'lba-kpi' + (cls ? ' ' + cls : '') }, h('span', { class: 'lba-kl' }, label), h('b', { class: 'lba-kv' }, value), sub ? h('span', { class: 'lba-ks' }, sub) : null);
   }
   function seg(options, value, onChange, label) {
-    var w = h('div', { class: 'ad-seg', role: 'group', 'aria-label': label || 'Choose' });
+    var w = h('div', { class: 'lba-seg', role: 'group', 'aria-label': label || 'Choose' });
     options.forEach(function (o) {
       var b = h('button', { type: 'button', 'aria-pressed': o[0] === value ? 'true' : 'false' }, o[1]);
       b.addEventListener('click', function () {
@@ -432,7 +432,7 @@
   function rangePicker(value, onChange) { return seg(RANGES, value, onChange, 'Time range'); }
   function selectEl(options, value, opt) {
     opt = opt || {};
-    var s = h('select', { class: 'ad-input ad-select' + (opt.small ? ' sm' : ''), 'aria-label': opt.label || 'Choose', disabled: !!opt.disabled });
+    var s = h('select', { class: 'lba-input lba-select' + (opt.small ? ' sm' : ''), 'aria-label': opt.label || 'Choose', disabled: !!opt.disabled });
     options.forEach(function (o) {
       var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o;
       s.appendChild(h('option', { value: v, selected: String(v) === String(value) }, t));
@@ -441,9 +441,9 @@
     return s;
   }
   function tabs(list, initial, onSwitch) {
-    var bar = h('div', { class: 'ad-tabs', role: 'tablist' });
-    var panel = h('div', { class: 'ad-tabpanel', role: 'tabpanel' });
-    var wrap = h('div', { class: 'ad-tabwrap' }, bar, panel);
+    var bar = h('div', { class: 'lba-tabs', role: 'tablist' });
+    var panel = h('div', { class: 'lba-tabpanel', role: 'tabpanel' });
+    var wrap = h('div', { class: 'lba-tabwrap' }, bar, panel);
     var cur = null;
     function show(id) {
       var t = list.filter(function (x) { return x.id === id; })[0] || list[0];
@@ -454,7 +454,7 @@
       if (onSwitch) onSwitch(t.id);
     }
     list.forEach(function (t) {
-      var b = h('button', { type: 'button', role: 'tab', data: { id: t.id } }, t.label, t.count != null ? h('span', { class: 'ad-tcountb' }, t.count) : null);
+      var b = h('button', { type: 'button', role: 'tab', data: { id: t.id } }, t.label, t.count != null ? h('span', { class: 'lba-tcountb' }, t.count) : null);
       b.addEventListener('click', function () { show(t.id); });
       b.addEventListener('keydown', function (e) {
         var i = list.indexOf(t);
@@ -470,7 +470,7 @@
     return wrap;
   }
   function roNote(min) {
-    return h('p', { class: 'ad-ro' }, icon('lock', 14), 'Read only. Changes need the ' + min + ' role or higher.');
+    return h('p', { class: 'lba-ro' }, icon('lock', 14), 'Read only. Changes need the ' + min + ' role or higher.');
   }
   function copyBtn(getText, label) {
     return btn(label || 'Copy', {
@@ -483,7 +483,7 @@
   function saveFile(name, data, type) {
     var blob = data instanceof Blob ? data : new Blob([typeof data === 'string' ? data : JSON.stringify(data, null, 2)], { type: type || 'application/json' });
     var url = URL.createObjectURL(blob);
-    var a = h('a', { href: url, download: name, class: 'ad-hide' });
+    var a = h('a', { href: url, download: name, class: 'lba-hide' });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   }
@@ -494,7 +494,7 @@
     return api('GET', path, undefined, { raw: true }).then(function (r) { return r.blob(); }).then(function (b) { saveFile(name, b); });
   }
   function exportBtns(what, getRange) {
-    var w = h('div', { class: 'ad-exp', role: 'group', 'aria-label': 'Export ' + what });
+    var w = h('div', { class: 'lba-exp', role: 'group', 'aria-label': 'Export ' + what });
     ['csv', 'json'].forEach(function (f) {
       var b = btn(f.toUpperCase(), { icon: 'down', small: true, title: 'Export ' + what + ' as ' + f.toUpperCase() });
       b.addEventListener('click', function () { busy(b, doExport(what, getRange(), f), 'Export ready').catch(function () { /* toasted */ }); });
@@ -522,14 +522,14 @@
   function makeForm(fields, opt) {
     opt = opt || {};
     var inputs = {}, errs = {};
-    var el = h('div', { class: 'ad-form' + (opt.cols ? ' cols' : '') });
+    var el = h('div', { class: 'lba-form' + (opt.cols ? ' cols' : '') });
     fields.forEach(function (f) {
       var id = 'f-' + f.name + '-' + Math.random().toString(36).slice(2, 7);
       var inp, t = f.type || 'text';
-      if (t === 'textarea') inp = h('textarea', { class: 'ad-input' + (f.mono ? ' mono' : ''), rows: f.rows || 4, spellcheck: !f.mono });
+      if (t === 'textarea') inp = h('textarea', { class: 'lba-input' + (f.mono ? ' mono' : ''), rows: f.rows || 4, spellcheck: !f.mono });
       else if (t === 'select') inp = selectEl(f.options || [], f.value, { label: f.label });
-      else if (t === 'checkbox') inp = h('input', { type: 'checkbox', class: 'ad-cb' });
-      else inp = h('input', { class: 'ad-input' + (f.mono ? ' mono' : ''), type: t === 'tags' || t === 'host' ? 'text' : t === 'datetime' ? 'datetime-local' : t, autocomplete: f.autocomplete || 'off', spellcheck: false });
+      else if (t === 'checkbox') inp = h('input', { type: 'checkbox', class: 'lba-cb' });
+      else inp = h('input', { class: 'lba-input' + (f.mono ? ' mono' : ''), type: t === 'tags' || t === 'host' ? 'text' : t === 'datetime' ? 'datetime-local' : t, autocomplete: f.autocomplete || 'off', spellcheck: false });
       inp.id = id;
       if (f.placeholder) inp.placeholder = f.placeholder;
       if (f.min != null) inp.min = f.min;
@@ -539,15 +539,15 @@
       if (f.disabled || opt.readOnly) inp.disabled = true;
       if (f.inputmode) inp.setAttribute('inputmode', f.inputmode);
       setVal(inp, f, f.value);
-      var err = h('span', { class: 'ad-ferr', id: id + '-e', 'aria-live': 'polite' });
+      var err = h('span', { class: 'lba-ferr', id: id + '-e', 'aria-live': 'polite' });
       inp.setAttribute('aria-describedby', id + '-e');
       inp.addEventListener('input', function () { if (err.textContent) { err.textContent = ''; inp.removeAttribute('aria-invalid'); } if (opt.onInput) opt.onInput(); });
       inp.addEventListener('change', function () { if (opt.onInput) opt.onInput(); });
       var row;
-      if (t === 'checkbox') row = h('div', { class: 'ad-field check' + (f.full ? ' full' : '') }, h('label', { class: 'ad-check', htmlFor: id }, inp, h('span', null, f.label)), f.hint ? h('span', { class: 'ad-hint' }, f.hint) : null, err);
-      else row = h('div', { class: 'ad-field' + (f.full || t === 'textarea' ? ' full' : '') },
-        h('label', { class: 'ad-flabel', htmlFor: id }, f.label, f.required ? h('span', { class: 'ad-req', 'aria-hidden': 'true' }, ' *') : null),
-        inp, f.hint ? h('span', { class: 'ad-hint' }, f.hint) : null, err);
+      if (t === 'checkbox') row = h('div', { class: 'lba-field check' + (f.full ? ' full' : '') }, h('label', { class: 'lba-check', htmlFor: id }, inp, h('span', null, f.label)), f.hint ? h('span', { class: 'lba-hint' }, f.hint) : null, err);
+      else row = h('div', { class: 'lba-field' + (f.full || t === 'textarea' ? ' full' : '') },
+        h('label', { class: 'lba-flabel', htmlFor: id }, f.label, f.required ? h('span', { class: 'lba-req', 'aria-hidden': 'true' }, ' *') : null),
+        inp, f.hint ? h('span', { class: 'lba-hint' }, f.hint) : null, err);
       inputs[f.name] = inp; errs[f.name] = err;
       el.appendChild(row);
     });
@@ -602,7 +602,7 @@
     opt = opt || {};
     var m = modal(title, { sub: opt.sub, wide: opt.wide });
     var f = makeForm(fields, { cols: opt.cols });
-    var formEl = h('form', { novalidate: true, class: 'ad-mform' }, f.el);
+    var formEl = h('form', { novalidate: true, class: 'lba-mform' }, f.el);
     m.body.appendChild(formEl);
     if (opt.extra) m.body.appendChild(opt.extra(f));
     var ok = btn(opt.ok || 'Save', { kind: opt.danger ? 'danger' : 'primary' });
@@ -626,15 +626,15 @@
      o.load(params) -> Promise of array or {items,total}. o.server: paging, search and sort happen on the server. */
   function dataTable(o) {
     var st = { q: '', sort: o.sort ? o.sort[0] : null, dir: o.sort ? o.sort[1] : 'desc', page: 0, size: o.pageSize || 25, all: [], total: 0, items: [], loading: false, seq: 0 };
-    var root = h('div', { class: 'ad-table' });
-    var search = o.search === false ? null : h('input', { type: 'search', class: 'ad-input ad-search', placeholder: o.placeholder || 'Search', 'aria-label': o.placeholder || 'Search' });
-    var count = h('span', { class: 'ad-tcount' });
-    var bar = h('div', { class: 'ad-tbar' }, search ? h('div', { class: 'ad-sbox' }, icon('search', 15), search) : null, o.toolbar || null, h('span', { class: 'ad-grow' }), count, o.actions || null);
+    var root = h('div', { class: 'lba-table' });
+    var search = o.search === false ? null : h('input', { type: 'search', class: 'lba-input lba-search', placeholder: o.placeholder || 'Search', 'aria-label': o.placeholder || 'Search' });
+    var count = h('span', { class: 'lba-tcount' });
+    var bar = h('div', { class: 'lba-tbar' }, search ? h('div', { class: 'lba-sbox' }, icon('search', 15), search) : null, o.toolbar || null, h('span', { class: 'lba-grow' }), count, o.actions || null);
     var thead = h('thead'), tbody = h('tbody');
-    var tbl = h('table', { class: 'ad-t' + (o.compact ? ' compact' : '') }, o.caption ? h('caption', { class: 'ad-sr' }, o.caption) : null, thead, tbody);
-    var pager = h('div', { class: 'ad-pager' });
+    var tbl = h('table', { class: 'lba-t' + (o.compact ? ' compact' : '') }, o.caption ? h('caption', { class: 'lba-sr' }, o.caption) : null, thead, tbody);
+    var pager = h('div', { class: 'lba-pager' });
     if (search || o.toolbar || o.actions) root.appendChild(bar);
-    root.appendChild(h('div', { class: 'ad-twrap' }, tbl));
+    root.appendChild(h('div', { class: 'lba-twrap' }, tbl));
     root.appendChild(pager);
 
     function head() {
@@ -645,7 +645,7 @@
         if (c.sort) {
           var active = st.sort === (c.sort === true ? c.key : c.sort);
           th.setAttribute('aria-sort', active ? (st.dir === 'asc' ? 'ascending' : 'descending') : 'none');
-          var b = h('button', { type: 'button', class: 'ad-sortb' + (active ? ' on' : '') }, c.label, h('span', { class: 'ad-sarr', 'aria-hidden': 'true' }, active ? (st.dir === 'asc' ? '▲' : '▼') : '⇅'));
+          var b = h('button', { type: 'button', class: 'lba-sortb' + (active ? ' on' : '') }, c.label, h('span', { class: 'lba-sarr', 'aria-hidden': 'true' }, active ? (st.dir === 'asc' ? '▲' : '▼') : '⇅'));
           b.addEventListener('click', function () {
             var k = c.sort === true ? c.key : c.sort;
             if (st.sort === k) st.dir = st.dir === 'asc' ? 'desc' : 'asc'; else { st.sort = k; st.dir = c.num || c.date ? 'desc' : 'asc'; }
@@ -681,7 +681,7 @@
       }
       clear(tbody);
       if (!items.length) {
-        tbody.appendChild(h('tr', null, h('td', { colSpan: o.columns.length, class: 'ad-tdempty' }, emptyState(st.q ? 'No results for this search.' : o.empty || 'Nothing here yet.'))));
+        tbody.appendChild(h('tr', null, h('td', { colSpan: o.columns.length, class: 'lba-tdempty' }, emptyState(st.q ? 'No results for this search.' : o.empty || 'Nothing here yet.'))));
       }
       items.forEach(function (r) {
         var tr = h('tr', { class: o.rowClass ? o.rowClass(r) : '' });
@@ -705,9 +705,9 @@
       var from = st.total ? st.page * st.size + 1 : 0, to = Math.min(st.total, (st.page + 1) * st.size);
       count.textContent = num(st.total) + (st.total === 1 ? ' row' : ' rows');
       var pages = Math.max(1, Math.ceil(st.total / st.size));
-      pager.appendChild(h('span', { class: 'ad-pinfo' }, num(from) + ' to ' + num(to) + ' of ' + num(st.total)));
-      pager.appendChild(h('span', { class: 'ad-grow' }));
-      pager.appendChild(h('label', { class: 'ad-psize' }, 'Rows', selectEl([10, 25, 50, 100], st.size, { small: true, label: 'Rows per page', onChange: function (v) { st.size = +v; st.page = 0; if (o.server) fetchData(); else view(); } })));
+      pager.appendChild(h('span', { class: 'lba-pinfo' }, num(from) + ' to ' + num(to) + ' of ' + num(st.total)));
+      pager.appendChild(h('span', { class: 'lba-grow' }));
+      pager.appendChild(h('label', { class: 'lba-psize' }, 'Rows', selectEl([10, 25, 50, 100], st.size, { small: true, label: 'Rows per page', onChange: function (v) { st.size = +v; st.page = 0; if (o.server) fetchData(); else view(); } })));
       var prev = btn('', { icon: 'up', small: true, aria: 'Previous page', disabled: st.page === 0 });
       prev.classList.add('rot');
       var next = btn('', { icon: 'dn', small: true, aria: 'Next page', disabled: st.page >= pages - 1 });
@@ -715,14 +715,14 @@
       prev.addEventListener('click', function () { st.page--; if (o.server) fetchData(); else view(); });
       next.addEventListener('click', function () { st.page++; if (o.server) fetchData(); else view(); });
       pager.appendChild(prev);
-      pager.appendChild(h('span', { class: 'ad-pnum' }, 'Page ' + (st.page + 1) + ' of ' + pages));
+      pager.appendChild(h('span', { class: 'lba-pnum' }, 'Page ' + (st.page + 1) + ' of ' + pages));
       pager.appendChild(next);
     }
     function skeletonRows() {
       clear(tbody);
       for (var i = 0; i < Math.min(st.size, 8); i++) {
-        var tr = h('tr', { class: 'ad-skrow' });
-        o.columns.forEach(function () { tr.appendChild(h('td', null, h('span', { class: 'ad-skc' }))); });
+        var tr = h('tr', { class: 'lba-skrow' });
+        o.columns.forEach(function () { tr.appendChild(h('td', null, h('span', { class: 'lba-skc' }))); });
         tbody.appendChild(tr);
       }
     }
@@ -741,7 +741,7 @@
         if (my !== st.seq) return;
         tbl.removeAttribute('aria-busy');
         clear(tbody); clear(pager); count.textContent = '';
-        tbody.appendChild(h('tr', null, h('td', { colSpan: o.columns.length, class: 'ad-tdempty' }, errorState(e, fetchData))));
+        tbody.appendChild(h('tr', null, h('td', { colSpan: o.columns.length, class: 'lba-tdempty' }, errorState(e, fetchData))));
       });
     }
     if (search) search.addEventListener('input', debounce(function () { st.q = search.value.trim(); st.page = 0; if (o.server) fetchData(); else view(); }, o.server ? 350 : 120));
@@ -768,13 +768,13 @@
     return [v, v / 4];
   }
   function chartWrap(svg, legend) {
-    var tip = h('div', { class: 'ad-tip', role: 'status', hidden: true });
-    var w = h('div', { class: 'ad-chart' }, legend || null, h('div', { class: 'ad-cplot' }, svg, tip));
+    var tip = h('div', { class: 'lba-tip', role: 'status', hidden: true });
+    var w = h('div', { class: 'lba-chart' }, legend || null, h('div', { class: 'lba-cplot' }, svg, tip));
     w.tip = tip;
     return w;
   }
   function legendEl(series) {
-    return h('ul', { class: 'ad-legend' }, series.map(function (s) { return h('li', null, h('i', { class: 'sw s-' + (s.cls || 'lb') }), s.name); }));
+    return h('ul', { class: 'lba-legend' }, series.map(function (s) { return h('li', null, h('i', { class: 'sw s-' + (s.cls || 'lb') }), s.name); }));
   }
   function showTip(wrap, plot, x, y, nodes) {
     var tip = wrap.tip;
@@ -791,7 +791,7 @@
   function barChart(o) { return responsive(barChart0, o); }
   function heatmap(c) { return responsive(heatmap0, c); }
   function responsive(fn, o) {
-    var box = h('div', { class: 'ad-chartbox' }), lastW = 0;
+    var box = h('div', { class: 'lba-chartbox' }), lastW = 0;
     function draw(w) { if (Math.abs(w - lastW) < 6) return; lastW = w; clear(box); box.appendChild(fn(o, w)); }
     if (window.ResizeObserver) new ResizeObserver(function (es) { var w = Math.floor(es[0].contentRect.width); if (w > 0) draw(w); }).observe(box);
     else draw(600);
@@ -805,7 +805,7 @@
     var nm = niceMax(mx), top = nm[0], step = nm[1], fmt = o.fmt || compact;
     function X(i) { return L + (n <= 1 ? pw / 2 : i * pw / (n - 1)); }
     function Y(v) { return T + ph - (v / top) * ph; }
-    var svg = sv('svg', { class: 'ad-svg', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': o.label || 'Line chart' });
+    var svg = sv('svg', { class: 'lba-svg', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': o.label || 'Line chart' });
     for (var g = 0; g <= top + 1e-9; g += step) {
       svg.appendChild(sv('line', { class: 'g', x1: L, x2: W - R, y1: Y(g), y2: Y(g) }));
       svg.appendChild(sv('text', { class: 'yt', x: L - 8, y: Y(g) + 4 }, fmt(g)));
@@ -856,7 +856,7 @@
     var W = Math.max(260, cw || 600), H = o.height || 190, L = 44, R = 22, T = 12, B = 28;
     var n = o.labels.length, pw = W - L - R, ph = H - T - B;
     var nm = niceMax(Math.max.apply(null, o.values.concat([1]))), top = nm[0], step = nm[1];
-    var svg = sv('svg', { class: 'ad-svg', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': o.label || 'Column chart' });
+    var svg = sv('svg', { class: 'lba-svg', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': o.label || 'Column chart' });
     function Y(v) { return T + ph - v / top * ph; }
     for (var g = 0; g <= top + 1e-9; g += step) {
       svg.appendChild(sv('line', { class: 'g', x1: L, x2: W - R, y1: Y(g), y2: Y(g) }));
@@ -892,7 +892,7 @@
     var W = Math.max(240, cw || 360), rowH = 26, L = o.labelW || 96, R = 50, H = Math.max(rowH, items.length * rowH) + 4;
     var mx = Math.max.apply(null, items.map(function (x) { return x.value; }).concat([1]));
     var total = o.total || items.reduce(function (s, x) { return s + x.value; }, 0) || 1;
-    var svg = sv('svg', { class: 'ad-svg bars', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': o.label || 'Bar chart' });
+    var svg = sv('svg', { class: 'lba-svg bars', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': o.label || 'Bar chart' });
     var wrap = chartWrap(svg, null);
     var cyc = ['lb', 'a', 'b', 'ink'];
     items.forEach(function (it, i) {
@@ -917,7 +917,7 @@
   function heatmap0(cohorts, cw) {
     var cols = [['d1', 'Day 1'], ['d7', 'Day 7'], ['d30', 'Day 30']];
     var W = Math.max(260, Math.min(cw || 380, 560)), L = 112, T = 24, cw = (W - L) / cols.length, rh = 26, H = T + cohorts.length * rh + 2;
-    var svg = sv('svg', { class: 'ad-svg heat', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Retention by weekly cohort' });
+    var svg = sv('svg', { class: 'lba-svg heat', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Retention by weekly cohort' });
     var wrap = chartWrap(svg, null);
     svg.appendChild(sv('text', { class: 'hh', x: 0, y: 14 }, 'Cohort'));
     cols.forEach(function (c, j) { svg.appendChild(sv('text', { class: 'hh mid', x: L + j * cw + cw / 2, y: 14 }, c[1])); });
@@ -1085,7 +1085,7 @@
     function svgOf(text, px) {
       var q = encode(text), n = q.size + 8, d = '';
       for (var y = 0; y < q.size; y++) for (var x = 0; x < q.size; x++) if (q.modules[y][x]) d += 'M' + (x + 4) + ' ' + (y + 4) + 'h1v1h-1z';
-      return sv('svg', { class: 'ad-qr', viewBox: '0 0 ' + n + ' ' + n, width: px || 220, height: px || 220, role: 'img', 'aria-label': 'QR code for the authenticator app', 'shape-rendering': 'crispEdges' },
+      return sv('svg', { class: 'lba-qr', viewBox: '0 0 ' + n + ' ' + n, width: px || 220, height: px || 220, role: 'img', 'aria-label': 'QR code for the authenticator app', 'shape-rendering': 'crispEdges' },
         sv('rect', { width: n, height: n, fill: '#ffffff' }), sv('path', { d: d, fill: '#000000' }));
     }
     return { encode: encode, svg: svgOf };
@@ -1094,16 +1094,16 @@
   // ---------- auth screens ----------
   function authShell(title, sub) {
     var app = clear($('#app'));
-    app.className = 'ad-app auth';
-    var box = h('div', { class: 'ad-authbox' });
-    app.appendChild(h('div', { class: 'ad-auth' },
-      h('div', { class: 'ad-authbrand' }, h('img', { src: '/logo.svg', alt: '', width: 28, height: 28 }), h('span', null, 'Light Browser'), h('span', { class: 'ad-pill acc' }, 'Admin')),
-      h('h1', null, title), sub ? h('p', { class: 'ad-authsub' }, sub) : null, box,
-      MOCK ? h('p', { class: 'ad-mocknote' }, icon('info', 14), 'Demo mode with fake data. Any password and any 6 digit code work. Emails that start with viewer, mod or admin sign in with that role.') : null,
-      h('p', { class: 'ad-authfoot' }, 'Protected area. Every action is logged.')));
+    app.className = 'lba-app auth';
+    var box = h('div', { class: 'lba-authbox' });
+    app.appendChild(h('div', { class: 'lba-auth' },
+      h('div', { class: 'lba-authbrand' }, h('img', { src: '/logo.svg', alt: '', width: 28, height: 28 }), h('span', null, 'Light Browser'), h('span', { class: 'lba-pill acc' }, 'Admin')),
+      h('h1', null, title), sub ? h('p', { class: 'lba-authsub' }, sub) : null, box,
+      MOCK ? h('p', { class: 'lba-mocknote' }, icon('info', 14), 'Demo mode with fake data. Any password and any 6 digit code work. Emails that start with viewer, mod or admin sign in with that role.') : null,
+      h('p', { class: 'lba-authfoot' }, 'Protected area. Every action is logged.')));
     return box;
   }
-  function msgBox(el, text, kind) { clear(el); if (text) el.appendChild(h('div', { class: 'ad-amsg ' + (kind || 'err'), role: 'alert' }, icon(kind === 'ok' ? 'check' : 'alert', 15), h('span', null, text))); }
+  function msgBox(el, text, kind) { clear(el); if (text) el.appendChild(h('div', { class: 'lba-amsg ' + (kind || 'err'), role: 'alert' }, icon(kind === 'ok' ? 'check' : 'alert', 15), h('span', null, text))); }
   function showAuth(which, msg) {
     S.me = null;
     if (which === 'setup' || location.hash === '#setup') return showSetup();
@@ -1114,9 +1114,9 @@
       { name: 'password', label: 'Password', type: 'password', required: true, autocomplete: 'current-password', value: MOCK ? 'demo password' : '' }
     ]);
     var go = btn('Continue', { kind: 'primary', submit: true });
-    var form = h('form', { novalidate: true }, m, f.el, h('div', { class: 'ad-arow' }, go));
+    var form = h('form', { novalidate: true }, m, f.el, h('div', { class: 'lba-arow' }, go));
     box.appendChild(form);
-    box.appendChild(h('p', { class: 'ad-alink' }, 'Have a setup or invite token? ', h('a', { href: '#setup' }, 'Set up admin access')));
+    box.appendChild(h('p', { class: 'lba-alink' }, 'Have a setup or invite token? ', h('a', { href: '#setup' }, 'Set up admin access')));
     if (msg) msgBox(m, msg, 'warn');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1131,7 +1131,7 @@
     setTimeout(function () { f.input(MOCK ? 'password' : 'email').focus(); }, 30);
   }
   function codeInput() {
-    return h('input', { class: 'ad-input ad-code6', type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxLength: 6, pattern: '[0-9]{6}', placeholder: '000000', 'aria-label': '6 digit code', spellcheck: false });
+    return h('input', { class: 'lba-input lba-code6', type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxLength: 6, pattern: '[0-9]{6}', placeholder: '000000', 'aria-label': '6 digit code', spellcheck: false });
   }
   function showMfa(token, email, setupInfo) {
     var box = setupInfo ? null : authShell('Enter your code', 'Open your authenticator app and type the 6 digit code for ' + email + '.');
@@ -1139,7 +1139,7 @@
     var m = h('div');
     var inp = codeInput();
     var go = btn(setupInfo ? 'Confirm and sign in' : 'Sign in', { kind: 'primary', submit: true });
-    var form = h('form', { novalidate: true, class: 'ad-mfa' }, m, h('label', { class: 'ad-field' }, h('span', { class: 'ad-flabel' }, 'Code from the app'), inp), h('div', { class: 'ad-arow' }, setupInfo ? null : btn('Back', { onClick: function () { showAuth('login'); } }), go));
+    var form = h('form', { novalidate: true, class: 'lba-mfa' }, m, h('label', { class: 'lba-field' }, h('span', { class: 'lba-flabel' }, 'Code from the app'), inp), h('div', { class: 'lba-arow' }, setupInfo ? null : btn('Back', { onClick: function () { showAuth('login'); } }), go));
     target.appendChild(form);
     inp.addEventListener('input', function () { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); if (inp.value.length === 6) form.requestSubmit(); });
     form.addEventListener('submit', function (e) {
@@ -1170,8 +1170,8 @@
       { name: 'password2', label: 'Repeat password', type: 'password', autocomplete: 'new-password',
         validate: function (v, all) { return !all.linked && v !== all.password ? 'The passwords do not match.' : ''; } }
     ], { onInput: function () { sync(); } });
-    var linkedCb = f.input('linked'), pw = f.input('password'), pw2row = f.input('password2').closest('.ad-field');
-    var pwLabel = pw.closest('.ad-field').querySelector('.ad-flabel'), pwHint = pw.closest('.ad-field').querySelector('.ad-hint');
+    var linkedCb = f.input('linked'), pw = f.input('password'), pw2row = f.input('password2').closest('.lba-field');
+    var pwLabel = pw.closest('.lba-field').querySelector('.lba-flabel'), pwHint = pw.closest('.lba-field').querySelector('.lba-hint');
     function sync() {
       var linked = linkedCb.checked;
       pw2row.hidden = linked;
@@ -1181,9 +1181,9 @@
     }
     sync();
     var go = btn('Continue', { kind: 'primary', submit: true });
-    var form = h('form', { novalidate: true }, m, f.el, h('div', { class: 'ad-arow' }, go));
+    var form = h('form', { novalidate: true }, m, f.el, h('div', { class: 'lba-arow' }, go));
     box.appendChild(form);
-    box.appendChild(h('p', { class: 'ad-alink' }, 'Already set up? ', h('a', { href: '#login' }, 'Sign in')));
+    box.appendChild(h('p', { class: 'lba-alink' }, 'Already set up? ', h('a', { href: '#login' }, 'Sign in')));
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!f.validate()) return;
@@ -1191,20 +1191,20 @@
       busy(go, api('POST', '/auth/setup', { setup_token: v.setup_token, email: v.email, password: v.password }, { noAuth: true }), null, true).then(function (d) {
         clear(box);
         var secret = String(d.totp_secret_base32 || ''), uri = String(d.totp_uri || '');
-        var qrHost = h('div', { class: 'ad-qrbox' });
+        var qrHost = h('div', { class: 'lba-qrbox' });
         try { qrHost.appendChild(QR.svg(uri, 220)); } catch (er) { qrHost.appendChild(emptyState('Could not draw the QR code. Use the secret below.')); }
-        box.appendChild(h('div', { class: 'ad-totp' },
-          d.linked_account ? h('div', { class: 'ad-amsg ok', role: 'status' }, icon('check', 15), h('span', null, 'Linked to your Light Browser account. Your password was not changed. Sign in with that account password.')) : null,
-          h('ol', { class: 'ad-steps' },
+        box.appendChild(h('div', { class: 'lba-totp' },
+          d.linked_account ? h('div', { class: 'lba-amsg ok', role: 'status' }, icon('check', 15), h('span', null, 'Linked to your Light Browser account. Your password was not changed. Sign in with that account password.')) : null,
+          h('ol', { class: 'lba-steps' },
             h('li', null, 'Open an authenticator app such as Aegis, 2FAS, Google Authenticator or 1Password.'),
             h('li', null, 'Scan the QR code, or type the secret by hand.'),
             h('li', null, 'Type the 6 digit code the app shows. Setup is finished only after this step.')),
           qrHost,
-          h('div', { class: 'ad-field' }, h('span', { class: 'ad-flabel' }, 'Secret'), h('div', { class: 'ad-copyrow' }, h('code', { class: 'ad-secret' }, secret.replace(/(.{4})/g, '$1 ').trim()), copyBtn(secret))),
-          h('div', { class: 'ad-field' }, h('span', { class: 'ad-flabel' }, 'otpauth URI'), h('div', { class: 'ad-copyrow' }, h('code', { class: 'ad-uri' }, uri), copyBtn(uri))),
-          h('p', { class: 'ad-warnline' }, icon('alert', 14), 'This secret is shown once. Store it only in your authenticator app.')));
+          h('div', { class: 'lba-field' }, h('span', { class: 'lba-flabel' }, 'Secret'), h('div', { class: 'lba-copyrow' }, h('code', { class: 'lba-secret' }, secret.replace(/(.{4})/g, '$1 ').trim()), copyBtn(secret))),
+          h('div', { class: 'lba-field' }, h('span', { class: 'lba-flabel' }, 'otpauth URI'), h('div', { class: 'lba-copyrow' }, h('code', { class: 'lba-uri' }, uri), copyBtn(uri))),
+          h('p', { class: 'lba-warnline' }, icon('alert', 14), 'This secret is shown once. Store it only in your authenticator app.')));
         showMfa(d.mfa_token, v.email, box);
-        box.appendChild(h('p', { class: 'ad-alink' }, 'Code keeps failing? ',
+        box.appendChild(h('p', { class: 'lba-alink' }, 'Code keeps failing? ',
           h('a', { href: '#setup', onclick: function (ev) { ev.preventDefault(); showSetup(); } }, 'Start setup again'), ' with the same token. It makes a new secret.'));
       }).catch(function (er) {
         msgBox(m, er.status === 503 ? STATUS_TEXT[503]
@@ -1247,32 +1247,32 @@
   }
   function renderShell() {
     var app = clear($('#app'));
-    app.className = 'ad-app';
-    var nav = h('nav', { class: 'ad-nav', 'aria-label': 'Sections' });
+    app.className = 'lba-app';
+    var nav = h('nav', { class: 'lba-nav', 'aria-label': 'Sections' });
     var lastGroup = null, ul = null;
     SECTIONS.forEach(function (s) {
-      if (s.group !== lastGroup) { lastGroup = s.group; nav.appendChild(h('p', { class: 'ad-ng' }, s.group)); ul = h('ul'); nav.appendChild(ul); }
+      if (s.group !== lastGroup) { lastGroup = s.group; nav.appendChild(h('p', { class: 'lba-ng' }, s.group)); ul = h('ul'); nav.appendChild(ul); }
       var locked = s.min && !can(s.min);
       ul.appendChild(h('li', null, h('a', { href: '#' + s.id, data: { id: s.id }, class: locked ? 'locked' : '', title: locked ? 'Needs the ' + s.min + ' role' : null },
         icon(s.icon), h('span', null, s.label), locked ? icon('lock', 13) : null)));
     });
-    var side = h('aside', { class: 'ad-side', id: 'ad-side' },
-      h('a', { class: 'ad-brand', href: '#dashboard' }, h('img', { src: '/logo.svg', alt: '', width: 24, height: 24 }), h('span', null, 'Light Browser'), h('span', { class: 'ad-pill acc' }, 'Admin')),
+    var side = h('aside', { class: 'lba-side', id: 'lba-side' },
+      h('a', { class: 'lba-brand', href: '#dashboard' }, h('img', { src: '/logo.svg', alt: '', width: 24, height: 24 }), h('span', null, 'Light Browser'), h('span', { class: 'lba-pill acc' }, 'Admin')),
       nav,
-      h('div', { class: 'ad-sfoot' }, h('div', { class: 'ad-me' }, h('span', { class: 'ad-meemail', title: S.me.email }, S.me.email), roleBadge(S.me.role)),
+      h('div', { class: 'lba-sfoot' }, h('div', { class: 'lba-me' }, h('span', { class: 'lba-meemail', title: S.me.email }, S.me.email), roleBadge(S.me.role)),
         btn('', { icon: 'out', small: true, aria: 'Sign out', title: 'Sign out', onClick: function () { signOut('You are signed out.'); } })));
-    var menu = h('button', { class: 'ad-menu', type: 'button', 'aria-label': 'Open menu', 'aria-controls': 'ad-side', 'aria-expanded': 'false' }, icon('menu', 20));
-    var scrim = h('div', { class: 'ad-sscrim' });
+    var menu = h('button', { class: 'lba-menu', type: 'button', 'aria-label': 'Open menu', 'aria-controls': 'lba-side', 'aria-expanded': 'false' }, icon('menu', 20));
+    var scrim = h('div', { class: 'lba-sscrim' });
     function setMenu(open) { app.classList.toggle('menu-open', open); menu.setAttribute('aria-expanded', open ? 'true' : 'false'); }
     menu.addEventListener('click', function () { setMenu(!app.classList.contains('menu-open')); });
     scrim.addEventListener('click', function () { setMenu(false); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     var theme = btn('', { icon: 'sun', small: true, aria: 'Switch light or dark theme', title: 'Theme', onClick: toggleTheme });
-    var bar = h('header', { class: 'ad-bar' }, menu, h('h1', { id: 'ad-title' }, ''), h('span', { class: 'ad-grow' }),
-      MOCK ? h('span', { class: 'ad-pill warn', title: 'Data comes from mock.js' }, 'Demo data') : null,
-      h('span', { class: 'ad-barrole' }, roleBadge(S.me.role)), theme);
-    var main = h('main', { class: 'ad-main', id: 'ad-main', tabindex: -1 }, bar, h('div', { class: 'ad-content', id: 'ad-content' }));
-    app.appendChild(h('div', { class: 'ad-shell' }, side, scrim, main));
+    var bar = h('header', { class: 'lba-bar' }, menu, h('h1', { id: 'lba-title' }, ''), h('span', { class: 'lba-grow' }),
+      MOCK ? h('span', { class: 'lba-pill warn', title: 'Data comes from mock.js' }, 'Demo data') : null,
+      h('span', { class: 'lba-barrole' }, roleBadge(S.me.role)), theme);
+    var main = h('main', { class: 'lba-main', id: 'lba-main', tabindex: -1 }, bar, h('div', { class: 'lba-content', id: 'lba-content' }));
+    app.appendChild(h('div', { class: 'lba-shell' }, side, scrim, main));
   }
   function toggleTheme() {
     var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -1286,16 +1286,16 @@
     runLeave();
     closeAllLayers();
     S.section = sec.id;
-    Array.prototype.forEach.call(document.querySelectorAll('.ad-nav a'), function (a) { if (a.dataset.id === sec.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    $('#ad-title').textContent = sec.label;
+    Array.prototype.forEach.call(document.querySelectorAll('.lba-nav a'), function (a) { if (a.dataset.id === sec.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $('#lba-title').textContent = sec.label;
     document.title = sec.label + ' | Light Browser admin';
-    var content = clear($('#ad-content'));
+    var content = clear($('#lba-content'));
     if (sec.min && !can(sec.min)) {
-      content.appendChild(h('div', { class: 'ad-locked' }, icon('lock', 28), h('h2', null, 'Only the ' + sec.min + ' can open this'), h('p', null, 'Your role is ' + role() + '. Ask the owner if you need access.')));
+      content.appendChild(h('div', { class: 'lba-locked' }, icon('lock', 28), h('h2', null, 'Only the ' + sec.min + ' can open this'), h('p', null, 'Your role is ' + role() + '. Ask the owner if you need access.')));
       return;
     }
     try { sec.render(content, parts[1] || ''); } catch (e) { content.appendChild(errorState(e)); if (window.console) console.error(e); }
-    var main = $('#ad-main'); if (main) main.scrollTop = 0;
+    var main = $('#lba-main'); if (main) main.scrollTop = 0;
     window.scrollTo(0, 0);
   }
   function setSub(id) {
@@ -1303,15 +1303,15 @@
     var next = '#' + base + (id ? '/' + id : '');
     if (location.hash !== next) history.replaceState(null, '', next);
   }
-  function grid(cls) { var g = h('div', { class: 'ad-grid ' + (cls || '') }); for (var i = 1; i < arguments.length; i++) add(g, arguments[i]); return g; }
-  function toolbar() { var t = h('div', { class: 'ad-pagebar' }); for (var i = 0; i < arguments.length; i++) add(t, arguments[i]); return t; }
+  function grid(cls) { var g = h('div', { class: 'lba-grid ' + (cls || '') }); for (var i = 1; i < arguments.length; i++) add(g, arguments[i]); return g; }
+  function toolbar() { var t = h('div', { class: 'lba-pagebar' }); for (var i = 0; i < arguments.length; i++) add(t, arguments[i]); return t; }
 
   // ---------- Dashboard ----------
   function secDashboard(root) {
     var range = '30d';
-    var body = h('div', { class: 'ad-stack' });
-    root.appendChild(toolbar(rangePicker(range, function (r) { range = r; reload(); }), h('span', { class: 'ad-grow' }),
-      h('span', { class: 'ad-faint ad-small' }, 'Export'), exportBtns('users_daily', function () { return range; })));
+    var body = h('div', { class: 'lba-stack' });
+    root.appendChild(toolbar(rangePicker(range, function (r) { range = r; reload(); }), h('span', { class: 'lba-grow' }),
+      h('span', { class: 'lba-faint lba-small' }, 'Export'), exportBtns('users_daily', function () { return range; })));
     root.appendChild(body);
     var reload = function () {
       loadBlock(body, function () { return api('GET', '/dashboard' + qs({ range: range })); }, function (d) { renderDash(body, d, range); }, 6, 'cards');
@@ -1321,12 +1321,12 @@
   function renderDash(body, d, range) {
     var u = d.users || {}, srv = d.server || {}, com = d.community || {}, daily = d.daily || [];
     if (d.alerts && d.alerts.length) {
-      body.appendChild(h('div', { class: 'ad-alerts' }, d.alerts.map(function (a) {
-        return h('div', { class: 'ad-alert ' + (a.level || 'info') }, icon(a.level === 'info' ? 'info' : 'alert', 16), h('span', null, a.text), a.since ? h('span', { class: 'ad-faint' }, 'since ', time(a.since)) : null);
+      body.appendChild(h('div', { class: 'lba-alerts' }, d.alerts.map(function (a) {
+        return h('div', { class: 'lba-alert ' + (a.level || 'info') }, icon(a.level === 'info' ? 'info' : 'alert', 16), h('span', null, a.text), a.since ? h('span', { class: 'lba-faint' }, 'since ', time(a.since)) : null);
       })));
     }
     var pushes = daily.reduce(function (s, x) { return s + (x.sync_pushes || 0); }, 0);
-    body.appendChild(h('div', { class: 'ad-kpis' },
+    body.appendChild(h('div', { class: 'lba-kpis' },
       kpi('Total users', num(u.total)), kpi('New in range', num(u.new)), kpi('Active today', num(u.active_1d)),
       kpi('Active 7 days', num(u.active_7d)), kpi('Active 30 days', num(u.active_30d), u.total ? pct(u.active_30d / u.total) + ' of all' : null),
       kpi('Sync pushes', compact(pushes), 'in range')));
@@ -1346,13 +1346,13 @@
       var list = Array.isArray(r) ? r : r && (r.cohorts || r.items) || [];
       c5.body.appendChild(list.length ? heatmap(list) : emptyState('Not enough signups yet.'));
     }, 6);
-    var c6 = card('Server', { actions: h('a', { href: '#server', class: 'ad-link' }, 'Open server page') });
-    c6.body.appendChild(h('dl', { class: 'ad-dl' },
+    var c6 = card('Server', { actions: h('a', { href: '#server', class: 'lba-link' }, 'Open server page') });
+    c6.body.appendChild(h('dl', { class: 'lba-dl' },
       dlRow('Uptime', dur(srv.uptime_s)), dlRow('Latency p50', (srv.p50_ms || 0) + ' ms'), dlRow('Latency p95', (srv.p95_ms || 0) + ' ms'),
       dlRow('Error rate', pct(srv.error_rate, 2)), dlRow('Database', (srv.db_mb || 0) + ' MB'), dlRow('Node', srv.node || 'unknown'),
       dlRow('Commit', h('code', null, String(srv.commit || 'unknown').slice(0, 10))), dlRow('Migrations', srv.migrations_ok ? statusPill('done') : pill('pending', 'bad'))));
-    var c7 = card('Community data', { sub: 'Aggregates only, never joined to users', actions: h('a', { href: '#trends', class: 'ad-link' }, 'Open trends') });
-    c7.body.appendChild(h('div', { class: 'ad-kpis ad-kmini' }, kpi('Site reports', compact(com.reports)), kpi('New sites', num(com.new_sites)), kpi('Countries', num(com.countries))));
+    var c7 = card('Community data', { sub: 'Aggregates only, never joined to users', actions: h('a', { href: '#trends', class: 'lba-link' }, 'Open trends') });
+    c7.body.appendChild(h('div', { class: 'lba-kpis lba-kmini' }, kpi('Site reports', compact(com.reports)), kpi('New sites', num(com.new_sites)), kpi('Countries', num(com.countries))));
     body.appendChild(grid('two', c1, c2));
     body.appendChild(grid('three', c3, c4, c5));
     body.appendChild(grid('two', c6, c7));
@@ -1364,16 +1364,16 @@
     var t = dataTable({
       server: true, placeholder: 'Search by email or id', sort: ['created', 'desc'], caption: 'Users',
       columns: [
-        { key: 'email', label: 'Email', render: function (r) { return h('span', { class: 'ad-strong' }, r.email); } },
+        { key: 'email', label: 'Email', render: function (r) { return h('span', { class: 'lba-strong' }, r.email); } },
         { key: 'created_at', label: 'Created', sort: 'created', date: true, render: function (r) { return dateCell(r.created_at); } },
-        { key: 'last_sync', label: 'Last sync', sort: 'last_sync', date: true, render: function (r) { return r.last_sync ? time(r.last_sync) : h('span', { class: 'ad-faint' }, 'Never'); } },
+        { key: 'last_sync', label: 'Last sync', sort: 'last_sync', date: true, render: function (r) { return r.last_sync ? time(r.last_sync) : h('span', { class: 'lba-faint' }, 'Never'); } },
         { key: 'devices', label: 'Devices', num: true },
         { key: 'locked', label: 'Status', render: function (r) { return r.locked ? statusPill('locked') : statusPill('active'); } }
       ],
       load: function (p) { return api('GET', '/users' + qs({ q: p.q, sort: p.sort, dir: p.dir, limit: p.limit, offset: p.offset })); },
       onRow: function (r) { openUser(r.id, function (patch) { if (patch === 'deleted') t.reload(); else t.update(function (x) { return x.id === r.id; }, patch); }); }
     });
-    root.appendChild(h('p', { class: 'ad-note' }, icon('lock', 14), 'Synced data is end to end encrypted. Nobody here can read passwords, bookmarks or history, only counts.'));
+    root.appendChild(h('p', { class: 'lba-note' }, icon('lock', 14), 'Synced data is end to end encrypted. Nobody here can read passwords, bookmarks or history, only counts.'));
     root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
   function openUser(id, onChange) {
@@ -1383,17 +1383,17 @@
   function renderUser(d, u, onChange) {
     d.setTitle(u.email);
     var body = clear(d.body), foot = clear(d.foot), w = can('admin');
-    body.appendChild(h('div', { class: 'ad-uhead' }, u.locked ? statusPill('locked') : statusPill('active'), h('code', { class: 'ad-faint' }, 'id ' + u.id)));
-    body.appendChild(h('dl', { class: 'ad-dl' }, dlRow('Created', fmtDate(u.created_at)), dlRow('Last sync', u.last_sync ? fmtDate(u.last_sync) + ' (' + ago(u.last_sync) + ')' : 'Never')));
+    body.appendChild(h('div', { class: 'lba-uhead' }, u.locked ? statusPill('locked') : statusPill('active'), h('code', { class: 'lba-faint' }, 'id ' + u.id)));
+    body.appendChild(h('dl', { class: 'lba-dl' }, dlRow('Created', fmtDate(u.created_at)), dlRow('Last sync', u.last_sync ? fmtDate(u.last_sync) + ' (' + ago(u.last_sync) + ')' : 'Never')));
     var c = u.counts || {};
-    body.appendChild(h('h4', { class: 'ad-h4' }, 'Encrypted items'));
-    body.appendChild(h('div', { class: 'ad-counts' }, ['passwords', 'bookmarks', 'history', 'prefs', 'autofill', 'extensions'].map(function (k) {
+    body.appendChild(h('h4', { class: 'lba-h4' }, 'Encrypted items'));
+    body.appendChild(h('div', { class: 'lba-counts' }, ['passwords', 'bookmarks', 'history', 'prefs', 'autofill', 'extensions'].map(function (k) {
       return h('div', null, h('b', null, num(c[k])), h('span', null, k));
     })));
-    body.appendChild(h('h4', { class: 'ad-h4' }, 'Active sessions'));
+    body.appendChild(h('h4', { class: 'lba-h4' }, 'Active sessions'));
     var devs = (u.devices || []).filter(function (x) { return !x.revoked; });
     if (!devs.length) body.appendChild(emptyState('No active sessions.'));
-    else body.appendChild(h('div', { class: 'ad-twrap' }, h('table', { class: 'ad-t compact' },
+    else body.appendChild(h('div', { class: 'lba-twrap' }, h('table', { class: 'lba-t compact' },
       h('thead', null, h('tr', null, h('th', null, 'Device'), h('th', null, 'Version'), h('th', null, 'Last seen'), h('th', null, ''))),
       h('tbody', null, devs.map(function (dv) {
         var rb = w && !dv.revoked ? btn('Revoke', { small: true, kind: 'danger-ghost' }) : null;
@@ -1403,7 +1403,7 @@
             busy(rb, api('POST', '/users/' + enc(u.id) + '/revoke-device', { device_id: dv.id }), 'Session revoked').then(function () { u.devices = (u.devices || []).filter(function (x) { return x !== dv; }); renderUser(d, u, onChange); }).catch(function () {});
           });
         });
-        return h('tr', null, h('td', null, dv.device || 'Unknown device', dv.platform ? h('span', { class: 'ad-faint' }, ' ' + dv.platform) : null), h('td', { class: 'ad-mono' }, dv.version || ''), h('td', null, time(dv.last_seen)), h('td', { class: 'num' }, rb));
+        return h('tr', null, h('td', null, dv.device || 'Unknown device', dv.platform ? h('span', { class: 'lba-faint' }, ' ' + dv.platform) : null), h('td', { class: 'lba-mono' }, dv.version || ''), h('td', null, time(dv.last_seen)), h('td', { class: 'num' }, rb));
       })))));
     if (!w) { body.appendChild(roNote('admin')); return; }
     var lockB = btn(u.locked ? 'Unlock' : 'Lock', { icon: 'lock' });
@@ -1433,7 +1433,7 @@
         busy(delB, api('DELETE', '/users/' + enc(u.id), { confirm_email: u.email }), 'Account deleted').then(function () { d.close(); onChange('deleted'); }).catch(function () {});
       });
     });
-    foot.appendChild(h('div', { class: 'ad-lfrow' }, lockB, allB, expB, h('span', { class: 'ad-grow' }), delB));
+    foot.appendChild(h('div', { class: 'lba-lfrow' }, lockB, allB, expB, h('span', { class: 'lba-grow' }), delB));
   }
 
   // ---------- Security ----------
@@ -1452,13 +1452,13 @@
       columns: [
         { key: 'at', label: 'Time', sort: true, date: true, render: function (r) { return dateCell(r.at); } },
         { key: 'type', label: 'Type', sort: true, render: function (r) { return statusPill(r.type); } },
-        { key: 'ip_prefix', label: 'IP prefix', sort: true, cls: 'ad-mono' },
-        { key: 'email_hash', label: 'Email hash', render: function (r) { return r.email_hash ? h('code', { title: r.email_hash }, String(r.email_hash).slice(0, 12)) : h('span', { class: 'ad-faint' }, 'none'); } },
+        { key: 'ip_prefix', label: 'IP prefix', sort: true, cls: 'lba-mono' },
+        { key: 'email_hash', label: 'Email hash', render: function (r) { return r.email_hash ? h('code', { title: r.email_hash }, String(r.email_hash).slice(0, 12)) : h('span', { class: 'lba-faint' }, 'none'); } },
         { key: 'detail', label: 'Detail' }
       ],
       load: function () { return api('GET', '/security/events' + qs({ type: type, limit: 500 })); }
     });
-    p.appendChild(h('p', { class: 'ad-note' }, icon('info', 14), 'IP addresses are cut to /24 for IPv4 and /48 for IPv6. Emails are hashed.'));
+    p.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'IP addresses are cut to /24 for IPv4 and /48 for IPv6. Emails are hashed.'));
     p.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
   function secBlocks(p) {
@@ -1467,7 +1467,7 @@
     var t = dataTable({
       placeholder: 'Search blocks', sort: ['until', 'asc'], caption: 'IP blocks', actions: addB,
       columns: [
-        { key: 'cidr', label: 'Range', sort: true, cls: 'ad-mono' },
+        { key: 'cidr', label: 'Range', sort: true, cls: 'lba-mono' },
         { key: 'reason', label: 'Reason', sort: true },
         { key: 'until', label: 'Until', sort: true, date: true, render: function (r) { return r.until ? dateCell(r.until) : pill('permanent', 'bad'); } },
         { key: 'x', label: '', render: function (r) {
@@ -1489,8 +1489,8 @@
   }
   // GET /security/suspicious -> {many_devices, failed_logins_by_email_hash, failures_by_ip_prefix}
   function secSuspicious(p) {
-    var box = h('div', { class: 'ad-stack' });
-    p.appendChild(h('p', { class: 'ad-note' }, icon('info', 14), 'Accounts with 5 or more active sessions, and failed logins from the last 7 days.'));
+    var box = h('div', { class: 'lba-stack' });
+    p.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'Accounts with 5 or more active sessions, and failed logins from the last 7 days.'));
     p.appendChild(box);
     loadBlock(box, function () { return api('GET', '/security/suspicious'); }, function (d) {
       d = d || {};
@@ -1498,7 +1498,7 @@
       c1.body.appendChild(dataTable({
         placeholder: 'Search accounts', sort: ['devices', 'desc'], pageSize: 10, compact: true, empty: 'No account has 5 or more sessions.',
         columns: [
-          { key: 'email', label: 'Account', sort: true, render: function (r) { return h('span', { class: 'ad-strong' }, r.email || ('id ' + r.id)); } },
+          { key: 'email', label: 'Account', sort: true, render: function (r) { return h('span', { class: 'lba-strong' }, r.email || ('id ' + r.id)); } },
           { key: 'devices', label: 'Sessions', num: true, sort: true }
         ],
         load: function () { return d.many_devices || []; },
@@ -1517,7 +1517,7 @@
       c3.body.appendChild(dataTable({
         placeholder: 'Search ranges', sort: ['failures', 'desc'], pageSize: 10, compact: true, empty: 'No range with 10 or more failures.',
         columns: [
-          { key: 'ip_prefix', label: 'Range', sort: true, cls: 'ad-mono' },
+          { key: 'ip_prefix', label: 'Range', sort: true, cls: 'lba-mono' },
           { key: 'failures', label: 'Failures', num: true, sort: true },
           { key: 'x', label: '', render: function (r) {
             if (!can('admin') || !validCidr(r.ip_prefix)) return null;
@@ -1550,13 +1550,13 @@
       columns: [
         { key: 'at', label: 'Time', sort: true, date: true, render: function (r) { return dateCell(r.at); } },
         { key: 'admin_email', label: 'Admin', sort: true },
-        { key: 'action', label: 'Action', sort: true, render: function (r) { return h('code', { class: 'ad-act' }, r.action); } },
-        { key: 'target', label: 'Target', cls: 'ad-mono' },
-        { key: 'detail', label: 'Detail', render: function (r) { return h('span', { class: 'ad-wrap' }, typeof r.detail === 'object' && r.detail ? JSON.stringify(r.detail) : r.detail || ''); } }
+        { key: 'action', label: 'Action', sort: true, render: function (r) { return h('code', { class: 'lba-act' }, r.action); } },
+        { key: 'target', label: 'Target', cls: 'lba-mono' },
+        { key: 'detail', label: 'Detail', render: function (r) { return h('span', { class: 'lba-wrap' }, typeof r.detail === 'object' && r.detail ? JSON.stringify(r.detail) : r.detail || ''); } }
       ],
       load: function () { return api('GET', '/audit' + qs({ limit: 1000, offset: 0 })); }
     });
-    root.appendChild(h('p', { class: 'ad-note' }, icon('lock', 14), 'The audit log is append only. Nobody can edit or delete entries.'));
+    root.appendChild(h('p', { class: 'lba-note' }, icon('lock', 14), 'The audit log is append only. Nobody can edit or delete entries.'));
     root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
 
@@ -1570,17 +1570,17 @@
       placeholder: 'Search reports', sort: ['due_at', 'asc'], caption: 'Vulnerability reports', actions: addB,
       rowClass: function (r) { return isOverdue(r) ? 'warnrow' : ''; },
       columns: [
-        { key: 'title', label: 'Title', sort: true, render: function (r) { return h('span', { class: 'ad-strong' }, r.title); } },
+        { key: 'title', label: 'Title', sort: true, render: function (r) { return h('span', { class: 'lba-strong' }, r.title); } },
         { key: 'severity', label: 'Severity', sort: true, value: function (r) { return SEVERITIES.indexOf(r.severity); }, render: function (r) { return statusPill(r.severity); } },
         { key: 'status', label: 'Status', sort: true, render: function (r) { return statusPill(r.status); } },
         { key: 'received_at', label: 'Received', sort: true, date: true, render: function (r) { return dateCell(r.received_at); } },
-        { key: 'due_at', label: 'Due', sort: true, date: true, render: function (r) { return h('span', { class: isOverdue(r) ? 'ad-bad' : '' }, fmtDate(r.due_at, false), isOverdue(r) ? ' overdue' : ''); } }
+        { key: 'due_at', label: 'Due', sort: true, date: true, render: function (r) { return h('span', { class: isOverdue(r) ? 'lba-bad' : '' }, fmtDate(r.due_at, false), isOverdue(r) ? ' overdue' : ''); } }
       ],
       load: function () { return api('GET', '/reports'); },
       onRow: function (r) { editReport(r, t); }
     });
     if (addB) addB.addEventListener('click', function () { editReport(null, t); });
-    root.appendChild(h('p', { class: 'ad-note' }, icon('info', 14), 'Reports from security.txt and the disclosure page. Due dates follow severity: critical 7 days, high 30, medium 60, low 90.'));
+    root.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'Reports from security.txt and the disclosure page. Due dates follow severity: critical 7 days, high 30, medium 60, low 90.'));
     if (!w) root.appendChild(roNote('moderator'));
     root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
@@ -1605,7 +1605,7 @@
       if (isNew) { delete v.status; if (!v.due_at) delete v.due_at; }
       busy(save, isNew ? api('POST', '/reports', v) : api('PATCH', '/reports/' + enc(r.id), v), isNew ? 'Report added' : 'Report saved').then(function () { d.close(); t.reload(); }).catch(function () {});
     });
-    d.foot.appendChild(h('div', { class: 'ad-lfrow' }, btn('Cancel', { onClick: d.close }), h('span', { class: 'ad-grow' }), save));
+    d.foot.appendChild(h('div', { class: 'lba-lfrow' }, btn('Cancel', { onClick: d.close }), h('span', { class: 'lba-grow' }), save));
   }
 
   // ---------- Site pool ----------
@@ -1626,12 +1626,12 @@
     var t = dataTable({
       server: true, placeholder: 'Search host or title', sort: ['reports', 'desc'], caption: 'Site pool', toolbar: [catSel, stSel], actions: mergeB,
       columns: [
-        { key: 'host', label: 'Host', sort: 'host', render: function (r) { return h('span', { class: 'ad-host' }, h('b', null, r.host), r.title ? h('span', null, r.title) : null); } },
-        { key: 'category', label: 'Category', render: function (r) { return r.category ? pill(r.category, 'mute') : h('span', { class: 'ad-faint' }, 'none'); } },
+        { key: 'host', label: 'Host', sort: 'host', render: function (r) { return h('span', { class: 'lba-host' }, h('b', null, r.host), r.title ? h('span', null, r.title) : null); } },
+        { key: 'category', label: 'Category', render: function (r) { return r.category ? pill(r.category, 'mute') : h('span', { class: 'lba-faint' }, 'none'); } },
         { key: 'status', label: 'Status', render: function (r) { return statusPill(r.status); } },
         { key: 'reports', label: 'Reports', num: true, sort: 'reports', render: function (r) { return num(r.reports); } },
         { key: 'growth', label: 'Growth', num: true, sort: 'growth', render: function (r) { return growthCell(r.growth); } },
-        { key: 'first_seen', label: 'First seen', sort: 'new', date: true, render: function (r) { return h('span', { class: 'ad-mono' }, fmtDay(r.first_seen)); } }
+        { key: 'first_seen', label: 'First seen', sort: 'new', date: true, render: function (r) { return h('span', { class: 'lba-mono' }, fmtDay(r.first_seen)); } }
       ],
       load: function (q) { return api('GET', '/sites' + qs({ q: q.q, category: cat, status: status, sort: q.sort, dir: q.dir, limit: q.limit, offset: q.offset })); },
       onRow: function (r) { editSite(r, function (patch) { t.update(function (x) { return x.host === r.host; }, patch); }); }
@@ -1651,9 +1651,9 @@
     p.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
   function growthCell(g) {
-    if (g == null) return h('span', { class: 'ad-faint' }, 'new');
+    if (g == null) return h('span', { class: 'lba-faint' }, 'new');
     var up = g >= 1;
-    return h('span', { class: up ? 'ad-up' : 'ad-down' }, (up ? '+' : '') + Math.round((g - 1) * 100) + '%');
+    return h('span', { class: up ? 'lba-up' : 'lba-down' }, (up ? '+' : '') + Math.round((g - 1) * 100) + '%');
   }
   function editSite(r, onChange) {
     var w = can('moderator');
@@ -1669,7 +1669,7 @@
         { name: 'reason', label: 'Reason', maxlength: 255, value: r.reason, hint: 'Required when hiding or banning. Goes to the audit log.', validate: function (v, all) { return all.status !== 'visible' && all.status !== r.status && !v ? 'Say why.' : ''; } }
       ], { readOnly: !w });
       holder.appendChild(f.el);
-      holder.appendChild(h('dl', { class: 'ad-dl' }, dlRow('Reports in range', num(r.reports)), dlRow('Growth', growthCell(r.growth)), dlRow('Current status', statusPill(r.status))));
+      holder.appendChild(h('dl', { class: 'lba-dl' }, dlRow('Reports in range', num(r.reports)), dlRow('Growth', growthCell(r.growth)), dlRow('Current status', statusPill(r.status))));
       if (!w) { holder.appendChild(roNote('moderator')); return; }
       var save = btn('Save changes', { kind: 'primary' });
       save.addEventListener('click', function () {
@@ -1682,28 +1682,28 @@
         if (v.status === 'banned' && r.status !== 'banned') confirmDlg({ title: 'Ban ' + r.host + '?', text: 'Banned sites never show in trends or recommendations.', ok: 'Ban', danger: true }).then(function (y) { if (y) go(); });
         else go();
       });
-      d.foot.appendChild(h('div', { class: 'ad-lfrow' }, btn('Cancel', { onClick: d.close }), h('span', { class: 'ad-grow' }), save));
+      d.foot.appendChild(h('div', { class: 'lba-lfrow' }, btn('Cancel', { onClick: d.close }), h('span', { class: 'lba-grow' }), save));
     }, 5);
   }
   function sitesReview(p) {
     var w = can('moderator');
     var box = h('div');
-    p.appendChild(h('p', { class: 'ad-note' }, icon('info', 14), 'New and fast rising sites wait here before they show in public lists.'));
+    p.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'New and fast rising sites wait here before they show in public lists.'));
     if (!w) p.appendChild(roNote('moderator'));
     p.appendChild(box);
     var reload = loadBlock(box, function () { return api('GET', '/sites/review'); }, function (d) {
       var items = listOf(d).items;
       if (!items.length) { box.appendChild(emptyState('The review queue is empty.')); return; }
-      box.appendChild(h('div', { class: 'ad-revlist' }, items.map(function (s) {
-        var row = h('div', { class: 'ad-rev' },
-          h('div', { class: 'ad-host' }, h('b', null, s.host), h('span', null, s.title || 'No title')),
-          h('div', { class: 'ad-revm' }, pill(s.category || 'no category', 'mute'), h('span', null, num(s.reports) + ' reports'), growthCell(s.growth), h('span', { class: 'ad-faint' }, 'since ' + fmtDay(s.first_seen))));
+      box.appendChild(h('div', { class: 'lba-revlist' }, items.map(function (s) {
+        var row = h('div', { class: 'lba-rev' },
+          h('div', { class: 'lba-host' }, h('b', null, s.host), h('span', null, s.title || 'No title')),
+          h('div', { class: 'lba-revm' }, pill(s.category || 'no category', 'mute'), h('span', null, num(s.reports) + ' reports'), growthCell(s.growth), h('span', { class: 'lba-faint' }, 'since ' + fmtDay(s.first_seen))));
         if (w) {
-          var acts = h('div', { class: 'ad-revact' });
+          var acts = h('div', { class: 'lba-revact' });
           [['visible', 'Approve', 'primary'], ['hidden', 'Hide', 'ghost'], ['banned', 'Ban', 'danger-ghost']].forEach(function (a) {
             var b = btn(a[1], { small: true, kind: a[2] });
             b.addEventListener('click', function () {
-              var go = function (reason) { busy(b, api('PATCH', '/sites/' + enc(s.host), { status: a[0], reason: reason }), s.host + ': ' + a[1].toLowerCase() + 'd').then(function () { row.classList.add('gone'); setTimeout(function () { row.remove(); if (!box.querySelector('.ad-rev')) reload(); }, 250); }).catch(function () {}); };
+              var go = function (reason) { busy(b, api('PATCH', '/sites/' + enc(s.host), { status: a[0], reason: reason }), s.host + ': ' + a[1].toLowerCase() + 'd').then(function () { row.classList.add('gone'); setTimeout(function () { row.remove(); if (!box.querySelector('.lba-rev')) reload(); }, 250); }).catch(function () {}); };
               if (a[0] === 'visible') go('approved in review');
               else formModal(a[1] + ' ' + s.host, [{ name: 'reason', label: 'Reason', required: true, maxlength: 300 }], function (v) { go(v.reason); }, { ok: a[1], danger: a[0] === 'banned' });
             });
@@ -1723,17 +1723,17 @@
     var t = dataTable({
       placeholder: 'Search categories', sort: ['key', 'asc'], caption: 'Categories', actions: addB,
       columns: [
-        { key: 'key', label: 'Key', sort: true, render: function (r) { return h('span', null, h('code', null, r.key), r.builtin ? h('span', { class: 'ad-pill mute ad-ml' }, 'built in') : null); } },
+        { key: 'key', label: 'Key', sort: true, render: function (r) { return h('span', null, h('code', null, r.key), r.builtin ? h('span', { class: 'lba-pill mute lba-ml' }, 'built in') : null); } },
         { key: 'label_en', label: 'English', sort: true },
         { key: 'label_ka', label: 'Georgian' },
         { key: 'label_ru', label: 'Russian' },
-        { key: 'keywords', label: 'Keywords', text: function (r) { return (r.keywords || []).join(', '); }, render: function (r) { return h('span', { class: 'ad-faint ad-wrap' }, cut((r.keywords || []).join(', '), 60)); } }
+        { key: 'keywords', label: 'Keywords', text: function (r) { return (r.keywords || []).join(', '); }, render: function (r) { return h('span', { class: 'lba-faint lba-wrap' }, cut((r.keywords || []).join(', '), 60)); } }
       ],
       load: function () { return api('GET', '/categories'); },
       onRow: w ? function (r) { editCategory(r, t); } : null
     });
     if (addB) addB.addEventListener('click', function () { editCategory(null, t); });
-    root.appendChild(h('p', { class: 'ad-note' }, icon('info', 14), 'Built in categories come with the server. Editing one saves an override, and removing the override brings back the defaults.'));
+    root.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'Built in categories come with the server. Editing one saves an override, and removing the override brings back the defaults.'));
     if (!w) root.appendChild(roNote('moderator'));
     root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
@@ -1775,7 +1775,7 @@
       columns: [
         { key: 'pattern', label: 'Pattern', sort: true, render: function (r) { return h('code', null, r.pattern); } },
         { key: 'reason', label: 'Reason', sort: true },
-        { key: 'created_at', label: 'Added', sort: true, date: true, render: function (r) { return r.created_at ? dateCell(r.created_at) : h('span', { class: 'ad-faint' }, 'unknown'); } },
+        { key: 'created_at', label: 'Added', sort: true, date: true, render: function (r) { return r.created_at ? dateCell(r.created_at) : h('span', { class: 'lba-faint' }, 'unknown'); } },
         { key: 'x', label: '', render: function (r) {
           if (!w) return null;
           var b = btn('Remove', { small: true, kind: 'danger-ghost' });
@@ -1801,7 +1801,7 @@
         { name: 'reason', label: 'Reason', required: true, maxlength: 200, placeholder: 'Health, adult, dating, religion' }
       ], function (v) { v.pattern = v.pattern.toLowerCase(); return api('POST', '/sensitive-domains', v).then(function () { t.reload(); }); }, { ok: 'Add', okMsg: 'Pattern added' });
     });
-    root.appendChild(h('p', { class: 'ad-note' }, icon('eyeoff', 14), 'Sites that match these patterns are never accepted at ingest, so they never reach any count or list.'));
+    root.appendChild(h('p', { class: 'lba-note' }, icon('eyeoff', 14), 'Sites that match these patterns are never accepted at ingest, so they never reach any count or list.'));
     if (!w) root.appendChild(roNote('moderator'));
     root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
@@ -1810,17 +1810,17 @@
   // ---------- Trends ----------
   function secTrends(root) {
     var range = '30d';
-    var body = h('div', { class: 'ad-stack' });
-    root.appendChild(toolbar(rangePicker(range, function (r) { range = r; reload(); }), h('span', { class: 'ad-grow' }),
-      h('span', { class: 'ad-pill warn', title: 'Includes hidden and adult sites, with no minimum counts' }, 'Admin view, unfiltered')));
-    root.appendChild(h('p', { class: 'ad-note' }, icon('eyeoff', 14), 'Includes hidden and adult sites, with no k anonymity limits. Do not share these numbers as they are.'));
+    var body = h('div', { class: 'lba-stack' });
+    root.appendChild(toolbar(rangePicker(range, function (r) { range = r; reload(); }), h('span', { class: 'lba-grow' }),
+      h('span', { class: 'lba-pill warn', title: 'Includes hidden and adult sites, with no minimum counts' }, 'Admin view, unfiltered')));
+    root.appendChild(h('p', { class: 'lba-note' }, icon('eyeoff', 14), 'Includes hidden and adult sites, with no k anonymity limits. Do not share these numbers as they are.'));
     root.appendChild(body);
     var reload = function () { loadBlock(body, function () { return api('GET', '/trends/overview' + qs({ range: range })); }, function (d) { renderTrends(body, d, function () { return range; }); }, 6, 'cards'); };
     reload();
   }
   function renderTrends(body, d, getRange) {
     var t = d.totals || {}, daily = d.daily || [];
-    body.appendChild(h('div', { class: 'ad-kpis' }, kpi('Sites', num(t.sites)), kpi('Reports', compact(t.reports)), kpi('New sites', num(t.new_sites)), kpi('Countries', num(t.countries))));
+    body.appendChild(h('div', { class: 'lba-kpis' }, kpi('Sites', num(t.sites)), kpi('Reports', compact(t.reports)), kpi('New sites', num(t.new_sites)), kpi('Countries', num(t.countries))));
     var c1 = card('Reports per day', { actions: exportBtns('daily', getRange) });
     c1.body.appendChild(daily.length ? lineChart({ labels: daily.map(function (x) { return x.day; }), series: [{ name: 'Reports', cls: 'lb', values: daily.map(function (x) { return x.reports || 0; }) }], area: true }) : emptyState());
     var c2 = card('New sites per day');
@@ -1831,7 +1831,7 @@
     c3.body.appendChild(dataTable({
       placeholder: 'Filter sites', sort: ['reports', 'desc'], pageSize: 10, compact: true,
       columns: [
-        { key: 'host', label: 'Host', sort: true, render: function (r) { return h('span', { class: 'ad-host' }, h('b', null, r.host), r.title ? h('span', null, r.title) : null); } },
+        { key: 'host', label: 'Host', sort: true, render: function (r) { return h('span', { class: 'lba-host' }, h('b', null, r.host), r.title ? h('span', null, r.title) : null); } },
         { key: 'category', label: 'Category', sort: true },
         { key: 'reports', label: 'Reports', num: true, sort: true, render: function (r) { return num(r.reports); } },
         { key: 'growth', label: 'Growth', num: true, sort: true, value: function (r) { return r.growth || 0; }, render: function (r) { return growthCell(r.growth); } }
@@ -1857,22 +1857,22 @@
     var c6 = card('Rising');
     c6.body.appendChild(miniList(d.trending || [], function (s) { return growthCell(s.growth); }));
     var c7 = card('Newest');
-    c7.body.appendChild(miniList(d.newest || [], function (s) { return h('span', { class: 'ad-mono ad-faint' }, fmtDay(s.first_seen)); }));
+    c7.body.appendChild(miniList(d.newest || [], function (s) { return h('span', { class: 'lba-mono lba-faint' }, fmtDay(s.first_seen)); }));
     body.appendChild(grid('three', c5, c6, c7));
   }
   function miniList(items, right) {
     if (!items.length) return emptyState('Nothing in this range.');
-    return h('ol', { class: 'ad-mini' }, items.map(function (s) { return h('li', null, h('span', { class: 'ad-host' }, h('b', null, s.host), h('span', null, s.category || '')), right(s)); }));
+    return h('ol', { class: 'lba-mini' }, items.map(function (s) { return h('li', null, h('span', { class: 'lba-host' }, h('b', null, s.host), h('span', null, s.category || '')), right(s)); }));
   }
   var CN = { GE: 'Georgia', US: 'United States', DE: 'Germany', RU: 'Russia', TR: 'Turkey', AM: 'Armenia', AZ: 'Azerbaijan', UA: 'Ukraine', GB: 'United Kingdom', FR: 'France', PL: 'Poland', IL: 'Israel', NL: 'Netherlands', IT: 'Italy', ES: 'Spain', KZ: 'Kazakhstan', CA: 'Canada', ZZ: 'Unknown' };
   function countryName(c) { return CN[c] || ''; }
   function openCountry(cc, range) {
     var d = drawer(countryName(cc) || cc, { sub: 'Country ' + cc + ', range ' + range });
     loadBlock(d.body, function () { return api('GET', '/trends/country/' + enc(cc) + qs({ range: range })); }, function (x) {
-      d.body.appendChild(h('div', { class: 'ad-kpis ad-kmini' }, kpi('Reports', num(x.reports)), kpi('Sites', num((x.top_sites || []).length))));
-      d.body.appendChild(h('h4', { class: 'ad-h4' }, 'Top sites'));
+      d.body.appendChild(h('div', { class: 'lba-kpis lba-kmini' }, kpi('Reports', num(x.reports)), kpi('Sites', num((x.top_sites || []).length))));
+      d.body.appendChild(h('h4', { class: 'lba-h4' }, 'Top sites'));
       d.body.appendChild(barChart({ items: (x.top_sites || []).map(function (s) { return { label: s.host, value: s.reports }; }), unit: 'Reports', max: 15, labelW: 150 }));
-      d.body.appendChild(h('h4', { class: 'ad-h4' }, 'Categories'));
+      d.body.appendChild(h('h4', { class: 'lba-h4' }, 'Categories'));
       d.body.appendChild(barChart({ items: (x.categories || []).map(function (c) { return { label: c.category, value: c.reports }; }), unit: 'Reports', cls: 'a' }));
     }, 6);
   }
@@ -1893,15 +1893,15 @@
         { key: 'position', label: 'Pos', num: true, sort: true },
         { key: 'host', label: 'Host', sort: true, render: function (r) { return h('b', null, r.host); } },
         { key: 'category', label: 'Category', sort: true },
-        { key: 'country', label: 'Country', render: function (r) { return r.country ? h('code', null, r.country) : h('span', { class: 'ad-faint' }, 'all'); } },
-        { key: 'lang', label: 'Lang', render: function (r) { return r.lang ? h('code', null, r.lang) : h('span', { class: 'ad-faint' }, 'all'); } },
+        { key: 'country', label: 'Country', render: function (r) { return r.country ? h('code', null, r.country) : h('span', { class: 'lba-faint' }, 'all'); } },
+        { key: 'lang', label: 'Lang', render: function (r) { return r.lang ? h('code', null, r.lang) : h('span', { class: 'lba-faint' }, 'all'); } },
         { key: 'pinned', label: 'Pinned', render: function (r) { return toggleCell(r, 'pinned', t, w); } },
         { key: 'hidden', label: 'Hidden', render: function (r) { return toggleCell(r, 'hidden', t, w); } },
         { key: 'mv', label: '', render: function (r) {
           if (!w) return null;
           var up = btn('', { icon: 'up', small: true, aria: 'Move up' }), dn = btn('', { icon: 'dn', small: true, aria: 'Move down' });
           up.addEventListener('click', function () { move(r, -1, up); }); dn.addEventListener('click', function () { move(r, 1, dn); });
-          return h('span', { class: 'ad-btnrow' }, up, dn);
+          return h('span', { class: 'lba-btnrow' }, up, dn);
         } }
       ],
       load: function () { return api('GET', '/featured'); },
@@ -1912,12 +1912,12 @@
       busy(b, api('PATCH', '/featured/' + enc(r.id), { position: np })).then(function () { t.reload(); }).catch(function () {});
     }
     if (addB) addB.addEventListener('click', function () { editFeatured(null, t); });
-    p.appendChild(h('p', { class: 'ad-note' }, icon('info', 14), 'Served to browsers at /v1/featured with country and language filters.'));
+    p.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'Served to browsers at /v1/featured with country and language filters.'));
     if (!w) p.appendChild(roNote('admin'));
     p.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
   function toggleCell(r, key, t, w) {
-    var cb = h('input', { type: 'checkbox', class: 'ad-switch', checked: !!r[key], disabled: !w, 'aria-label': key + ' ' + r.host });
+    var cb = h('input', { type: 'checkbox', class: 'lba-switch', checked: !!r[key], disabled: !w, 'aria-label': key + ' ' + r.host });
     cb.addEventListener('change', function () {
       var v = cb.checked; cb.disabled = true;
       var patch = {}; patch[key] = v;
@@ -1954,7 +1954,7 @@
   function defaultsTab(p) {
     var w = can('admin');
     var box = h('div');
-    p.appendChild(h('p', { class: 'ad-note' }, icon('info', 14), 'Served at /v1/newtab-defaults. New installs use these tiles and search engines.'));
+    p.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'Served at /v1/newtab-defaults. New installs use these tiles and search engines.'));
     if (!w) p.appendChild(roNote('admin'));
     p.appendChild(box);
     loadBlock(box, function () { return api('GET', '/newtab-defaults'); }, function (d) {
@@ -1962,26 +1962,26 @@
       ['en', 'ka', 'ru'].forEach(function (l) { if (!langs[l]) langs[l] = { tiles: [] }; });
       var tiles = {};
       var c1 = card('Default tiles', { sub: 'One host per line, in order' });
-      var tg = h('div', { class: 'ad-grid three tight' });
+      var tg = h('div', { class: 'lba-grid three tight' });
       Object.keys(langs).forEach(function (l) {
-        var ta = h('textarea', { class: 'ad-input mono', rows: 10, spellcheck: false, disabled: !w, 'aria-label': 'Tiles for ' + l });
+        var ta = h('textarea', { class: 'lba-input mono', rows: 10, spellcheck: false, disabled: !w, 'aria-label': 'Tiles for ' + l });
         ta.value = (langs[l].tiles || []).join('\n');
-        var err = h('span', { class: 'ad-ferr' });
+        var err = h('span', { class: 'lba-ferr' });
         tiles[l] = { ta: ta, err: err };
-        tg.appendChild(h('div', { class: 'ad-field' }, h('label', { class: 'ad-flabel' }, { en: 'English', ka: 'Georgian', ru: 'Russian' }[l] || l, ' ', h('code', null, l)), ta, err));
+        tg.appendChild(h('div', { class: 'lba-field' }, h('label', { class: 'lba-flabel' }, { en: 'English', ka: 'Georgian', ru: 'Russian' }[l] || l, ' ', h('code', null, l)), ta, err));
       });
       c1.body.appendChild(tg);
       var rows = Object.keys(d.search_engine_by_country || {}).sort().map(function (cc) { return { cc: cc, engine: d.search_engine_by_country[cc] }; });
       var c2 = card('Search engine by country', { sub: 'Countries not listed use Google' });
-      var list = h('div', { class: 'ad-kvlist' });
+      var list = h('div', { class: 'lba-kvlist' });
       function drawRows() {
         clear(list);
         rows.forEach(function (r, i) {
-          var cc = h('input', { class: 'ad-input mono', value: r.cc, maxLength: 2, 'aria-label': 'Country code', disabled: !w });
+          var cc = h('input', { class: 'lba-input mono', value: r.cc, maxLength: 2, 'aria-label': 'Country code', disabled: !w });
           cc.addEventListener('input', function () { r.cc = cc.value.toUpperCase(); });
           var en = selectEl(ENGINES, r.engine, { label: 'Search engine', disabled: !w, onChange: function (v) { r.engine = v; } });
           var rm = w ? btn('', { icon: 'x', small: true, aria: 'Remove row', onClick: function () { rows.splice(i, 1); drawRows(); } }) : null;
-          list.appendChild(h('div', { class: 'ad-kvrow' }, cc, en, rm));
+          list.appendChild(h('div', { class: 'lba-kvrow' }, cc, en, rm));
         });
         if (!rows.length) list.appendChild(emptyState('No country rules.'));
       }
@@ -2008,7 +2008,7 @@
         if (!ok) { toast('Fix the marked fields. Country codes must be two letters and unique.', 'err'); return; }
         busy(save, api('PUT', '/newtab-defaults', out), 'New tab defaults saved').catch(function () {});
       });
-      box.appendChild(h('div', { class: 'ad-savebar' }, save));
+      box.appendChild(h('div', { class: 'lba-savebar' }, save));
     }, 6);
   }
 
@@ -2097,16 +2097,16 @@
   function diffView(ops) {
     var add = 0, del = 0;
     ops.forEach(function (o) { if (o.t === '+') add++; if (o.t === '-') del++; });
-    var box = h('div', { class: 'ad-diff', role: 'table', 'aria-label': 'Changes' });
+    var box = h('div', { class: 'lba-diff', role: 'table', 'aria-label': 'Changes' });
     var keep = ops.map(function () { return false; });
     ops.forEach(function (o, i) { if (o.t !== '=') for (var k = Math.max(0, i - 3); k <= Math.min(ops.length - 1, i + 3); k++) keep[k] = true; });
     var skipped = 0;
-    function flush() { if (skipped) { box.appendChild(h('div', { class: 'ad-dskip' }, skipped + ' unchanged lines')); skipped = 0; } }
+    function flush() { if (skipped) { box.appendChild(h('div', { class: 'lba-dskip' }, skipped + ' unchanged lines')); skipped = 0; } }
     ops.forEach(function (o, i) {
       if (!keep[i]) { skipped++; return; }
       flush();
-      box.appendChild(h('div', { class: 'ad-dline ' + (o.t === '+' ? 'add' : o.t === '-' ? 'del' : '') },
-        h('span', { class: 'ad-dn' }, o.a || ''), h('span', { class: 'ad-dn' }, o.b || ''), h('span', { class: 'ad-dm' }, o.t === '=' ? ' ' : o.t), h('span', { class: 'ad-ds' }, o.s || ' ')));
+      box.appendChild(h('div', { class: 'lba-dline ' + (o.t === '+' ? 'add' : o.t === '-' ? 'del' : '') },
+        h('span', { class: 'lba-dn' }, o.a || ''), h('span', { class: 'lba-dn' }, o.b || ''), h('span', { class: 'lba-dm' }, o.t === '=' ? ' ' : o.t), h('span', { class: 'lba-ds' }, o.s || ' ')));
     });
     flush();
     if (!add && !del) box.appendChild(emptyState('No changes.'));
@@ -2125,13 +2125,13 @@
     p.appendChild(box);
     loadBlock(box, function () { return api('GET', '/filters'); }, function (d) {
       var original = String(d.text || '');
-      var ta = h('textarea', { class: 'ad-codeta', spellcheck: false, wrap: 'off', readOnly: !w, 'aria-label': 'Filter list', autocomplete: 'off' });
+      var ta = h('textarea', { class: 'lba-codeta', spellcheck: false, wrap: 'off', readOnly: !w, 'aria-label': 'Filter list', autocomplete: 'off' });
       ta.setAttribute('autocapitalize', 'off');
       ta.value = original;
-      var gutter = h('div', { class: 'ad-gutter', 'aria-hidden': 'true' });
-      var editor = h('div', { class: 'ad-code' }, gutter, ta);
-      var stat = h('span', { class: 'ad-faint ad-small' });
-      var lintBox = h('div', { class: 'ad-lint', 'aria-live': 'polite' });
+      var gutter = h('div', { class: 'lba-gutter', 'aria-hidden': 'true' });
+      var editor = h('div', { class: 'lba-code' }, gutter, ta);
+      var stat = h('span', { class: 'lba-faint lba-small' });
+      var lintBox = h('div', { class: 'lba-lint', 'aria-live': 'polite' });
       var save = w ? btn('Review and save', { kind: 'primary', disabled: true }) : null;
       var revert = w ? btn('Undo changes', { disabled: true }) : null;
       var issues = [];
@@ -2159,11 +2159,11 @@
         issues = lintFilters(ta.value);
         var errs = issues.filter(function (x) { return x.level === 'error'; }).length, warns = issues.length - errs;
         clear(lintBox);
-        lintBox.appendChild(h('div', { class: 'ad-linthead' }, errs || warns ? [errs ? pill(errs + (errs === 1 ? ' error' : ' errors'), 'bad') : null, warns ? pill(warns + (warns === 1 ? ' warning' : ' warnings'), 'warn') : null] : pill('No problems found', 'ok'),
-          h('span', { class: 'ad-faint ad-small' }, 'Basic EasyList checks in your browser. The server validates again on save.')));
+        lintBox.appendChild(h('div', { class: 'lba-linthead' }, errs || warns ? [errs ? pill(errs + (errs === 1 ? ' error' : ' errors'), 'bad') : null, warns ? pill(warns + (warns === 1 ? ' warning' : ' warnings'), 'warn') : null] : pill('No problems found', 'ok'),
+          h('span', { class: 'lba-faint lba-small' }, 'Basic EasyList checks in your browser. The server validates again on save.')));
         if (issues.length) lintBox.appendChild(h('ul', null, issues.slice(0, 100).map(function (x) {
-          return h('li', null, h('button', { type: 'button', class: 'ad-lintb ' + x.level, onclick: function () { gotoLine(x.line); } }, h('span', { class: 'ad-mono' }, 'Line ' + x.line), x.msg));
-        }), issues.length > 100 ? h('li', { class: 'ad-faint' }, (issues.length - 100) + ' more') : null));
+          return h('li', null, h('button', { type: 'button', class: 'lba-lintb ' + x.level, onclick: function () { gotoLine(x.line); } }, h('span', { class: 'lba-mono' }, 'Line ' + x.line), x.msg));
+        }), issues.length > 100 ? h('li', { class: 'lba-faint' }, (issues.length - 100) + ' more') : null));
         var rules = ta.value.split('\n').filter(function (l) { l = l.trim(); return l && l[0] !== '!' && l[0] !== '['; }).length;
         stat.textContent = num(lines()) + ' lines, ' + num(rules) + ' rules';
         var changed = ta.value !== original;
@@ -2176,8 +2176,8 @@
       ta.addEventListener('keydown', function (e) {
         if (e.key === 'Tab' && !e.shiftKey && w) { e.preventDefault(); var s = ta.selectionStart; ta.setRangeText('\t', s, ta.selectionEnd, 'end'); slow(); }
       });
-      var head = h('div', { class: 'ad-edhead' }, h('span', { class: 'ad-pill acc' }, 'Version ' + (d.version || 0)), stat, h('span', { class: 'ad-grow' }),
-        h('a', { href: 'https://back.lightbrowser.net/v1/filters/adblock.txt', target: '_blank', rel: 'noopener noreferrer', class: 'ad-link ad-small' }, 'Public list'), revert, save);
+      var head = h('div', { class: 'lba-edhead' }, h('span', { class: 'lba-pill acc' }, 'Version ' + (d.version || 0)), stat, h('span', { class: 'lba-grow' }),
+        h('a', { href: 'https://back.lightbrowser.net/v1/filters/adblock.txt', target: '_blank', rel: 'noopener noreferrer', class: 'lba-link lba-small' }, 'Public list'), revert, save);
       box.appendChild(card(null, { cls: 'ed' })).body.appendChild(h('div', null, head, editor, lintBox));
       if (!w) box.appendChild(roNote('admin'));
       relint();
@@ -2195,7 +2195,7 @@
             m.close();
             original = ta.value;
             d.version = r && r.version ? r.version : (d.version || 0) + 1;
-            head.querySelector('.ad-pill').textContent = 'Version ' + d.version;
+            head.querySelector('.lba-pill').textContent = 'Version ' + d.version;
             relint();
           }).catch(function (e) {
             if (e.data && Array.isArray(e.data.errors)) { m.close(); toast('The server found ' + e.data.errors.length + ' problems.', 'err'); }
@@ -2212,7 +2212,7 @@
     var t = dataTable({
       placeholder: 'Search history', sort: ['version', 'desc'], caption: 'Filter history', search: false,
       columns: [
-        { key: 'version', label: 'Version', num: true, sort: true, render: function (r) { return h('span', null, String(r.version), r.version === cur ? h('span', { class: 'ad-pill acc ad-ml' }, 'current') : null); } },
+        { key: 'version', label: 'Version', num: true, sort: true, render: function (r) { return h('span', null, String(r.version), r.version === cur ? h('span', { class: 'lba-pill acc lba-ml' }, 'current') : null); } },
         { key: 'at', label: 'Saved', sort: true, date: true, render: function (r) { return dateCell(r.at); } },
         { key: 'admin', label: 'By' },
         { key: 'lines', label: 'Lines', num: true, sort: true, render: function (r) { return num(r.lines); } },
@@ -2225,7 +2225,7 @@
               if (y) busy(rb, api('POST', '/filters/rollback', { version: r.version }), 'Rolled back to version ' + r.version).then(function () { t.reload(); }).catch(function () {});
             });
           });
-          return h('span', { class: 'ad-btnrow' }, r.version !== cur ? cmp : null, rb);
+          return h('span', { class: 'lba-btnrow' }, r.version !== cur ? cmp : null, rb);
         } }
       ],
       load: function () { return api('GET', '/filters').then(function (d) { cur = d.version; return d.history || []; }); }
@@ -2248,8 +2248,8 @@
       columns: [
         { key: 'at', label: 'Time', sort: true, date: true, render: function (r) { return dateCell(r.at); } },
         { key: 'host', label: 'Site', sort: true, render: function (r) { return h('b', null, r.host || r.url); } },
-        { key: 'note', label: 'What broke', text: function (r) { return (r.note || r.text || '') + ' ' + (r.admin_note || ''); }, render: function (r) { return h('span', { class: 'ad-wrap' }, cut(r.note || r.text || 'No note', 120), r.admin_note ? h('span', { class: 'ad-faint' }, ' Admin note: ' + cut(r.admin_note, 60)) : null); } },
-        { key: 'version', label: 'Version', cls: 'ad-mono' },
+        { key: 'note', label: 'What broke', text: function (r) { return (r.note || r.text || '') + ' ' + (r.admin_note || ''); }, render: function (r) { return h('span', { class: 'lba-wrap' }, cut(r.note || r.text || 'No note', 120), r.admin_note ? h('span', { class: 'lba-faint' }, ' Admin note: ' + cut(r.admin_note, 60)) : null); } },
+        { key: 'version', label: 'Version', cls: 'lba-mono' },
         { key: 'status', label: 'Status', sort: true, render: function (r) {
           if (!w) return statusPill(r.status);
           return selectEl([['new', 'New'], ['in_progress', 'In progress'], ['done', 'Done']], r.status, { small: true, label: 'Status for ' + r.host, onChange: function (v) {
@@ -2281,7 +2281,7 @@
     var t = dataTable({
       placeholder: 'Search releases', sort: ['published_at', 'desc'], caption: 'Releases',
       columns: [
-        { key: 'tag', label: 'Tag', sort: true, text: function (r) { return r.tag || r.tag_name || ''; }, render: function (r) { return h('b', { class: 'ad-mono' }, r.tag || r.tag_name); } },
+        { key: 'tag', label: 'Tag', sort: true, text: function (r) { return r.tag || r.tag_name || ''; }, render: function (r) { return h('b', { class: 'lba-mono' }, r.tag || r.tag_name); } },
         { key: 'name', label: 'Name', sort: true },
         { key: 'published_at', label: 'Published', sort: true, date: true, render: function (r) { return dateCell(r.published_at); } },
         { key: 'channel', label: 'Channel', render: function (r) { return r.prerelease ? pill('beta', 'warn') : pill('stable', 'ok'); } },
@@ -2290,14 +2290,14 @@
       load: function () { return api('GET', '/releases'); },
       onRow: function (r) {
         var d = drawer(r.tag || r.tag_name, { sub: (r.name || '') + ', published ' + fmtDate(r.published_at) });
-        d.body.appendChild(h('div', { class: 'ad-kpis ad-kmini' }, kpi('Downloads', num(relDownloads(r))), kpi('Files', num((r.assets || []).length))));
+        d.body.appendChild(h('div', { class: 'lba-kpis lba-kmini' }, kpi('Downloads', num(relDownloads(r))), kpi('Files', num((r.assets || []).length))));
         var assets = (r.assets || []).map(function (a) { return { label: a.name, value: a.downloads || a.download_count || 0 }; }).sort(function (a, b) { return b.value - a.value; });
-        d.body.appendChild(h('h4', { class: 'ad-h4' }, 'Downloads by file'));
+        d.body.appendChild(h('h4', { class: 'lba-h4' }, 'Downloads by file'));
         d.body.appendChild(barChart({ items: assets, unit: 'Downloads', labelW: 170, max: 20 }));
-        if (r.html_url || r.url) d.body.appendChild(h('p', null, h('a', { class: 'ad-link', href: safeUrl(r.html_url || r.url), target: '_blank', rel: 'noopener noreferrer' }, 'Open on GitHub')));
+        if (r.html_url || r.url) d.body.appendChild(h('p', null, h('a', { class: 'lba-link', href: safeUrl(r.html_url || r.url), target: '_blank', rel: 'noopener noreferrer' }, 'Open on GitHub')));
       }
     });
-    p.appendChild(h('p', { class: 'ad-note' }, icon('info', 14), 'From the GitHub releases API, cached on the server for 10 minutes.'));
+    p.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'From the GitHub releases API, cached on the server for 10 minutes.'));
     p.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
   function safeUrl(u) { try { var x = new URL(u); return x.protocol === 'https:' ? x.href : '#'; } catch (e) { return '#'; } }
@@ -2310,26 +2310,26 @@
       var ch = d.channels || {};
       ['stable', 'beta'].forEach(function (k) { if (!ch[k]) ch[k] = { rollout_percent: 100, paused: false, min_version: '' }; });
       var forms = {};
-      var g = h('div', { class: 'ad-grid two' });
+      var g = h('div', { class: 'lba-grid two' });
       Object.keys(ch).forEach(function (k) {
         var c = ch[k];
         var c1 = card(k[0].toUpperCase() + k.slice(1) + ' channel', { sub: c.paused ? 'Paused' : 'Live' });
-        var range = h('input', { type: 'range', min: 0, max: 100, step: 1, value: c.rollout_percent, class: 'ad-range', disabled: !w, 'aria-label': 'Rollout percent' });
-        var out = h('output', { class: 'ad-rangeo' }, c.rollout_percent + '%');
+        var range = h('input', { type: 'range', min: 0, max: 100, step: 1, value: c.rollout_percent, class: 'lba-range', disabled: !w, 'aria-label': 'Rollout percent' });
+        var out = h('output', { class: 'lba-rangeo' }, c.rollout_percent + '%');
         function upd() { out.textContent = range.value + '%'; }
         range.addEventListener('input', upd);
         var f = makeForm([
           { name: 'min_version', label: 'Minimum version', mono: true, value: c.min_version, placeholder: '1.2.0', hint: 'Older versions must update. The API marks that as required.', validate: function (v) { return v && !RX.version.test(v) ? 'Use a version like 1.4.2.' : ''; } },
           { name: 'paused', label: 'Pause updates on this channel', type: 'checkbox', value: c.paused }
         ], { readOnly: !w });
-        c1.body.appendChild(h('div', { class: 'ad-field' }, h('span', { class: 'ad-flabel' }, 'Rollout'), h('div', { class: 'ad-rangerow' }, range, out), h('span', { class: 'ad-hint' }, 'Share of users on this channel that get the newest version now.')));
+        c1.body.appendChild(h('div', { class: 'lba-field' }, h('span', { class: 'lba-flabel' }, 'Rollout'), h('div', { class: 'lba-rangerow' }, range, out), h('span', { class: 'lba-hint' }, 'Share of users on this channel that get the newest version now.')));
         c1.body.appendChild(f.el);
         upd();
         forms[k] = { f: f, range: range };
         g.appendChild(c1);
       });
       box.appendChild(g);
-      box.appendChild(h('p', { class: 'ad-note' }, icon('info', 14), 'Browsers ask /v1/update/policy before they update. Versions below the minimum get required: true and always update, even while the channel is paused.'));
+      box.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'Browsers ask /v1/update/policy before they update. Versions below the minimum get required: true and always update, even while the channel is paused.'));
       if (!w) return;
       var save = btn('Save policy', { kind: 'primary' });
       save.addEventListener('click', function () {
@@ -2344,7 +2344,7 @@
         var p2 = pausing.length ? confirmDlg({ title: 'Pause ' + pausing.join(' and ') + '?', text: 'No browser on this channel gets updates until you resume it.', ok: 'Pause and save', danger: true }) : Promise.resolve(true);
         p2.then(function (y) { if (y) busy(save, api('PUT', '/update-policy', out), 'Update policy saved').then(function () { Object.keys(out.channels).forEach(function (k) { ch[k] = out.channels[k]; }); }).catch(function () {}); });
       });
-      box.appendChild(h('div', { class: 'ad-savebar' }, save));
+      box.appendChild(h('div', { class: 'lba-savebar' }, save));
     }, 6);
   }
 
@@ -2356,9 +2356,9 @@
     var t = dataTable({
       placeholder: 'Search announcements', sort: ['starts_at', 'desc'], caption: 'Announcements', actions: addB,
       columns: [
-        { key: 'text_en', label: 'Text', sort: true, render: function (r) { return h('span', { class: 'ad-wrap' }, cut(r.text_en, 90)); } },
+        { key: 'text_en', label: 'Text', sort: true, render: function (r) { return h('span', { class: 'lba-wrap' }, cut(r.text_en, 90)); } },
         { key: 'where', label: 'Where', sort: true, render: function (r) { return pill(r.where === 'about' ? 'About page' : 'New tab', 'mute'); } },
-        { key: 'target', label: 'Target', text: function (r) { return targetText(r); }, render: function (r) { return h('span', { class: 'ad-small' }, targetText(r)); } },
+        { key: 'target', label: 'Target', text: function (r) { return targetText(r); }, render: function (r) { return h('span', { class: 'lba-small' }, targetText(r)); } },
         { key: 'starts_at', label: 'Starts', sort: true, date: true, render: function (r) { return dateCell(r.starts_at); } },
         { key: 'ends_at', label: 'Ends', sort: true, date: true, render: function (r) { return dateCell(r.ends_at); } },
         { key: 'active', label: 'State', sort: true, render: function (r) { return annState(r); } }
@@ -2367,7 +2367,7 @@
       onRow: function (r) { editAnnouncement(r, t); }
     });
     if (addB) addB.addEventListener('click', function () { editAnnouncement(null, t); });
-    root.appendChild(h('p', { class: 'ad-note' }, icon('info', 14), 'Browsers fetch /v1/announcements with their version, language and country, and show the banner that matches.'));
+    root.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'Browsers fetch /v1/announcements with their version, language and country, and show the banner that matches.'));
     if (!w) root.appendChild(roNote('admin'));
     root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
@@ -2385,12 +2385,12 @@
     return pill('live', 'ok');
   }
   function bannerPreview() {
-    var text = h('p', { class: 'ad-bntext' });
-    var x = h('span', { class: 'ad-bnx', 'aria-hidden': 'true' }, icon('x', 14));
-    var banner = h('div', { class: 'ad-bn' }, h('span', { class: 'ad-bni' }, icon('info', 16)), text, x);
-    var frame = h('div', { class: 'ad-pv newtab' },
-      h('div', { class: 'ad-pvbar' }, h('i'), h('i'), h('i'), h('span', null, 'New tab')),
-      h('div', { class: 'ad-pvbody' }, banner, h('div', { class: 'ad-pvsearch' }, 'Search or type a site'), h('div', { class: 'ad-pvtiles' }, [1, 2, 3, 4, 5, 6].map(function () { return h('span'); }))));
+    var text = h('p', { class: 'lba-bntext' });
+    var x = h('span', { class: 'lba-bnx', 'aria-hidden': 'true' }, icon('x', 14));
+    var banner = h('div', { class: 'lba-bn' }, h('span', { class: 'lba-bni' }, icon('info', 16)), text, x);
+    var frame = h('div', { class: 'lba-pv newtab' },
+      h('div', { class: 'lba-pvbar' }, h('i'), h('i'), h('i'), h('span', null, 'New tab')),
+      h('div', { class: 'lba-pvbody' }, banner, h('div', { class: 'lba-pvsearch' }, 'Search or type a site'), h('div', { class: 'lba-pvtiles' }, [1, 2, 3, 4, 5, 6].map(function () { return h('span'); }))));
     return {
       el: frame,
       update: function (v, lang) {
@@ -2399,8 +2399,8 @@
         text.classList.toggle('ph', !s);
         text.setAttribute('lang', s ? lang : 'en');
         x.hidden = !v.dismissible;
-        frame.className = 'ad-pv ' + (v.where === 'about' ? 'about' : 'newtab');
-        frame.querySelector('.ad-pvbar span').textContent = v.where === 'about' ? 'About Light Browser' : 'New tab';
+        frame.className = 'lba-pv ' + (v.where === 'about' ? 'about' : 'newtab');
+        frame.querySelector('.lba-pvbar span').textContent = v.where === 'about' ? 'About Light Browser' : 'New tab';
       }
     };
   }
@@ -2410,18 +2410,18 @@
     var d = drawer(isNew ? 'New announcement' : 'Edit announcement', { sub: 'Banner shown inside the browser', wide: true });
     var lang = 'en';
     var texts = {};
-    var tabBar = h('div', { class: 'ad-tabs small', role: 'tablist' });
+    var tabBar = h('div', { class: 'lba-tabs small', role: 'tablist' });
     var taWrap = h('div');
     var pv = bannerPreview();
-    var count = h('span', { class: 'ad-hint' });
+    var count = h('span', { class: 'lba-hint' });
     LANGS.forEach(function (l) {
-      var ta = h('textarea', { class: 'ad-input', rows: 3, maxLength: 280, lang: l[0], disabled: !w, 'aria-label': 'Text in ' + l[1] });
+      var ta = h('textarea', { class: 'lba-input', rows: 3, maxLength: 280, lang: l[0], disabled: !w, 'aria-label': 'Text in ' + l[1] });
       ta.value = r['text_' + l[0]] || '';
       ta.hidden = l[0] !== 'en';
       ta.addEventListener('input', update);
       texts[l[0]] = ta;
       taWrap.appendChild(ta);
-      var b = h('button', { type: 'button', role: 'tab', 'aria-selected': l[0] === 'en' ? 'true' : 'false', data: { id: l[0] } }, l[1], l[0] === 'en' ? h('span', { class: 'ad-req' }, ' *') : null);
+      var b = h('button', { type: 'button', role: 'tab', 'aria-selected': l[0] === 'en' ? 'true' : 'false', data: { id: l[0] } }, l[1], l[0] === 'en' ? h('span', { class: 'lba-req' }, ' *') : null);
       b.addEventListener('click', function () {
         lang = l[0];
         Array.prototype.forEach.call(tabBar.children, function (x) { x.setAttribute('aria-selected', x.dataset.id === lang ? 'true' : 'false'); });
@@ -2430,7 +2430,7 @@
       });
       tabBar.appendChild(b);
     });
-    var err = h('span', { class: 'ad-ferr' });
+    var err = h('span', { class: 'lba-ferr' });
     var f = makeForm([
       { name: 'where', label: 'Where', type: 'select', options: [['newtab', 'New tab page'], ['about', 'About page']], value: r.where },
       { name: 'country', label: 'Country', maxlength: 2, placeholder: 'All', value: r.country, validate: function (v) { return v && !RX.country.test(v.toUpperCase()) ? 'Use a two letter code.' : ''; } },
@@ -2448,8 +2448,8 @@
       count.textContent = texts[lang].value.length + ' of 280 characters' + (lang !== 'en' && !texts[lang].value ? '. Empty falls back to English.' : '');
       if (texts.en.value.trim()) err.textContent = '';
     }
-    d.body.appendChild(h('div', { class: 'ad-field full' }, h('span', { class: 'ad-flabel' }, 'Text'), tabBar, taWrap, count, err));
-    d.body.appendChild(h('div', { class: 'ad-field full' }, h('span', { class: 'ad-flabel' }, 'Live preview'), pv.el));
+    d.body.appendChild(h('div', { class: 'lba-field full' }, h('span', { class: 'lba-flabel' }, 'Text'), tabBar, taWrap, count, err));
+    d.body.appendChild(h('div', { class: 'lba-field full' }, h('span', { class: 'lba-flabel' }, 'Live preview'), pv.el));
     d.body.appendChild(f.el);
     update();
     if (!w) { d.body.appendChild(roNote('admin')); return; }
@@ -2471,7 +2471,7 @@
         });
       });
     }
-    d.foot.appendChild(h('div', { class: 'ad-lfrow' }, del, h('span', { class: 'ad-grow' }), btn('Cancel', { onClick: d.close }), save));
+    d.foot.appendChild(h('div', { class: 'lba-lfrow' }, del, h('span', { class: 'lba-grow' }), btn('Cancel', { onClick: d.close }), save));
   }
 
   // ---------- Email ----------
@@ -2484,12 +2484,12 @@
       { name: 'segment', label: 'Who gets it', type: 'select', options: segs, value: 'active_30d', full: true, hint: 'Locked accounts and users who unsubscribed are always skipped.' },
       { name: 'subject', label: 'Subject', required: true, maxlength: 120, full: true }
     ]);
-    var tabBar = h('div', { class: 'ad-tabs small', role: 'tablist' });
+    var tabBar = h('div', { class: 'lba-tabs small', role: 'tablist' });
     var taWrap = h('div');
-    var err = h('span', { class: 'ad-ferr' });
-    var preview = h('div', { class: 'ad-mailpv' });
+    var err = h('span', { class: 'lba-ferr' });
+    var preview = h('div', { class: 'lba-mailpv' });
     LANGS.forEach(function (l) {
-      var ta = h('textarea', { class: 'ad-input', rows: 10, maxLength: 20000, lang: l[0], 'aria-label': 'Body in ' + l[1] });
+      var ta = h('textarea', { class: 'lba-input', rows: 10, maxLength: 20000, lang: l[0], 'aria-label': 'Body in ' + l[1] });
       ta.hidden = l[0] !== 'en';
       ta.addEventListener('input', draw);
       bodies[l[0]] = ta; taWrap.appendChild(ta);
@@ -2506,11 +2506,11 @@
     function draw() {
       clear(preview);
       var body = bodies[lang].value || bodies.en.value;
-      preview.appendChild(h('div', { class: 'ad-mailh' }, h('span', null, 'From Light Browser'), h('b', null, f.input('subject').value || 'Subject')));
-      var p = h('div', { class: 'ad-mailb', lang: bodies[lang].value ? lang : 'en' });
+      preview.appendChild(h('div', { class: 'lba-mailh' }, h('span', null, 'From Light Browser'), h('b', null, f.input('subject').value || 'Subject')));
+      var p = h('div', { class: 'lba-mailb', lang: bodies[lang].value ? lang : 'en' });
       (body || 'The email text shows here. Plain text, one empty line between paragraphs.').split(/\n{2,}/).forEach(function (para) { p.appendChild(h('p', null, para)); });
       preview.appendChild(p);
-      preview.appendChild(h('p', { class: 'ad-mailf' }, 'You get this because you have a Light Browser account. Unsubscribe'));
+      preview.appendChild(h('p', { class: 'lba-mailf' }, 'You get this because you have a Light Browser account. Unsubscribe'));
     }
     var send = btn('Send email', { kind: 'primary', icon: 'mail' });
     var status = h('div');
@@ -2533,30 +2533,30 @@
         }).finally(function () { send.disabled = false; send.classList.remove('busy'); });
       });
     });
-    c.body.appendChild(h('div', { class: 'ad-grid two tight' },
-      h('div', null, f.el, h('div', { class: 'ad-field full' }, h('span', { class: 'ad-flabel' }, 'Text', h('span', { class: 'ad-req' }, ' *')), tabBar, taWrap, h('span', { class: 'ad-hint' }, 'Plain text only. Georgian and Russian fall back to English when empty.'), err)),
-      h('div', null, h('span', { class: 'ad-flabel' }, 'Preview'), preview)));
+    c.body.appendChild(h('div', { class: 'lba-grid two tight' },
+      h('div', null, f.el, h('div', { class: 'lba-field full' }, h('span', { class: 'lba-flabel' }, 'Text', h('span', { class: 'lba-req' }, ' *')), tabBar, taWrap, h('span', { class: 'lba-hint' }, 'Plain text only. Georgian and Russian fall back to English when empty.'), err)),
+      h('div', null, h('span', { class: 'lba-flabel' }, 'Preview'), preview)));
     c.body.appendChild(status);
-    c.body.appendChild(h('div', { class: 'ad-savebar' }, send));
+    c.body.appendChild(h('div', { class: 'lba-savebar' }, send));
     root.appendChild(c);
     draw();
   }
 
   function notConfigured() {
-    return h('div', { class: 'ad-alert warn ad-nc', role: 'alert' }, icon('mail', 18),
+    return h('div', { class: 'lba-alert warn lba-nc', role: 'alert' }, icon('mail', 18),
       h('span', null, h('b', null, 'Email is not configured on the server. '), 'Nothing was sent. Set SMTP_URL in the server environment and restart the API, then try again.'));
   }
 
   // ---------- AI & MCP ----------
   function secAi(root) {
     var range = '30d';
-    var top = h('div', { class: 'ad-stack' });
-    root.appendChild(toolbar(rangePicker(range, function (r) { range = r; reload(); }), h('span', { class: 'ad-grow' }), h('span', { class: 'ad-faint ad-small' }, 'Anonymous counters from browsers that opt in')));
+    var top = h('div', { class: 'lba-stack' });
+    root.appendChild(toolbar(rangePicker(range, function (r) { range = r; reload(); }), h('span', { class: 'lba-grow' }), h('span', { class: 'lba-faint lba-small' }, 'Anonymous counters from browsers that opt in')));
     root.appendChild(top);
     var reload = function () {
       loadBlock(top, function () { return api('GET', '/ai/stats' + qs({ range: range })); }, function (d) {
         var daily = d.daily || [], t = d.totals || {};
-        top.appendChild(h('div', { class: 'ad-kpis' }, kpi('Assistant sessions', num(t.sessions)), kpi('MCP connects', num(t.mcp_connects)), t.opted_in != null ? kpi('Browsers sending counters', num(t.opted_in)) : null));
+        top.appendChild(h('div', { class: 'lba-kpis' }, kpi('Assistant sessions', num(t.sessions)), kpi('MCP connects', num(t.mcp_connects)), t.opted_in != null ? kpi('Browsers sending counters', num(t.opted_in)) : null));
         var c = card('Per day');
         c.body.appendChild(daily.length ? lineChart({ labels: daily.map(function (x) { return x.day; }), series: [{ name: 'Sessions', cls: 'lb', values: daily.map(function (x) { return x.sessions || 0; }) }, { name: 'MCP connects', cls: 'b', values: daily.map(function (x) { return x.mcp_connects || 0; }) }] }) : emptyState('No counters yet. This stays empty until browsers opt in.'));
         top.appendChild(c);
@@ -2568,24 +2568,24 @@
     root.appendChild(c2);
     loadBlock(c2.body, function () { return api('GET', '/ai/defaults'); }, function (d) {
       var limits = d.default_limits || {};
-      var ta = h('textarea', { class: 'ad-input mono', rows: 10, disabled: !w, 'aria-label': 'Risky words', spellcheck: false });
+      var ta = h('textarea', { class: 'lba-input mono', rows: 10, disabled: !w, 'aria-label': 'Risky words', spellcheck: false });
       ta.value = (d.risky_words || []).join('\n');
       var rows = Object.keys(limits).map(function (k) { return { k: k, v: limits[k] }; });
-      var list = h('div', { class: 'ad-kvlist' });
+      var list = h('div', { class: 'lba-kvlist' });
       function drawRows() {
         clear(list);
         rows.forEach(function (r, i) {
-          var k = h('input', { class: 'ad-input mono', value: r.k, 'aria-label': 'Limit name', disabled: !w });
-          var v = h('input', { class: 'ad-input mono', type: 'number', min: 0, value: r.v, 'aria-label': 'Limit value', disabled: !w });
+          var k = h('input', { class: 'lba-input mono', value: r.k, 'aria-label': 'Limit name', disabled: !w });
+          var v = h('input', { class: 'lba-input mono', type: 'number', min: 0, value: r.v, 'aria-label': 'Limit value', disabled: !w });
           k.addEventListener('input', function () { r.k = k.value.trim(); });
           v.addEventListener('input', function () { r.v = v.value === '' ? null : Number(v.value); });
-          list.appendChild(h('div', { class: 'ad-kvrow' }, k, v, w ? btn('', { icon: 'x', small: true, aria: 'Remove', onClick: function () { rows.splice(i, 1); drawRows(); } }) : null));
+          list.appendChild(h('div', { class: 'lba-kvrow' }, k, v, w ? btn('', { icon: 'x', small: true, aria: 'Remove', onClick: function () { rows.splice(i, 1); drawRows(); } }) : null));
         });
       }
       drawRows();
-      c2.body.appendChild(h('div', { class: 'ad-grid two tight' },
-        h('div', { class: 'ad-field' }, h('label', { class: 'ad-flabel' }, 'Risky words'), ta, h('span', { class: 'ad-hint' }, 'One per line. The assistant asks before acting on pages that contain them.')),
-        h('div', { class: 'ad-field' }, h('span', { class: 'ad-flabel' }, 'Default limits'), list, w ? btn('Add limit', { icon: 'plus', small: true, onClick: function () { rows.push({ k: '', v: 0 }); drawRows(); } }) : null)));
+      c2.body.appendChild(h('div', { class: 'lba-grid two tight' },
+        h('div', { class: 'lba-field' }, h('label', { class: 'lba-flabel' }, 'Risky words'), ta, h('span', { class: 'lba-hint' }, 'One per line. The assistant asks before acting on pages that contain them.')),
+        h('div', { class: 'lba-field' }, h('span', { class: 'lba-flabel' }, 'Default limits'), list, w ? btn('Add limit', { icon: 'plus', small: true, onClick: function () { rows.push({ k: '', v: 0 }); drawRows(); } }) : null)));
       if (!w) { c2.body.appendChild(roNote('admin')); return; }
       var save = btn('Save defaults', { kind: 'primary' });
       save.addEventListener('click', function () {
@@ -2594,7 +2594,7 @@
         if (!ok) { toast('Limit names use lowercase letters and _, values are numbers of 0 or more.', 'err'); return; }
         busy(save, api('PUT', '/ai/defaults', out), 'AI defaults saved').catch(function () {});
       });
-      c2.body.appendChild(h('div', { class: 'ad-savebar' }, save));
+      c2.body.appendChild(h('div', { class: 'lba-savebar' }, save));
     }, 5);
   }
 
@@ -2615,8 +2615,8 @@
       filter: function (r) { return !status || r.status === status; },
       columns: [
         { key: 'at', label: 'Received', sort: true, date: true, render: function (r) { return time(r.at); } },
-        { key: 'text', label: 'Message', render: function (r) { return h('span', { class: 'ad-wrap' }, cut(r.text, 110)); } },
-        { key: 'version', label: 'Version', cls: 'ad-mono', sort: true },
+        { key: 'text', label: 'Message', render: function (r) { return h('span', { class: 'lba-wrap' }, cut(r.text, 110)); } },
+        { key: 'version', label: 'Version', cls: 'lba-mono', sort: true },
         { key: 'platform', label: 'Platform', sort: true },
         { key: 'lang', label: 'Lang', render: function (r) { return h('code', null, r.lang || ''); } },
         { key: 'status', label: 'Status', sort: true, render: function (r) { return statusPill(r.status); } }
@@ -2629,8 +2629,8 @@
   function openFeedback(r, t) {
     var w = can('moderator');
     var d = drawer('Feedback', { sub: fmtDate(r.at) + ', ' + [r.platform, r.version, r.lang].filter(Boolean).join(', ') });
-    d.body.appendChild(h('blockquote', { class: 'ad-quote', lang: r.lang || 'en' }, r.text));
-    d.body.appendChild(h('dl', { class: 'ad-dl' }, dlRow('Email', r.email ? h('span', { class: 'ad-mono' }, r.email) : h('span', { class: 'ad-faint' }, 'Not given, no reply possible')), dlRow('Status', statusPill(r.status))));
+    d.body.appendChild(h('blockquote', { class: 'lba-quote', lang: r.lang || 'en' }, r.text));
+    d.body.appendChild(h('dl', { class: 'lba-dl' }, dlRow('Email', r.email ? h('span', { class: 'lba-mono' }, r.email) : h('span', { class: 'lba-faint' }, 'Not given, no reply possible')), dlRow('Status', statusPill(r.status))));
     var f = makeForm([
       { name: 'status', label: 'Status', type: 'select', options: [['new', 'New'], ['in_progress', 'In progress'], ['done', 'Done']], value: r.status },
       { name: 'reply', label: 'Reply', type: 'textarea', rows: 7, maxlength: 5000, value: r.reply, hint: r.email ? 'Sent to the email above when you save.' : 'Saved as a note.' }
@@ -2644,14 +2644,14 @@
       if (c) { var ta = f.input('reply'); ta.value = (ta.value ? ta.value + '\n\n' : '') + (c.body != null ? c.body : c.text || ''); }
       pick.value = '';
     });
-    d.body.insertBefore(h('div', { class: 'ad-field' }, pick), f.el.nextSibling);
+    d.body.insertBefore(h('div', { class: 'lba-field' }, pick), f.el.nextSibling);
     var save = btn('Save', { kind: 'primary' });
     save.addEventListener('click', function () {
       if (!f.validate()) return;
       var v = f.values();
       busy(save, api('PATCH', '/feedback/' + enc(r.id), v), 'Feedback saved').then(function () { Object.assign(r, v); t.refresh(); d.close(); }).catch(function () {});
     });
-    d.foot.appendChild(h('div', { class: 'ad-lfrow' }, btn('Cancel', { onClick: d.close }), h('span', { class: 'ad-grow' }), save));
+    d.foot.appendChild(h('div', { class: 'lba-lfrow' }, btn('Cancel', { onClick: d.close }), h('span', { class: 'lba-grow' }), save));
   }
   function cannedReplies(p) {
     var w = can('moderator');
@@ -2660,7 +2660,7 @@
       placeholder: 'Search replies', sort: ['title', 'asc'], caption: 'Canned replies', actions: addB,
       columns: [
         { key: 'title', label: 'Title', sort: true, render: function (r) { return h('b', null, r.title); } },
-        { key: 'body', label: 'Text', text: function (r) { return r.body || r.text || ''; }, render: function (r) { return h('span', { class: 'ad-wrap ad-faint' }, cut(r.body || r.text, 140)); } },
+        { key: 'body', label: 'Text', text: function (r) { return r.body || r.text || ''; }, render: function (r) { return h('span', { class: 'lba-wrap lba-faint' }, cut(r.body || r.text, 140)); } },
         { key: 'x', label: '', render: function (r) {
           if (!w) return null;
           var b = btn('Delete', { small: true, kind: 'danger-ghost' });
@@ -2700,13 +2700,13 @@
       if (!w) { c.body.appendChild(roNote('admin')); return; }
       var save = btn('Save content', { kind: 'primary' });
       save.addEventListener('click', function () { if (f.validate()) busy(save, api('PUT', '/site-content', f.values()), 'Website content saved').catch(function () {}); });
-      c.body.appendChild(h('div', { class: 'ad-savebar' }, save));
+      c.body.appendChild(h('div', { class: 'lba-savebar' }, save));
     }, 5);
   }
 
   // ---------- Server ----------
   function secServer(root) {
-    var top = h('div', { class: 'ad-stack' });
+    var top = h('div', { class: 'lba-stack' });
     root.appendChild(top);
     var reload = function () { loadBlock(top, function () { return api('GET', '/server/status'); }, function (d) { renderServer(top, d, reload); }, 6, 'cards'); };
     reload();
@@ -2728,8 +2728,8 @@
   }
   function renderServer(top, d, reload) {
     var db = d.db || {}, env = d.env || {}, bk = d.backups || {};
-    top.appendChild(toolbar(h('span', { class: 'ad-pill ok live' }, 'Online'), h('span', { class: 'ad-faint ad-small' }, 'Checked ' + fmtDate(new Date())), h('span', { class: 'ad-grow' }), btn('Refresh', { icon: 'refresh', small: true, onClick: reload })));
-    top.appendChild(h('div', { class: 'ad-kpis' },
+    top.appendChild(toolbar(h('span', { class: 'lba-pill ok live' }, 'Online'), h('span', { class: 'lba-faint lba-small' }, 'Checked ' + fmtDate(new Date())), h('span', { class: 'lba-grow' }), btn('Refresh', { icon: 'refresh', small: true, onClick: reload })));
+    top.appendChild(h('div', { class: 'lba-kpis' },
       kpi('Uptime', typeof d.uptime === 'number' ? dur(d.uptime) : String(d.uptime || 'unknown')), memKpi(d.memory), cpuKpi(d.cpu),
       kpi('Database', (db.size_mb || 0) + ' MB'), kpi('Node', env.node || 'unknown'), kpi('Commit', String(env.commit || 'unknown').slice(0, 8), null, 'mono')));
     var rq = d.requests || {};
@@ -2741,23 +2741,23 @@
         series: [{ name: 'p50', cls: 'lb', values: d.latency.map(function (x) { return x.p50 || 0; }) }, { name: 'p95', cls: 'a', values: d.latency.map(function (x) { return x.p95 || 0; }) }]
       }));
     } else if (rq.p50_ms != null) {
-      lat.body.appendChild(h('div', { class: 'ad-kpis ad-kmini' }, kpi('p50', rq.p50_ms + ' ms'), kpi('p95', rq.p95_ms + ' ms'), kpi('Error rate', pct(rq.error_rate || 0, 2))));
-      lat.body.appendChild(h('p', { class: 'ad-hint' }, 'The server sends current values only, no history.'));
+      lat.body.appendChild(h('div', { class: 'lba-kpis lba-kmini' }, kpi('p50', rq.p50_ms + ' ms'), kpi('p95', rq.p95_ms + ' ms'), kpi('Error rate', pct(rq.error_rate || 0, 2))));
+      lat.body.appendChild(h('p', { class: 'lba-hint' }, 'The server sends current values only, no history.'));
     } else lat.body.appendChild(emptyState('The server does not send latency data yet.'));
     var bc = card('Backups');
-    bc.body.appendChild(h('dl', { class: 'ad-dl' }, dlRow('Last backup', bk.last_at ? fmtDate(bk.last_at) + ' (' + ago(bk.last_at) + ')' : bk.note ? h('span', { class: 'ad-faint' }, 'Not tracked by the API') : h('span', { class: 'ad-bad' }, 'No backup recorded')), dlRow('Note', bk.note || 'none')));
+    bc.body.appendChild(h('dl', { class: 'lba-dl' }, dlRow('Last backup', bk.last_at ? fmtDate(bk.last_at) + ' (' + ago(bk.last_at) + ')' : bk.note ? h('span', { class: 'lba-faint' }, 'Not tracked by the API') : h('span', { class: 'lba-bad' }, 'No backup recorded')), dlRow('Note', bk.note || 'none')));
     var maint = maintenanceCard(d.maintenance);
-    top.appendChild(Array.isArray(d.latency) && d.latency.length ? grid('wide', lat, h('div', { class: 'ad-stack' }, maint, bc)) : grid('two', h('div', { class: 'ad-stack' }, lat, bc), maint));
+    top.appendChild(Array.isArray(d.latency) && d.latency.length ? grid('wide', lat, h('div', { class: 'lba-stack' }, maint, bc)) : grid('two', h('div', { class: 'lba-stack' }, lat, bc), maint));
     var tc = card('Tables', { cls: 'flush' });
     tc.body.appendChild(dataTable({
       search: false, sort: ['mb', 'desc'], pageSize: 10, compact: true,
-      columns: [{ key: 'name', label: 'Table', sort: true, cls: 'ad-mono' }, { key: 'rows', label: 'Rows', num: true, sort: true, render: function (r) { return num(r.rows); } }, { key: 'mb', label: 'Size', num: true, sort: true, render: function (r) { return r.mb + ' MB'; } }],
+      columns: [{ key: 'name', label: 'Table', sort: true, cls: 'lba-mono' }, { key: 'rows', label: 'Rows', num: true, sort: true, render: function (r) { return num(r.rows); } }, { key: 'mb', label: 'Size', num: true, sort: true, render: function (r) { return r.mb + ' MB'; } }],
       load: function () { return db.tables || []; }
     }).el);
     var mc = card('Migrations', { cls: 'flush' });
     mc.body.appendChild(dataTable({
       search: false, sort: ['file', 'desc'], pageSize: 10, compact: true,
-      columns: [{ key: 'file', label: 'File', sort: true, cls: 'ad-mono' }, { key: 'applied', label: 'Applied', sort: true, render: function (r) { return r.applied ? (typeof r.applied === 'string' ? h('span', { class: 'ad-mono' }, fmtDate(r.applied)) : statusPill('done')) : pill('pending', 'bad'); } }],
+      columns: [{ key: 'file', label: 'File', sort: true, cls: 'lba-mono' }, { key: 'applied', label: 'Applied', sort: true, render: function (r) { return r.applied ? (typeof r.applied === 'string' ? h('span', { class: 'lba-mono' }, fmtDate(r.applied)) : statusPill('done')) : pill('pending', 'bad'); } }],
       load: function () { return d.migrations || []; }
     }).el);
     top.appendChild(grid('two', tc, mc));
@@ -2766,14 +2766,14 @@
     var w = can('admin');
     m = m || null;
     var c = card('Maintenance mode', { sub: 'While on, sync and login answer 503 with your message. Public status at /v1/status.' });
-    var sw = h('input', { type: 'checkbox', class: 'ad-switch big', checked: !!(m && m.on), disabled: !w, id: 'mt-sw' });
+    var sw = h('input', { type: 'checkbox', class: 'lba-switch big', checked: !!(m && m.on), disabled: !w, id: 'mt-sw' });
     var state = h('b', null, m == null ? 'Unknown' : m.on ? 'On' : 'Off');
-    var ta = h('textarea', { class: 'ad-input', rows: 3, maxLength: 300, disabled: !w, placeholder: 'We are updating the sync server. Back in about 15 minutes.', 'aria-label': 'Maintenance message' });
+    var ta = h('textarea', { class: 'lba-input', rows: 3, maxLength: 300, disabled: !w, placeholder: 'We are updating the sync server. Back in about 15 minutes.', 'aria-label': 'Maintenance message' });
     ta.value = m && m.message || '';
     c.classList.toggle('danger', !!(m && m.on));
-    c.body.appendChild(h('label', { class: 'ad-swrow', htmlFor: 'mt-sw' }, sw, h('span', null, 'Maintenance is ', state)));
-    c.body.appendChild(h('div', { class: 'ad-field' }, h('span', { class: 'ad-flabel' }, 'Message for users'), ta));
-    if (m == null) c.body.appendChild(h('p', { class: 'ad-hint' }, 'The server did not report the current state.'));
+    c.body.appendChild(h('label', { class: 'lba-swrow', htmlFor: 'mt-sw' }, sw, h('span', null, 'Maintenance is ', state)));
+    c.body.appendChild(h('div', { class: 'lba-field' }, h('span', { class: 'lba-flabel' }, 'Message for users'), ta));
+    if (m == null) c.body.appendChild(h('p', { class: 'lba-hint' }, 'The server did not report the current state.'));
     if (!w) { c.body.appendChild(roNote('admin')); return c; }
     var apply = btn('Apply', { kind: 'primary' });
     apply.addEventListener('click', function () {
@@ -2787,20 +2787,20 @@
         }).catch(function () {});
       });
     });
-    c.body.appendChild(h('div', { class: 'ad-savebar' }, apply));
+    c.body.appendChild(h('div', { class: 'lba-savebar' }, apply));
     return c;
   }
   function logViewer() {
     var q = '', level = '', limit = 200, auto = null;
     var c = card('Logs', { sub: 'Recent lines from the in memory buffer. No IPs or tokens.' });
-    var search = h('input', { type: 'search', class: 'ad-input ad-search', placeholder: 'Search logs', 'aria-label': 'Search logs' });
+    var search = h('input', { type: 'search', class: 'lba-input lba-search', placeholder: 'Search logs', 'aria-label': 'Search logs' });
     var lv = selectEl([['', 'All levels'], ['debug', 'Debug'], ['info', 'Info'], ['warn', 'Warn'], ['error', 'Error']], '', { label: 'Level', onChange: function (v) { level = v; load(); } });
     var lim = selectEl([[100, '100 lines'], [200, '200 lines'], [500, '500 lines'], [1000, '1000 lines']], 200, { label: 'Lines', onChange: function (v) { limit = +v; load(); } });
-    var autoCb = h('input', { type: 'checkbox', class: 'ad-cb', id: 'lg-auto' });
-    var out = h('div', { class: 'ad-logs', role: 'log', 'aria-live': 'off', tabindex: 0 });
-    var info = h('span', { class: 'ad-faint ad-small' });
-    c.body.appendChild(h('div', { class: 'ad-tbar' }, h('div', { class: 'ad-sbox' }, icon('search', 15), search), lv, lim,
-      h('label', { class: 'ad-check', htmlFor: 'lg-auto' }, autoCb, h('span', null, 'Refresh every 5 s')), h('span', { class: 'ad-grow' }), info, btn('Refresh', { icon: 'refresh', small: true, onClick: function () { load(); } })));
+    var autoCb = h('input', { type: 'checkbox', class: 'lba-cb', id: 'lg-auto' });
+    var out = h('div', { class: 'lba-logs', role: 'log', 'aria-live': 'off', tabindex: 0 });
+    var info = h('span', { class: 'lba-faint lba-small' });
+    c.body.appendChild(h('div', { class: 'lba-tbar' }, h('div', { class: 'lba-sbox' }, icon('search', 15), search), lv, lim,
+      h('label', { class: 'lba-check', htmlFor: 'lg-auto' }, autoCb, h('span', null, 'Refresh every 5 s')), h('span', { class: 'lba-grow' }), info, btn('Refresh', { icon: 'refresh', small: true, onClick: function () { load(); } })));
     c.body.appendChild(out);
     search.addEventListener('input', debounce(function () { q = search.value.trim(); load(); }, 300));
     autoCb.addEventListener('change', function () { clearInterval(auto); auto = autoCb.checked ? setInterval(function () { load(true); }, 5000) : null; });
@@ -2823,7 +2823,7 @@
         var frag = document.createDocumentFragment();
         items.forEach(function (l) {
           if (typeof l === 'string') l = { msg: l };
-          frag.appendChild(h('div', { class: 'ad-logl ' + (l.level || '') },
+          frag.appendChild(h('div', { class: 'lba-logl ' + (l.level || '') },
             h('span', { class: 'lt' }, l.at ? fmtDate(l.at).slice(11) + ':' + pad2((toDate(l.at) || new Date()).getSeconds()) : ''),
             h('span', { class: 'll' }, (l.level || '').toUpperCase()), h('span', { class: 'lm' }, mark(String(l.msg || l.message || '')))));
         });
@@ -2842,9 +2842,9 @@
     clear(m.body); clear(m.foot);
     m.setTitle(title);
     m.body.appendChild(h('p', null, lead));
-    m.body.appendChild(h('div', { class: 'ad-copyrow' }, h('code', { class: 'ad-secret' }, token || 'The server sent no token.'), token ? copyBtn(token) : null));
-    m.body.appendChild(h('p', { class: 'ad-warnline' }, icon('alert', 14), 'Shown once. It cannot be shown again. Send it over a private channel.'));
-    if (expires) m.body.appendChild(h('p', { class: 'ad-hint' }, 'Valid until ' + fmtDate(expires) + '. The person opens /admin/#setup and types it there.'));
+    m.body.appendChild(h('div', { class: 'lba-copyrow' }, h('code', { class: 'lba-secret' }, token || 'The server sent no token.'), token ? copyBtn(token) : null));
+    m.body.appendChild(h('p', { class: 'lba-warnline' }, icon('alert', 14), 'Shown once. It cannot be shown again. Send it over a private channel.'));
+    if (expires) m.body.appendChild(h('p', { class: 'lba-hint' }, 'Valid until ' + fmtDate(expires) + '. The person opens /admin/#setup and types it there.'));
     m.foot.appendChild(btn('I saved it', { kind: 'primary', onClick: m.close }));
   }
   function secAdmins(root) {
@@ -2853,8 +2853,8 @@
       placeholder: 'Search admins', sort: ['created_at', 'asc'], caption: 'Admins', actions: addB,
       columns: [
         { key: 'email', label: 'Email', sort: true, render: function (r) {
-          return h('span', null, h('b', null, r.email), isMe(r) ? h('span', { class: 'ad-pill acc ad-ml' }, 'you') : null,
-            r.linked_account ? h('span', { class: 'ad-pill mute ad-ml', title: 'Signs in with the Light Browser account password' }, 'linked account') : null);
+          return h('span', null, h('b', null, r.email), isMe(r) ? h('span', { class: 'lba-pill acc lba-ml' }, 'you') : null,
+            r.linked_account ? h('span', { class: 'lba-pill mute lba-ml', title: 'Signs in with the Light Browser account password' }, 'linked account') : null);
         } },
         { key: 'role', label: 'Role', sort: true, value: function (r) { return -RANK[r.role]; }, render: function (r) {
           if (isMe(r)) return roleBadge(r.role);
@@ -2868,7 +2868,7 @@
         } },
         { key: 'mfa_enrolled', label: '2FA', render: function (r) { return r.mfa_enrolled ? pill('on', 'ok') : pill('not set up', 'warn'); } },
         { key: 'created_at', label: 'Added', sort: true, date: true, render: function (r) { return dateCell(r.created_at); } },
-        { key: 'last_login', label: 'Last sign in', sort: true, date: true, render: function (r) { return r.last_login ? time(r.last_login) : h('span', { class: 'ad-faint' }, 'Never'); } },
+        { key: 'last_login', label: 'Last sign in', sort: true, date: true, render: function (r) { return r.last_login ? time(r.last_login) : h('span', { class: 'lba-faint' }, 'Never'); } },
         { key: 'x', label: '', render: function (r) {
           if (isMe(r)) return null;
           var reset = btn('Reset 2FA', { small: true });
@@ -2888,7 +2888,7 @@
               if (y) busy(b, api('DELETE', '/admins/' + enc(r.id)), 'Admin removed').then(function () { t.remove(function (x) { return x.id === r.id; }); }).catch(function () {});
             });
           });
-          return h('span', { class: 'ad-btnrow' }, reset, b);
+          return h('span', { class: 'lba-btnrow' }, reset, b);
         } }
       ],
       load: function () { return api('GET', '/admins'); }
@@ -2907,14 +2907,14 @@
         });
       }, { ok: 'Create invite' });
     });
-    root.appendChild(h('p', { class: 'ad-note' }, icon('key', 14), 'Viewer reads only. Moderator manages sites, feedback and reports. Admin does everything except admins. Owner does everything.'));
+    root.appendChild(h('p', { class: 'lba-note' }, icon('key', 14), 'Viewer reads only. Moderator manages sites, feedback and reports. Admin does everything except admins. Owner does everything.'));
     root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
 
   // ---------- boot ----------
   function boot() {
     var host = location.hostname;
-    if (location.protocol === 'http:' && host !== 'localhost' && host !== '127.0.0.1' && host !== '[::1]') $('#ad-http').hidden = false;
+    if (location.protocol === 'http:' && host !== 'localhost' && host !== '127.0.0.1' && host !== '[::1]') $('#lba-http').hidden = false;
     try { var th = localStorage.getItem('lb-admin-theme'); if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); } catch (e) { /* ignore */ }
     startIdleWatch();
     window.addEventListener('hashchange', function () {

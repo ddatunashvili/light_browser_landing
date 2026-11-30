@@ -205,7 +205,7 @@
     '||adserver.example.ge^$third-party', '||track.example.ge/pixel^', '||counter.top.ge^$third-party',
     '! Trackers', '||analytics.example.com^$third-party', '||metrics.example.net^', '||pixel.example.org^$image,third-party', '||cdn.tracker.example^$script',
     '/banner/*/ad_$image', '/adframe.$subdocument', '/^https?:\\/\\/[a-z]+\\.ads\\.example\\//$script',
-    '! Cosmetic', '##.ad-banner', '##.adsbygoogle', 'myhome.ge##.premium-ad', 'ss.ge##div[class^="ads_"]', 'ambebi.ge,publika.ge##.sidebar-ad',
+    '! Cosmetic', '##.lba-banner', '##.adsbygoogle', 'myhome.ge##.premium-ad', 'ss.ge##div[class^="ads_"]', 'ambebi.ge,publika.ge##.sidebar-ad',
     'netgazeti.ge##.top-banner', 'interpressnews.ge##[id^="div-gpt-ad"]', '##.sponsored-post', '##[data-ad-slot]',
     '! Exceptions', '@@||tbcbank.ge^$document', '@@||bog.ge^$document', '@@||my.gov.ge^$document', '@@||rs.ge/static/ads.js$script',
     '! Popups', '||popads.example^$popup', '||clickadu.example^$popup', '||adsterra.example^$third-party,popup',
@@ -217,7 +217,7 @@
     for (var v = 1; v <= 14; v++) {
       if (v > 1) {
         if (v % 3 === 0) lines.splice(ri(6, lines.length - 1), 0, '||ads' + v + '.example.ge^$third-party');
-        if (v % 4 === 0) lines.splice(ri(6, lines.length - 1), 0, 'example' + v + '.ge##.ad-box');
+        if (v % 4 === 0) lines.splice(ri(6, lines.length - 1), 0, 'example' + v + '.ge##.lba-box');
         if (v === 9) lines.splice(lines.indexOf('##.gdpr-popup'), 1);
         if (v === 12) lines.push('||newtracker.example^$third-party');
       }
