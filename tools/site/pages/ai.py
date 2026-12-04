@@ -1,7 +1,7 @@
 from core import ICON, href, page_head, cta_band
 
 SLUG = "ai/"
-MCP_CMD = 'claude mcp add -e LBAI_SESSION=1 light-browser-1 node "%LOCALAPPDATA%\\LightBrowser\\Profile\\ai\\lbai.mjs" mcp'
+MCP_CMD = 'claude mcp add light-browser -- node "%LOCALAPPDATA%\\LightBrowser\\Profile\\ai\\lbai.mjs" mcp --auto'
 
 # Measured 30 Nov 2026 (bench/ai in the browser repo). Tokens: tiktoken o200k_base over 5 pages.
 MULTI = [(1, 91, 46, 1.3, 2.3, 6.3, 35.6, 1.4, 0.9), (2, 155, 71, 1.1, 2.4, 14.8, 175, 1.8, 2.0),
@@ -18,7 +18,10 @@ C = {
   cap="Two agents (purple and blue tab bars) open and read pages while the user's GitHub tab stays in front. Recorded in Light Browser 1.18.0, played at double speed.",
   feats_h="What an agent gets",
   feats=[("Its own session", "Own port on 127.0.0.1, own random key, own tabs. Sessions cannot see each other or your tabs."),
-         ("MCP server built in", "Claude Code, Claude Desktop and other MCP clients connect directly. 24 tools, including open, read, snapshot, click, type, extract, screenshot, flows and map."),
+         ("Agents start their own helpers", "New in 1.22. An agent splits a job and gives each sub-agent its own isolated session with one command. Helpers get the same limits as the agent that made them and end with it or when idle."),
+         ("One setup for every AI", "New in 1.22. Add the MCP server once with --auto and every Claude window, or any other MCP client, gets its own session by itself. A universal prompt does the same for agents that run commands."),
+         ("DOM first, small screenshots", "Agents act on the page through elements, selectors and JavaScript, and take a screenshot only when they have to. Screenshots are compressed to about 15-60 KB, and can capture one element. Fast pages mode skips images, fonts and video."),
+         ("MCP server built in", "Claude Code, Claude Desktop and other MCP clients connect directly. 26 tools, including open, read, snapshot, click, type, extract, screenshot, flows and map."),
          ("Tabs that keep working", "Agent tabs render off-screen in the background, so clicks, typing and screenshots work without bringing them to the front."),
          ("Limits you set", "Allowed sites only, read-only mode, or ask me first before paying, sending, deleting, typing a password or card number, posting a form to another site or downloading a file. Agent tabs never get camera, microphone or location."),
          ("Separate cookies", "An agent can sign in to its own accounts on its own profile, without touching your logins."),
@@ -51,7 +54,7 @@ C = {
           "With one agent, Light Browser used more memory (1.4 GB against 0.9 GB) because its test instance kept 8 idle session tabs open.",
           "Light Browser ran with its ad blocker on and a visible window; Playwright ran headless without one. Live sites change between runs."],
   method="<b>Method.</b> Light Browser 1.18.0 (Chromium 158 engine), Playwright MCP 0.0.86 headless with isolated profiles, the installed Claude in Chrome extension in one fresh tab, headless Chrome 158 for baselines. Pages: Wikipedia, Hacker News, GitHub Trending, MDN and BBC News. Every tool waits 1.5 s after load before reading. Speeds are medians of 3 runs; Claude in Chrome ran once. Windows 11, Intel i7-10700K, 32 GB RAM.",
-  qs_h="Connect Claude Code", qs_p="Start a session on lb://ai, press MCP on its card, or run:",
+  qs_h="Connect Claude Code", qs_p="Run this once: every MCP client then gets its own session automatically. Or press MCP on a session card on lb://ai.",
   qs_alt="Scripts can connect too, over plain HTTP, with the connection string on the session card.",
 ),
 "ka": dict(
@@ -64,7 +67,10 @@ C = {
   cap="ორი აგენტი (მეწამული და ლურჯი ზოლით) გვერდებს ხსნის და კითხულობს, მომხმარებლის GitHub-ის ტაბი კი წინ რჩება. ჩაწერილია Light Browser 1.18.0-ში, ნაჩვენებია ორმაგი სიჩქარით.",
   feats_h="რას იღებს აგენტი",
   feats=[("საკუთარი სესია", "ცალკე პორტი 127.0.0.1-ზე, საკუთარი შემთხვევითი გასაღები და საკუთარი ტაბები. სესიები ერთმანეთს და თქვენს ტაბებს ვერ ხედავენ."),
-         ("ჩაშენებული MCP სერვერი", "Claude Code, Claude Desktop და სხვა MCP კლიენტები პირდაპირ უკავშირდებიან. 24 ინსტრუმენტი, მათ შორის გახსნა, წაკითხვა, სტრუქტურა, დაწკაპება, აკრეფა, მონაცემების ამოღება, სკრინშოტი და სცენარები."),
+         ("აგენტი თავად იწყებს დამხმარეებს", "ახალია 1.22-ში. აგენტი ამოცანას ყოფს და ყოველ დამხმარე აგენტს ერთი ბრძანებით აძლევს საკუთარ იზოლირებულ სესიას. დამხმარეებს იგივე შეზღუდვები აქვთ, რაც მათ შემქმნელს, და მასთან ერთად ან უმოქმედობისას სრულდებიან."),
+         ("ერთი დაყენება ყველა AI-სთვის", "ახალია 1.22-ში. MCP სერვერი ერთხელ დაამატეთ --auto-თი და Claude-ის ყოველი ფანჯარა თუ სხვა MCP კლიენტი საკუთარ სესიას თავად მიიღებს. უნივერსალური პრომპტი იგივეს აკეთებს ბრძანებებით მომუშავე აგენტებისთვის."),
+         ("ჯერ DOM, შემდეგ პატარა სქრინშოტი", "აგენტები გვერდზე ელემენტებით, სელექტორებითა და JavaScript-ით მოქმედებენ და სქრინშოტს მხოლოდ საჭიროებისას იღებენ. სქრინშოტი დაახლოებით 15-60 KB-მდეა შეკუმშული და შეიძლება ერთი ელემენტი გადაიღოს. სწრაფი გვერდების რეჟიმი სურათებს, შრიფტებსა და ვიდეოს არ ტვირთავს."),
+         ("ჩაშენებული MCP სერვერი", "Claude Code, Claude Desktop და სხვა MCP კლიენტები პირდაპირ უკავშირდებიან. 26 ინსტრუმენტი, მათ შორის გახსნა, წაკითხვა, სტრუქტურა, დაწკაპება, აკრეფა, მონაცემების ამოღება, სკრინშოტი და სცენარები."),
          ("ტაბები, რომლებიც ფონზეც მუშაობს", "აგენტის ტაბი ეკრანს მიღმა იხატება, ამიტომ დაწკაპება, აკრეფა და სკრინშოტი ისე მუშაობს, რომ ტაბის წინ გამოტანა საჭირო არ არის."),
          ("შეზღუდვები, რომლებსაც თქვენ ადგენთ", "მხოლოდ დაშვებული საიტები, მხოლოდ წაკითხვის რეჟიმი, ან ჯერ თქვენი თანხმობა გადახდაზე, გაგზავნაზე, წაშლაზე, პაროლის ან ბარათის ნომრის აკრეფაზე, სხვა საიტზე ფორმის გაგზავნასა და ფაილის ჩამოტვირთვაზე. აგენტის ტაბი კამერას, მიკროფონსა და მდებარეობას ვერასოდეს იღებს."),
          ("ცალკე cookie-ები", "აგენტს შეუძლია საკუთარ ანგარიშებში საკუთარი პროფილით შევიდეს ისე, რომ თქვენს ავტორიზაციას არ შეეხოს."),
@@ -97,7 +103,7 @@ C = {
           "ერთ აგენტზე Light Browser-მა მეტი მეხსიერება გამოიყენა (1.4 GB, 0.9 GB-ის წინააღმდეგ), რადგან სატესტო ეგზემპლარში 8 უმოქმედო სესიის ტაბი იყო გახსნილი.",
           "Light Browser ჩართული ბლოკერითა და ხილული ფანჯრით მუშაობდა, Playwright კი ფანჯრის გარეშე და ბლოკერის გარეშე. ცოცხალი საიტები გაშვებიდან გაშვებამდე იცვლება."],
   method="<b>მეთოდი.</b> Light Browser 1.18.0 (Chromium 158), Playwright MCP 0.0.86 ფანჯრის გარეშე, იზოლირებული პროფილებით, დაყენებული Claude in Chrome გაფართოება ერთ ახალ ტაბში, საბაზისო მონაცემებისთვის Chrome 158 ფანჯრის გარეშე. გვერდები: Wikipedia, Hacker News, GitHub Trending, MDN და BBC News. ყოველი ინსტრუმენტი წაკითხვამდე ჩატვირთვიდან 1.5 წამს ელოდება. სიჩქარე სამი გაშვების მედიანაა; Claude in Chrome ერთხელ გაეშვა. Windows 11, Intel i7-10700K, 32 GB RAM.",
-  qs_h="Claude Code-ის დაკავშირება", qs_p="გახსენით სესია lb://ai-ზე და დააჭირეთ MCP-ს მის ბარათზე, ან გაუშვით:",
+  qs_h="Claude Code-ის დაკავშირება", qs_p="გაუშვით ერთხელ: ამის შემდეგ ყოველი MCP კლიენტი საკუთარ სესიას ავტომატურად მიიღებს. ან დააჭირეთ MCP-ს სესიის ბარათზე lb://ai-ზე.",
   qs_alt="სკრიპტებიც შეიძლება დაუკავშირდეს ჩვეულებრივი HTTP-ით, სესიის ბარათზე მოცემული კავშირის სტრიქონით.",
 ),
 "ru": dict(
@@ -110,7 +116,10 @@ C = {
   cap="Два агента (фиолетовая и синяя полосы вкладок) открывают и читают страницы, а вкладка GitHub пользователя остаётся на переднем плане. Записано в Light Browser 1.18.0, ускорено вдвое.",
   feats_h="Что получает агент",
   feats=[("Свой сеанс", "Свой порт на 127.0.0.1, свой случайный ключ, свои вкладки. Сеансы не видят ни друг друга, ни ваши вкладки."),
-         ("Встроенный MCP-сервер", "Claude Code, Claude Desktop и другие MCP-клиенты подключаются напрямую. 24 инструмента, среди них открытие, чтение, снимок структуры, клик, ввод текста, извлечение данных, скриншот, сценарии и карта сайта."),
+         ("Агент сам запускает помощников", "Новое в 1.22. Агент делит задачу и одной командой даёт каждому помощнику свой изолированный сеанс. У помощников те же ограничения, что у создавшего их агента; они завершаются вместе с ним или при простое."),
+         ("Одна настройка для любого ИИ", "Новое в 1.22. Добавьте MCP-сервер один раз с --auto, и каждое окно Claude или другой MCP-клиент сам получит свой сеанс. Универсальный промпт делает то же для агентов, которые выполняют команды."),
+         ("Сначала DOM, скриншот потом", "Агенты действуют на странице через элементы, селекторы и JavaScript и делают скриншот, только когда без него не обойтись. Скриншоты сжаты примерно до 15-60 КБ и могут снимать один элемент. Режим быстрых страниц не загружает картинки, шрифты и видео."),
+         ("Встроенный MCP-сервер", "Claude Code, Claude Desktop и другие MCP-клиенты подключаются напрямую. 26 инструмента, среди них открытие, чтение, снимок структуры, клик, ввод текста, извлечение данных, скриншот, сценарии и карта сайта."),
          ("Вкладки работают в фоне", "Вкладки агента отрисовываются за пределами экрана, поэтому клики, ввод и скриншоты работают без вывода вкладки на передний план."),
          ("Ограничения задаёте вы", "Только разрешённые сайты, режим только для чтения или запрос подтверждения перед оплатой, отправкой, удалением, вводом пароля или номера карты, отправкой формы на другой сайт и скачиванием файла. Вкладки агента никогда не получают камеру, микрофон и геолокацию."),
          ("Отдельные cookie", "Агент может входить в свои аккаунты в собственном профиле и не трогает ваши учётные записи."),
@@ -143,7 +152,7 @@ C = {
           "С одним агентом Light Browser занял больше памяти (1.4 ГБ против 0.9 ГБ), потому что в тестовом экземпляре были открыты 8 простаивающих вкладок сеансов.",
           "Light Browser работал с включённым блокировщиком рекламы и видимым окном, а Playwright без окна и без блокировщика. Живые сайты меняются от прогона к прогону."],
   method="<b>Методика.</b> Light Browser 1.18.0 (движок Chromium 158), Playwright MCP 0.0.86 без окна с изолированными профилями, установленное расширение Claude in Chrome в одной новой вкладке, Chrome 158 без окна для базовых замеров. Страницы: Wikipedia, Hacker News, GitHub Trending, MDN и BBC News. Перед чтением каждый инструмент ждёт 1.5 с после загрузки. Скорость указана как медиана трёх прогонов; Claude in Chrome запускали один раз. Windows 11, Intel i7-10700K, 32 ГБ ОЗУ.",
-  qs_h="Подключение Claude Code", qs_p="Запустите сеанс на lb://ai и нажмите MCP на его карточке или выполните:",
+  qs_h="Подключение Claude Code", qs_p="Выполните один раз: после этого каждый MCP-клиент сам получит свой сеанс. Или нажмите MCP на карточке сеанса на lb://ai.",
   qs_alt="Скрипты тоже могут подключаться по обычному HTTP, используя строку подключения с карточки сеанса.",
 ),
 }

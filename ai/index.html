@@ -146,7 +146,10 @@
       <header class="sec-h"><h2>What an agent gets</h2></header>
       <div class="cards">
         <div class="card"><h3>Its own session</h3><p>Own port on 127.0.0.1, own random key, own tabs. Sessions cannot see each other or your tabs.</p></div>
-        <div class="card"><h3>MCP server built in</h3><p>Claude Code, Claude Desktop and other MCP clients connect directly. 24 tools, including open, read, snapshot, click, type, extract, screenshot, flows and map.</p></div>
+        <div class="card"><h3>Agents start their own helpers</h3><p>New in 1.22. An agent splits a job and gives each sub-agent its own isolated session with one command. Helpers get the same limits as the agent that made them and end with it or when idle.</p></div>
+        <div class="card"><h3>One setup for every AI</h3><p>New in 1.22. Add the MCP server once with --auto and every Claude window, or any other MCP client, gets its own session by itself. A universal prompt does the same for agents that run commands.</p></div>
+        <div class="card"><h3>DOM first, small screenshots</h3><p>Agents act on the page through elements, selectors and JavaScript, and take a screenshot only when they have to. Screenshots are compressed to about 15-60 KB, and can capture one element. Fast pages mode skips images, fonts and video.</p></div>
+        <div class="card"><h3>MCP server built in</h3><p>Claude Code, Claude Desktop and other MCP clients connect directly. 26 tools, including open, read, snapshot, click, type, extract, screenshot, flows and map.</p></div>
         <div class="card"><h3>Tabs that keep working</h3><p>Agent tabs render off-screen in the background, so clicks, typing and screenshots work without bringing them to the front.</p></div>
         <div class="card"><h3>Limits you set</h3><p>Allowed sites only, read-only mode, or ask me first before paying, sending, deleting, typing a password or card number, posting a form to another site or downloading a file. Agent tabs never get camera, microphone or location.</p></div>
         <div class="card"><h3>Separate cookies</h3><p>An agent can sign in to its own accounts on its own profile, without touching your logins.</p></div>
@@ -215,8 +218,8 @@
     </section>
 
     <section class="block" id="mcp">
-      <header class="sec-h"><h2>Connect Claude Code</h2><p class="intro">Start a session on lb://ai, press MCP on its card, or run:</p></header>
-      <pre class="cmd"><code>claude mcp add -e LBAI_SESSION=1 light-browser-1 node "%LOCALAPPDATA%\LightBrowser\Profile\ai\lbai.mjs" mcp</code></pre>
+      <header class="sec-h"><h2>Connect Claude Code</h2><p class="intro">Run this once: every MCP client then gets its own session automatically. Or press MCP on a session card on lb://ai.</p></header>
+      <pre class="cmd"><code>claude mcp add light-browser -- node "%LOCALAPPDATA%\LightBrowser\Profile\ai\lbai.mjs" mcp --auto</code></pre>
       <p class="tbl-cap">Scripts can connect too, over plain HTTP, with the connection string on the session card.</p>
     </section>
 
