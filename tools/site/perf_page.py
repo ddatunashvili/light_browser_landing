@@ -99,6 +99,7 @@ def body(lang, s):
 
     why = "\n".join(f'        <div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in s["why"])
     honest = "".join(f"<li>{x}</li>" for x in s["honest"])
+    tuned = "".join(f"<li>{x}</li>" for x in s.get("tuned", []))
     method = "".join(f"<li>{x}</li>" for x in s["method"])
     return page_head(s["k"], s["h1"], s["lead"], f'      <p class="updated">{s["date"]}</p>') + f"""
     <section class="block first">
@@ -129,6 +130,7 @@ def body(lang, s):
     </section>
 
     <section class="block">
+      <div class="honest"><h3>{s["tuned_h"]}</h3><ul>{tuned}</ul></div>
       <div class="honest"><h3>{s["honest_h"]}</h3><ul>{honest}</ul></div>
       <div class="honest"><h3>{s["method_h"]}</h3><ul>{method}</ul></div>
     </section>
