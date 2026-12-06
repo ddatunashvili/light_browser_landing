@@ -1,0 +1,35 @@
+title: Teaching a browser to say no
+desc: Light Browser answers cookie banners for you, always with no. The hard part was making sure it never clicks anything else.
+tag: Engineering
+---
+<p>You have clicked away thousands of cookie banners. If you are honest, you pressed Accept on most of them, because that was the big button and you wanted to read the page.</p>
+<p>Light Browser now answers them for you, and the answer is always no. That sounds like a small script: find the button that says Reject, press it. The harder question is what else a browser might press by mistake.</p>
+
+<h2>A program with a finger</h2>
+<p>An ad blocker stops things from loading. If it is wrong, something is missing. A banner rejecter clicks buttons in your name, on every site you visit, including the ones where you are signed in and have a card saved. If it is wrong, you could subscribe to something.</p>
+<p>We turned the problem around. Every click goes through one function whose job is to refuse. It says no if the button:</p>
+<ul>
+<li>reads like Accept, Agree, Pay, Subscribe or Sign in, or has a price on it;</li>
+<li>is a link that would take you to another page;</li>
+<li>submits a form with anything in it besides checkboxes, because a cookie banner has no reason to hold your name or email;</li>
+<li>is invisible, disabled or outside the banner.</li>
+</ul>
+<p>If nothing on the banner passes, the banner stays and you decide. We would rather leave one on the screen than guess.</p>
+
+<h2>The word we left out</h2>
+<p>The list of phrases that count as a refusal covers nine languages: English, Georgian, Russian, German, French, Spanish, Italian, Polish and Turkish. The label has to match in full. “Reject all” counts. “Reject all and subscribe” does not, and that is a real kind of button.</p>
+<p>One word is missing on purpose: a plain “No”. Plenty of banners use it. So do age checks, unsaved-changes warnings and “Delete this file?” boxes, and there is no safe way to tell them apart by the word alone. So we gave up those banners.</p>
+<blockquote>A bare “No” answers too many questions that are not about cookies.</blockquote>
+
+<h2>When there is no Reject button</h2>
+<p>Some banners offer Accept and, in smaller print, Settings. Here the browser does what a patient person would. It opens the settings, switches off every optional purpose and saves the choice.</p>
+<p>It looks for a banner for about ten seconds after the page is ready. After that it stops, because a script that runs forever on every page is exactly what a light browser should not have.</p>
+
+<h2>Keeping pages out of it</h2>
+<p>Websites can see a lot of what happens inside them, so the script is told as little as possible. It does not know which sites you have switched it off for, because the browser decides that before the script starts. It runs in a frame only when the frame belongs to a known consent service, and never in the ad frames around it.</p>
+<p>The browser counts rejected banners so you can see that something happened. A page could fake that message to inflate your counter, so each message has to carry a one-time code. The counter holds a number and the name of the consent service, never the site. Private tabs are not counted at all.</p>
+
+<h2>What it cannot do</h2>
+<p>Saying no to a banner tells the site not to track you. It does not stop a site that ignores you. That is the ad blocker's job, and it runs whether the banner was answered or not.</p>
+<p>Some sites offer only “accept or pay”. There is no refusal to press, so you will still see those. And if a site misbehaves after a rejection, the ad blocker menu turns the feature off for that site alone.</p>
+<p>It is on by default in <a href="~download/">Light Browser for Windows</a>. With luck, you will never notice it.</p>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our RAM test was guessing, so we rebuilt it to let us lose | Light Browser</title>
+  <meta name="description" content="It told us Chrome would use 340 MB without ever opening Chrome. The new version opens five browsers on your PC and measures them.">
+  <meta name="author" content="404 Friends">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://lightbrowser.net/blog/real-ram-test/">
+  <link rel="alternate" hreflang="en" href="https://lightbrowser.net/blog/real-ram-test/">
+  <link rel="alternate" hreflang="ka" href="https://lightbrowser.net/ka/blog/real-ram-test/">
+  <link rel="alternate" hreflang="ru" href="https://lightbrowser.net/ru/blog/real-ram-test/">
+  <link rel="alternate" hreflang="x-default" href="https://lightbrowser.net/blog/real-ram-test/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lightbrowser.net/blog/real-ram-test/">
+  <meta property="og:site_name" content="Light Browser">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ka_GE">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:title" content="Our RAM test was guessing, so we rebuilt it to let us lose | Light Browser">
+  <meta property="og:description" content="It told us Chrome would use 340 MB without ever opening Chrome. The new version opens five browsers on your PC and measures them.">
+  <meta property="og:image" content="https://lightbrowser.net/img/blog/ram-battle.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Our RAM test was guessing, so we rebuilt it to let us lose | Light Browser">
+  <meta name="twitter:description" content="It told us Chrome would use 340 MB without ever opening Chrome. The new version opens five browsers on your PC and measures them.">
+  <meta name="twitter:image" content="https://lightbrowser.net/img/blog/ram-battle.png">
+  <link rel="alternate" type="application/rss+xml" title="Blog | Light Browser" href="/blog/feed.xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=84c9cab5b5">
+  <link rel="stylesheet" href="/site.css?v=84c9cab5b5">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://lightbrowser.net/#org",
+   "name": "404 Friends",
+   "url": "https://404friends.ge",
+   "logo": "https://lightbrowser.net/404friends.png",
+   "email": "contact@404friends.ge",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Tbilisi",
+    "addressCountry": "GE"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://lightbrowser.net/#site",
+   "url": "https://lightbrowser.net/",
+   "name": "Light Browser",
+   "publisher": {
+    "@id": "https://lightbrowser.net/#org"
+   },
+   "inLanguage": [
+    "en",
+    "ka",
+    "ru"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://lightbrowser.net/blog/real-ram-test/",
+   "url": "https://lightbrowser.net/blog/real-ram-test/",
+   "name": "Our RAM test was guessing, so we rebuilt it to let us lose | Light Browser",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://lightbrowser.net/#site"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Light Browser",
+      "item": "https://lightbrowser.net/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://lightbrowser.net/blog/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Our RAM test was guessing, so we rebuilt it to let us lose",
+      "item": "https://lightbrowser.net/blog/real-ram-test/"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Our RAM test was guessing, so we rebuilt it to let us lose",
+   "description": "It told us Chrome would use 340 MB without ever opening Chrome. The new version opens five browsers on your PC and measures them.",
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07",
+   "inLanguage": "en",
+   "mainEntityOfPage": "https://lightbrowser.net/blog/real-ram-test/",
+   "image": "https://lightbrowser.net/img/blog/ram-battle.png",
+   "author": {
+    "@id": "https://lightbrowser.net/#org"
+   },
+   "publisher": {
+    "@id": "https://lightbrowser.net/#org"
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="26" height="26"> Light Browser</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <nav id="site-nav">
+      <div class="nav-links">
+        <a href="/features/">Features</a>
+        <a href="/ai/">AI agents</a>
+        <a href="/performance/">Performance</a>
+        <a href="/compare/">Compare</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+      </div>
+      <div class="nav-tools">
+        <span class="langs"><a class="lang" href="/ka/blog/real-ram-test/" lang="ka" hreflang="ka" title="ქართული">ქარ</a><a class="lang" href="/ru/blog/real-ram-test/" lang="ru" hreflang="ru" title="Русский">RU</a></span>
+        <button id="theme-toggle" class="theme-btn" type="button" title="Switch theme" aria-label="Switch theme">
+          <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+          <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <a class="btn primary nav-dl" href="/download/">Download</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="sub blog">
+    <article class="bl-post">
+      <header class="bl-head"><p class="crumbs"><a href="/blog/">Blog</a></p>
+        <h1>Our RAM test was guessing, so we rebuilt it to let us lose</h1><p class="lead">It told us Chrome would use 340 MB without ever opening Chrome. The new version opens five browsers on your PC and measures them.</p><p class="bl-meta"><span>Engineering</span><time datetime="2026-12-07">7 December 2026</time><span>4 min read</span></p></header>
+      <figure class="bl-cover"><img src="/img/blog/ram-battle.webp" width="1200" height="630" alt="" decoding="async"></figure>
+      <div class="bl-cols"><nav class="bl-toc" aria-label="In this post"><p>In this post</p><ol><li><a href="#s1">What a real test needs</a></li><li><a href="#s2">The test that kept interrupting</a></li><li><a href="#s3">The results</a></li><li><a href="#s4">Where we do not win</a></li><li><a href="#s5">Please check our work</a></li></ol></nav>
+      <div class="bl-body"><p>With one page open, our RAM Battle page announced that Chrome would win. Light Browser was using 448 MB. Chrome, it said, would use about 340.</p>
+<p>The question that came back was short: how do you know?</p>
+<p>We did not. That version had never opened Chrome. It took a benchmark we had run in November, drew a straight line between an empty tab and ten pages, and read a number off the line. Light Browser's side was the real window, with extensions and everything else loaded. We were comparing a photograph with a forecast, and the forecast was not even for the same weather.</p>
+
+<h2 id="s1">What a real test needs</h2>
+<p>The idea is simple. Open the same pages in every browser you have, wait, and look at the memory. Three things make it hard to do fairly.</p>
+<p><strong>The same start.</strong> Your everyday browser carries extensions, history and weeks of cached files. So each browser gets a brand-new empty profile, and so do we: the test runs a second, clean copy of Light Browser instead of measuring the window you are using.</p>
+<p><strong>The whole browser.</strong> A modern browser with ten pages runs dozens of processes. Looking them up by name would be wrong, because your own Chrome has the same name as the test's Chrome. Windows has an answer called a job object. We put each browser in one before it runs its first instruction, and everything it starts lands in the same job. We measure the job, and then close the job. Your own Chrome is never in it.</p>
+<p><strong>The same time.</strong> Every browser gets the same wait to load and settle. Then memory is read three times, two seconds apart, and the middle figure counts. It is the figure Task Manager shows.</p>
+
+<h2 id="s2">The test that kept interrupting</h2>
+<p>The first working version was rude. Edge would start and its window would take over whatever you were doing.</p>
+<p>Moving the windows off the screen did not help, because a window can have your keyboard without being visible. Starting them minimized made it worse: all four took the focus when they opened up again. And when we handed focus back to “the last window you used”, the last window was sometimes the Windows taskbar, which had come forward for a moment while things were opening and closing.</p>
+<p>The fix was to remember your window properly, ignore the taskbar, and give focus back <em>before</em> moving anything. In the last test run, no browser took focus at all.</p>
+
+<h2 id="s3">The results</h2>
+<p>We ran it three times with ten ordinary pages: Wikipedia, GitHub, MDN, BBC, YouTube, Reddit, The New York Times, Stack Overflow, Amazon and CNN.</p>
+<figure class="rb"><ul><li class="me"><span class="rb-n">Light Browser</span><span class="rb-t" aria-hidden="true"><i style="width:50.4%"></i></span><b>1,073 MB</b></li><li><span class="rb-n">Edge</span><span class="rb-t" aria-hidden="true"><i style="width:92.1%"></i></span><b>1,962 MB</b></li><li><span class="rb-n">Brave</span><span class="rb-t" aria-hidden="true"><i style="width:93.8%"></i></span><b>1,999 MB</b></li><li><span class="rb-n">Chrome</span><span class="rb-t" aria-hidden="true"><i style="width:97.8%"></i></span><b>2,085 MB</b></li><li><span class="rb-n">Opera GX</span><span class="rb-t" aria-hidden="true"><i style="width:100.0%"></i></span><b>2,131 MB</b></li></ul><figcaption>Memory in use with the same 10 pages, middle of 3 runs. Each browser on a fresh profile, Windows 11, 7 December 2026. Lower is better.</figcaption></figure>
+<p>Light Browser used 1,073 MB. The closest was Edge with 1,962, so we needed a little over half. Our three runs stayed between 1,014 and 1,095 MB, and no other browser went below 1,759 in any of them.</p>
+<p>Two things explain most of the gap. Light Browser freezes tabs you are not looking at, so nine of the ten pages are asleep. And it blocks ads, which on news sites are often heavier than the news. Brave blocks ads too and still lands with the others here, which suggests that freezing does more of the work.</p>
+
+<h2 id="s4">Where we do not win</h2>
+<p>The gap shrinks with fewer pages. With three pages, one full run gave Light Browser 310 MB, Edge 350 and Chrome 362. That is a lead, but not one you would feel.</p>
+<p>It is also possible to make us lose. While building the test we shortened the wait to two seconds to save time. Over three of those quick runs Brave beat us twice, because our tabs had hardly had time to fall asleep. Nobody uses a browser for two seconds, so that is not how the test ships. But it shows what our number depends on.</p>
+<blockquote>If you only ever have two tabs open, memory is not a reason to switch to us.</blockquote>
+
+<h2 id="s5">Please check our work</h2>
+<p>These are our numbers, from our computer, on our choice of pages. You should trust them about as much as any company's numbers about itself.</p>
+<p>That is why the test is in the browser. Open the pages you really use, go to the menu, <em>More tools, RAM battle</em>, and press start. It takes about a minute per browser. If another one wins on your PC, the page will say so in large letters.</p>
+<p>The <a href="/ram-battle/">RAM Battle page</a> has the details, and the older, more formal benchmark is under <a href="/performance/">Performance</a>.</p>
+<p class="bl-by">Written by the Light Browser team at 404 Friends, Tbilisi. Found a mistake? Write to <a href="mailto:contact@404friends.ge">contact@404friends.ge</a>.</p></div></div>
+    </article>
+    <section class="block"><header class="sec-h"><h2>More posts</h2></header><div class="bl-grid"><article class="bl-card"><a href="/blog/time-machine/"><img src="/img/blog/time-machine.webp" width="1200" height="630" alt="" decoding="async" loading="lazy"><div><p class="bl-meta"><span>Privacy</span><time datetime="2026-12-07">7 December 2026</time><span>3 min read</span></p><h2>How to remember your day without spying on you</h2><p>A feature that takes pictures of your browsing should make you nervous. Here is every decision we made so that it does not have to.</p></div></a></article><article class="bl-card"><a href="/blog/toolbar-icons/"><img src="/img/blog/toolbar.webp" width="1200" height="630" alt="" decoding="async" loading="lazy"><div><p class="bl-meta"><span>Design</span><time datetime="2026-12-07">7 December 2026</time><span>2 min read</span></p><h2>We put 25 icons in the toolbar. It lasted one release.</h2><p>People could not find our features, so we put all of them in front of everyone. Then we had to look at it.</p></div></a></article><article class="bl-card"><a href="/blog/cookie-banners/"><img src="/img/blog/cookies.webp" width="1200" height="630" alt="" decoding="async" loading="lazy"><div><p class="bl-meta"><span>Engineering</span><time datetime="2026-12-06">6 December 2026</time><span>3 min read</span></p><h2>Teaching a browser to say no</h2><p>Light Browser answers cookie banners for you, always with no. The hard part was making sure it never clicks anything else.</p></div></a></article></div></section>
+    <section class="cta-band">
+      <img src="/logo.svg" alt="" width="56" height="56">
+      <div><h2>Try Light Browser</h2><p>Free for Windows 10 / 11 and Linux. 8 MB, updates itself.</p></div>
+      <a class="btn primary big" href="/download/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span>Download</span></a>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="/"><img src="/logo.svg" alt="" width="26" height="26"> Light Browser</a>
+        <p>A light, private browser for Windows and Linux.</p>
+        <a class="madeby" href="https://404friends.ge" target="_blank" rel="noopener">
+          <img src="/404friends.png" alt="" width="30" height="30">
+          <span>Made by <b>404 Friends</b><small>404friends.ge</small></span>
+        </a>
+      </div>
+      <div class="fcol"><h2>Features</h2><ul><li><a href="/features/">Features</a></li><li><a href="/time-machine/">Time Machine</a></li><li><a href="/ram-battle/">RAM Battle</a></li><li><a href="/documents/">Documents</a></li><li><a href="/georgian/">Georgian translation</a></li><li><a href="/ai/">AI agents</a></li></ul></div>
+      <div class="fcol"><h2>Product</h2><ul><li><a href="/performance/">Performance</a></li><li><a href="/compare/">Compare</a></li><li><a href="/trends/">Trends</a></li><li><a href="/architecture/">How it works</a></li><li><a href="/download/">Download</a></li><li><a href="/releases/">Release notes</a></li></ul></div>
+      <div class="fcol"><h2>Trust</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/security/">Security</a></li><li><a href="/legal/privacy/">Privacy policy</a></li><li><a href="/legal/terms/">Terms of use</a></li><li><a href="/legal/accessibility/">Accessibility</a></li><li><a href="/legal/notices/">Open-source notices</a></li></ul></div>
+      <div class="fcol"><h2>Resources</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="/help/">Help & FAQ</a></li><li><a href="/press/">Press kit</a></li><li><a href="https://github.com/ddatunashvili/light_browser/releases" target="_blank" rel="noopener">Releases on GitHub</a></li><li><a href="https://github.com/ddatunashvili/light_browser/issues" target="_blank" rel="noopener">Report a bug</a></li></ul></div>
+      <div class="fcol"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="mailto:contact@404friends.ge">Contact</a></li><li><a href="https://404friends.ge" target="_blank" rel="noopener">404 Friends</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 404 Friends · Tbilisi, Georgia · Free, with no ads of its own</p>
+      <p class="foot-note">This website sets no cookies and runs no analytics or trackers.</p>
+      <p class="foot-langs"><a href="/ka/blog/real-ram-test/" lang="ka" hreflang="ka">ქართული</a> · <a href="/ru/blog/real-ram-test/" lang="ru" hreflang="ru">Русский</a></p>
+    </div>
+  </footer>
+
+  <script src="/app.js?v=84c9cab5b5"></script>
+</body>
+</html>

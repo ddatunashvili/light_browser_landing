@@ -1,0 +1,32 @@
+title: How to remember your day without spying on you
+desc: A feature that takes pictures of your browsing should make you nervous. Here is every decision we made so that it does not have to.
+tag: Privacy
+---
+<p>Time Machine takes pictures of your browser while you use it. Read that sentence again as someone who has never heard of us, and it sounds like spyware.</p>
+<p>We thought so too. We still wanted the feature, because everyone knows the moment it is for: you had the right page open before lunch, you closed forty tabs, and now you cannot even remember what to search for. History gives you a list of addresses. What you remember is how the page looked and what was next to it.</p>
+<p>So the design starts from the ways this could go wrong.</p>
+
+<h2>Start with the thing nobody should record</h2>
+<p>The worst picture a browser can take is one with a password in it. You can ask people to pause recording before they sign in, but nobody will remember.</p>
+<p>Instead, Time Machine checks the page for password, card and one-time-code fields before it takes a picture. If one is visible anywhere on the page, there is no picture.</p>
+<p>That is not enough. A sign-in box can slide in during the fraction of a second between the check and the picture. So the check runs again afterwards, and if a field has appeared in between, the picture is thrown away before it is saved.</p>
+<p>Pages can also hide a sign-in form in a frame that belongs to another site, where our check cannot easily look. Each frame has to answer for itself. If one does not answer within a second and a half, we treat that as a no.</p>
+<blockquote>When the browser is not sure, it does not take the picture.</blockquote>
+
+<h2>Small pictures, few of them</h2>
+<p>A picture is 480 pixels wide. That is enough to recognize a page and too small to read most of the text on it. It is taken only when something changed, such as a new page or another tab, and at most once every 30 seconds. If you read one article for an hour, Time Machine keeps one moment.</p>
+<p>This turned out to be good for the computer as well. Saving happens away from the part of the browser that draws the window, so you do not feel it.</p>
+
+<h2>One copy, one week</h2>
+<p>Everything stays on your disk. Time Machine is not part of sync, so even people who sync their passwords with us do not send us a single picture.</p>
+<p>Each record is encrypted with a key that Windows ties to your account. Copy the files to another computer and they are noise. After seven days a moment is deleted, and the whole collection cannot pass 300 MB.</p>
+<p>Encryption has a limit we want to be plain about. Anyone who can use your unlocked computer can open Time Machine, just as they can open your history. Lock your screen when you walk away.</p>
+
+<h2>Deleting has to mean deleting</h2>
+<p>This was the hardest part to get right. If you remove a page from your history, you expect it to be gone, and you are not thinking about a second feature that also remembers it.</p>
+<p>So removing a page from history removes it from every moment, and clearing history clears Time Machine. Turning the feature off deletes everything it has. And if a picture is still being saved at the instant you press delete, it is dropped instead of quietly turning up later.</p>
+
+<h2>Off until you say so</h2>
+<p>The last decision was the simplest. Time Machine is off when you install Light Browser, and the only way to start it is a button on a page that explains what it does.</p>
+<p>Most people never change a setting, so most people will never see this feature. We think that is the right price for one that takes pictures.</p>
+<p>If you want to try it, press <kbd>Ctrl+Shift+Y</kbd>. The <a href="~time-machine/">Time Machine page</a> shows what it looks like.</p>

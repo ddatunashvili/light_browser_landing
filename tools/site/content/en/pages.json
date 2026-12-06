@@ -1,0 +1,148 @@
+{
+  "ui": {
+    "blog": "From the blog", "faq": "Questions", "min": "min read", "toc": "In this post", "more": "More posts",
+    "by": "Written by the Light Browser team at 404 Friends, Tbilisi. Found a mistake? Write to <a href=\"mailto:contact@404friends.ge\">contact@404friends.ge</a>.",
+    "blog_h": "Blog", "blog_lead": "How Light Browser is built, what we measured and what we got wrong.",
+    "blog_title": "Blog | Light Browser", "blog_desc": "How Light Browser is built, what we measured and what we got wrong. Notes from the team at 404 Friends in Tbilisi.",
+    "new_k": "New this month", "new_h": "Four reasons to update.", "posts_h": "From the blog", "posts_all": "All posts",
+    "new": [
+      ["time-machine/", "Time Machine", "Lost a page? Go back to any moment of the last seven days and reopen the tabs you had."],
+      ["ram-battle/", "RAM Battle", "Open your own pages in every browser you have and see which one uses the least memory."],
+      ["documents/", "Documents", "Open, sign and edit PDF, Word and Excel files without uploading them anywhere."],
+      ["georgian/", "Georgian translation", "Read any page in Georgian, with links and video captions included."]
+    ]
+  },
+  "time-machine/": {
+    "title": "Time Machine: go back to any moment | Light Browser",
+    "desc": "Time Machine in Light Browser lets you scrub back through your day, see a page as it looked and reopen every tab. Encrypted on your PC, off by default.",
+    "kicker": "Time Machine", "h1": "Go back to what you had open.",
+    "lead": "You had the right page an hour ago and closed it. Time Machine shows your day as a timeline. Drag back, see the page as it looked, and reopen one tab or all of them.",
+    "where": "Ctrl+Shift+Y, or the clock icon in the toolbar",
+    "alt": "Time Machine in Light Browser: a picture of a Wikipedia page from 3:17 AM, the ten tabs open at that moment and a colored timeline below.",
+    "cap": "Ten tabs from one moment, ready to reopen. Light Browser 1.26.",
+    "steps_h": "How it works",
+    "steps": [
+      ["Turn it on", "It is off until you press the button. From then on it notes a moment when you open, switch or close a tab."],
+      ["Drag the timeline", "Each color is a site. Move with the mouse or the arrow keys, or press Space to replay the day."],
+      ["Bring it back", "Click one page, or restore all the tabs. They come back asleep, so twenty tabs do not load at once."]
+    ],
+    "cards_h": "What it keeps, and what it never sees",
+    "cards": [
+      ["On your PC only", "Nothing is synced or sent. Every record is encrypted for your Windows account, so a copied file cannot be read on another computer."],
+      ["Seven days, then gone", "Moments older than a week are deleted, and the total never passes 300 MB."],
+      ["Never private tabs", "Private tabs, AI agent tabs and your documents are left out. So is any page that shows a password, card or one-time-code field."],
+      ["Forgetting works", "Delete a moment, an hour or everything. Remove a page from your history and it disappears from every moment too. Turning it off deletes it all."]
+    ],
+    "limits_h": "Good to know",
+    "limits": [
+      "It takes a small picture, at most one every 30 seconds. It is not a recording and cannot show every second.",
+      "Reopened pages load fresh from the web. What you typed into a form is not brought back.",
+      "Anyone who can use your Windows account can open it. Lock your PC when you leave."
+    ],
+    "faq": [
+      ["Does it slow the browser down?", "A picture is taken only after something changes, and the saving happens in the background. While it is off it does nothing."],
+      ["How is this different from history?", "History is a list of addresses. Time Machine shows what was open together, in what order, and what the page looked like."],
+      ["Can I pause it?", "Yes. Pause keeps what you have and stops recording until you resume."]
+    ]
+  },
+  "ram-battle/": {
+    "title": "RAM Battle: test Chrome, Edge, Brave, Opera | Light Browser",
+    "desc": "RAM Battle opens your own pages in Light Browser, Chrome, Edge, Brave and Opera, measures the real memory of each on your PC and shows the winner.",
+    "kicker": "RAM Battle", "h1": "Test the browsers on your own PC.",
+    "lead": "Every browser says it is light. RAM Battle opens the pages you have open now in each browser on your computer, measures the memory and shows the result, even when we lose.",
+    "where": "The menu, More tools, RAM battle",
+    "steps_h": "How the test runs",
+    "steps": [
+      ["Press start", "It takes the pages in your normal tabs, up to twelve. Private tabs are never used."],
+      ["Wait a few minutes", "Each browser gets the same pages and the same time, one after another. Their windows stay off the screen and muted."],
+      ["Read the result", "You see the memory of each, lowest first. One click makes a picture to share."]
+    ],
+    "cards_h": "Why you can trust the number",
+    "cards": [
+      ["Fresh copies of everyone", "Light Browser is tested as a new copy too, not the window you have open. Every browser starts with an empty profile and its default settings."],
+      ["The whole browser is counted", "A browser is dozens of processes. The test adds up every one it started, using the same memory figure as Task Manager."],
+      ["Read three times", "After the pages settle, memory is read three times and the middle figure counts. Under 5% apart, we call it a tie."],
+      ["Your data stays yours", "Your own browser windows, sign-ins and history are not touched. The test profiles are deleted afterwards."]
+    ],
+    "limits_h": "Good to know",
+    "limits": [
+      "Light Browser and Brave block ads by default. Chrome and Edge do not. That explains part of the difference.",
+      "Pages open signed out, so a page behind a login shows its sign-in screen in every browser.",
+      "The sites see one visit per browser. The test is off while Hide my IP is on, because other browsers would use your real address.",
+      "With one or two pages the results are close, and another browser can win."
+    ],
+    "faq": [
+      ["Which browsers does it test?", "Chrome, Edge, Brave, Opera and Opera GX, whichever of them are installed. It does not install anything."],
+      ["Why is the number different from my Task Manager?", "Your open window has your extensions and all your tabs. The test uses clean copies so the comparison is fair."],
+      ["How long does it take?", "About one minute per browser."]
+    ]
+  },
+  "documents/": {
+    "title": "Open, sign and edit PDF, Word, Excel | Light Browser",
+    "desc": "Light Browser opens PDF, Word, Excel, PowerPoint and CSV files in a tab. Sign PDFs and edit Word and Excel without uploading anything. Free.",
+    "kicker": "Documents", "h1": "Sign the PDF without uploading it.",
+    "lead": "Most free PDF sites ask you to upload your contract first. Light Browser opens PDF, Word, Excel, PowerPoint and CSV files in a tab, and the file never leaves your PC.",
+    "where": "Ctrl+O, or drop a file on the window",
+    "alt": "A sample loan agreement open as a PDF in Light Browser, with Sign, Add date and Add text buttons above the page.",
+    "cap": "A PDF with the Sign, Add date and Add text buttons. Light Browser 1.26.",
+    "steps_h": "Sign a PDF in three steps",
+    "steps": [
+      ["Open the file", "Press Ctrl+O, drop the file on the window, or choose Open with in Windows."],
+      ["Add your signature", "Draw it, type it or upload a picture. Click the page to place it, then move or resize it. Add the date or a line of text."],
+      ["Save a copy", "Save as writes a new, signed PDF. Your signature is remembered on this PC for next time."]
+    ],
+    "cards_h": "What you can open",
+    "cards": [
+      ["PDF", "Read, zoom, sign, add dates and text."],
+      ["Word", "Read .docx files as they look. In Edit mode, change the text, headings and lists."],
+      ["Excel and CSV", "Change cells and formulas, add or remove rows, columns and sheets."],
+      ["PowerPoint", "View the slides of a .pptx without PowerPoint installed."]
+    ],
+    "limits_h": "Good to know",
+    "limits": [
+      "A drawn or typed signature is a picture on the page. It is not a certified electronic signature, which some contracts need.",
+      "Editing a complex Word document simplifies its layout. Saving a spreadsheet keeps formulas but not cell formatting.",
+      "Formulas are recalculated when you open the file in Excel.",
+      "Files up to 150 MB."
+    ],
+    "faq": [
+      ["Do I need Microsoft Office?", "No. Everything is built into the browser."],
+      ["Will it overwrite my file?", "Every save opens a Save as window, so the original stays as it was unless you choose to replace it."],
+      ["Does anything go to a server?", "No. The viewer is a local part of the browser and works without internet."]
+    ]
+  },
+  "georgian/": {
+    "title": "Translate web pages to Georgian | Light Browser",
+    "desc": "Light Browser translates web pages and video captions to Georgian in one click. Whole sentences, links kept, free with a daily limit.",
+    "kicker": "Georgian translation", "h1": "Read the web in Georgian.",
+    "lead": "One click turns the page into Georgian where it stands. The layout, pictures and links stay in place, and video captions are translated as they appear.",
+    "where": "The ქ icon in the toolbar, or right-click the page",
+    "alt": "The English Wikipedia article about khachapuri in Light Browser, with its opening paragraphs and menu translated to Georgian.",
+    "cap": "The English Wikipedia article about khachapuri, part-way through translation.",
+    "steps_h": "How it works",
+    "steps": [
+      ["Click ქ", "The first time, the browser tells you where the text goes and asks for your permission."],
+      ["Keep reading", "Text is translated from the top of the page down, including parts that load later."],
+      ["Click again", "The second click shows the original. You can also have a site always translated."]
+    ],
+    "cards_h": "Made for Georgian readers",
+    "cards": [
+      ["Whole sentences", "Georgian word order differs from English, so sentences are translated whole instead of word by word."],
+      ["Links still work", "A link stays on the right words, even when they move to another place in the sentence."],
+      ["Video captions", "Captions on YouTube and other common players are translated before page text, so they keep up."],
+      ["Built in Tbilisi", "We are a Georgian team, and Georgian is one of the three languages of this site."]
+    ],
+    "limits_h": "Good to know",
+    "limits": [
+      "Text is sent to MyMemory, a free translation service, which may keep it. Do not translate pages with personal information.",
+      "The free limit is about 5,000 characters a day. A long article can use it up before the end.",
+      "It is machine translation. Expect mistakes, and check the original when it matters.",
+      "Private tabs and AI agent tabs are never translated."
+    ],
+    "faq": [
+      ["Is it free?", "Yes. There is no account and no key to set up."],
+      ["Does the browser send pages by itself?", "No. Only a page you translate, or a site you told it to always translate."],
+      ["Which languages can it read?", "English pages work best. Into Georgian is the only direction for now."]
+    ]
+  }
+}

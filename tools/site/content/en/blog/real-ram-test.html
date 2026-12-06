@@ -1,0 +1,34 @@
+title: Our RAM test was guessing, so we rebuilt it to let us lose
+desc: It told us Chrome would use 340 MB without ever opening Chrome. The new version opens five browsers on your PC and measures them.
+tag: Engineering
+---
+<p>With one page open, our RAM Battle page announced that Chrome would win. Light Browser was using 448 MB. Chrome, it said, would use about 340.</p>
+<p>The question that came back was short: how do you know?</p>
+<p>We did not. That version had never opened Chrome. It took a benchmark we had run in November, drew a straight line between an empty tab and ten pages, and read a number off the line. Light Browser's side was the real window, with extensions and everything else loaded. We were comparing a photograph with a forecast, and the forecast was not even for the same weather.</p>
+
+<h2>What a real test needs</h2>
+<p>The idea is simple. Open the same pages in every browser you have, wait, and look at the memory. Three things make it hard to do fairly.</p>
+<p><strong>The same start.</strong> Your everyday browser carries extensions, history and weeks of cached files. So each browser gets a brand-new empty profile, and so do we: the test runs a second, clean copy of Light Browser instead of measuring the window you are using.</p>
+<p><strong>The whole browser.</strong> A modern browser with ten pages runs dozens of processes. Looking them up by name would be wrong, because your own Chrome has the same name as the test's Chrome. Windows has an answer called a job object. We put each browser in one before it runs its first instruction, and everything it starts lands in the same job. We measure the job, and then close the job. Your own Chrome is never in it.</p>
+<p><strong>The same time.</strong> Every browser gets the same wait to load and settle. Then memory is read three times, two seconds apart, and the middle figure counts. It is the figure Task Manager shows.</p>
+
+<h2>The test that kept interrupting</h2>
+<p>The first working version was rude. Edge would start and its window would take over whatever you were doing.</p>
+<p>Moving the windows off the screen did not help, because a window can have your keyboard without being visible. Starting them minimized made it worse: all four took the focus when they opened up again. And when we handed focus back to “the last window you used”, the last window was sometimes the Windows taskbar, which had come forward for a moment while things were opening and closing.</p>
+<p>The fix was to remember your window properly, ignore the taskbar, and give focus back <em>before</em> moving anything. In the last test run, no browser took focus at all.</p>
+
+<h2>The results</h2>
+<p>We ran it three times with ten ordinary pages: Wikipedia, GitHub, MDN, BBC, YouTube, Reddit, The New York Times, Stack Overflow, Amazon and CNN.</p>
+{{battle}}
+<p>Light Browser used 1,073 MB. The closest was Edge with 1,962, so we needed a little over half. Our three runs stayed between 1,014 and 1,095 MB, and no other browser went below 1,759 in any of them.</p>
+<p>Two things explain most of the gap. Light Browser freezes tabs you are not looking at, so nine of the ten pages are asleep. And it blocks ads, which on news sites are often heavier than the news. Brave blocks ads too and still lands with the others here, which suggests that freezing does more of the work.</p>
+
+<h2>Where we do not win</h2>
+<p>The gap shrinks with fewer pages. With three pages, one full run gave Light Browser 310 MB, Edge 350 and Chrome 362. That is a lead, but not one you would feel.</p>
+<p>It is also possible to make us lose. While building the test we shortened the wait to two seconds to save time. Over three of those quick runs Brave beat us twice, because our tabs had hardly had time to fall asleep. Nobody uses a browser for two seconds, so that is not how the test ships. But it shows what our number depends on.</p>
+<blockquote>If you only ever have two tabs open, memory is not a reason to switch to us.</blockquote>
+
+<h2>Please check our work</h2>
+<p>These are our numbers, from our computer, on our choice of pages. You should trust them about as much as any company's numbers about itself.</p>
+<p>That is why the test is in the browser. Open the pages you really use, go to the menu, <em>More tools, RAM battle</em>, and press start. It takes about a minute per browser. If another one wins on your PC, the page will say so in large letters.</p>
+<p>The <a href="~ram-battle/">RAM Battle page</a> has the details, and the older, more formal benchmark is under <a href="~performance/">Performance</a>.</p>

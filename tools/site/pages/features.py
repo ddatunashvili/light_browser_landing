@@ -1,7 +1,7 @@
 # /features/: the complete feature tour (EN + KA + RU).
 # Facts come from the browser repo (README.md, src/*), checked against 1.19.0 (insights.cpp, account_ui.cpp, syncclient.*). Timings checked in code:
 # freeze 3 s after leaving a tab (kSuspendAfterMs), unload 10 min, deep sleep 3 min minimized.
-from core import ICON, href, page_head, cta_band
+from core import ICON, href, label, page_head, cta_band
 
 SLUG = "features/"
 
@@ -16,7 +16,7 @@ C = {
 "en": dict(
   title="Features: ad blocker, tab sleeping, sync | Light Browser",
   desc="Every feature of Light Browser for Windows and Linux: tab sleeping, built-in ad blocker, seven privacy levels, password manager, encrypted sync, AI agents.",
-  kicker="Features", h1="Everything in the 5 MB.",
+  kicker="Features", h1="Everything in the 8 MB.",
   lead="A full tour of what Light Browser does today on Windows and Linux. Everything on this page is built in, with no add-ons to install.",
   toc_label="On this page",
   toc=[("speed", "Speed & memory"), ("blocking", "Ad blocking"), ("privacy", "Privacy"), ("everyday", "Everyday browsing"),
@@ -124,7 +124,7 @@ C = {
 "ka": dict(
   title="შესაძლებლობები: რეკლამის ბლოკერი, სინქრონიზაცია | Light Browser",
   desc="Light Browser-ის შესაძლებლობები: ტაბების დაძინება, რეკლამის ბლოკერი, დაცვის შვიდი დონე, პაროლების მენეჯერი, დაშიფრული სინქრონიზაცია და AI აგენტები.",
-  kicker="შესაძლებლობები", h1="ყველაფერი, რაც 5 მეგაბაიტში ჩაეტია.",
+  kicker="შესაძლებლობები", h1="ყველაფერი, რაც 8 მეგაბაიტში ჩაეტია.",
   lead="რა შეუძლია Light Browser-ს დღეს Windows-სა და Linux-ზე. ამ გვერდზე ჩამოთვლილი ყველაფერი ჩაშენებულია და დამატებით არაფრის დაყენებას არ საჭიროებს.",
   toc_label="ამ გვერდზე",
   toc=[("speed", "სიჩქარე და მეხსიერება"), ("blocking", "რეკლამის ბლოკერი"), ("privacy", "კონფიდენციალურობა"), ("everyday", "ყოველდღიური გამოყენება"),
@@ -232,7 +232,7 @@ C = {
 "ru": dict(
   title="Возможности браузера: блокировщик рекламы | Light Browser",
   desc="Все возможности Light Browser для Windows и Linux: усыпление вкладок, блокировщик рекламы, 7 уровней приватности, пароли, синхронизация, ИИ-агенты.",
-  kicker="Возможности", h1="Всё, что уместилось в 5 МБ.",
+  kicker="Возможности", h1="Всё, что уместилось в 8 МБ.",
   lead="Что Light Browser умеет сегодня в Windows и Linux. Всё на этой странице встроено, ставить дополнения не нужно.",
   toc_label="На этой странице",
   toc=[("speed", "Скорость и память"), ("blocking", "Блокировка рекламы"), ("privacy", "Приватность"), ("everyday", "Каждый день"),
@@ -363,6 +363,7 @@ def page(lang):
     yes = "".join(f'<li>{ICON["check"]}<span>{x}</span></li>' for x in s["lin_yes"])
     no = "".join(f'<li>{NO}<span>{x}</span></li>' for x in s["lin_no"])
     arrow = ICON["arrow"]
+    own = "".join(f'<a class="more-link" href="{href(x, lang)}">{label(x, lang)} {arrow}</a>' for x in ("time-machine/", "ram-battle/", "documents/", "georgian/"))
 
     main = f'''{page_head(s["kicker"], s["h1"], s["lead"], extra)}
     <figure class="shotfig feat-shot">
@@ -407,6 +408,7 @@ def page(lang):
     <section id="everyday" class="block feat-sec">
 {sec_h(s["day_k"], s["day_h"])}
 {cards(s["day"])}
+      <p class="feat-more feat-own">{own}</p>
     </section>
 
     <section id="sync" class="block feat-sec">

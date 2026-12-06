@@ -41,3 +41,4 @@
   .lin-col { padding: 20px; }
   .feat-sec .card { padding: 22px 20px; }
 }
+.feat-own { display: flex; flex-wrap: wrap; gap: 8px 26px; }

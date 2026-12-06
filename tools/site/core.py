@@ -18,6 +18,11 @@ LANGS = ("en", "ka", "ru")   # English is the main language (x-default)
 PAGES = {
     "":               ("Home", "მთავარი", "Главная"),
     "features/":      ("Features", "შესაძლებლობები", "Возможности"),
+    "time-machine/":  ("Time Machine", "დროის მანქანა", "Машина времени"),
+    "ram-battle/":    ("RAM Battle", "RAM-ის ბრძოლა", "Битва за память"),
+    "documents/":     ("Documents", "დოკუმენტები", "Документы"),
+    "georgian/":      ("Georgian translation", "ქართულად თარგმნა", "Перевод на грузинский"),
+    "blog/":          ("Blog", "ბლოგი", "Блог"),
     "ai/":            ("AI agents", "AI აგენტები", "ИИ-агенты"),
     "performance/":   ("Performance", "წარმადობა", "Производительность"),
     "architecture/":  ("How it works", "როგორ მუშაობს", "Как это устроено"),
@@ -38,19 +43,22 @@ PAGES = {
 # Short Georgian labels for the top bar (full labels stay in the footer and titles).
 NAV_SHORT = {"ka": {"features/": "ფუნქციები", "ai/": "AI აგენტები", "performance/": "სიჩქარე", "architecture/": "როგორ მუშაობს", "privacy/": "დაცვა", "help/": "დახმარება", "compare/": "შედარება", "trends/": "ტრენდები"},
              "ru": {"performance/": "Скорость", "architecture/": "Устройство", "privacy/": "Приватность"}}
-NAV = ["features/", "ai/", "performance/", "compare/", "trends/", "privacy/"]
+NAV = ["features/", "ai/", "performance/", "compare/", "privacy/", "blog/"]
 FOOT = {
-    "en": [("Product", ["features/", "ai/", "performance/", "compare/", "trends/", "architecture/", "download/", "releases/"]),
+    "en": [("Features", ["features/", "time-machine/", "ram-battle/", "documents/", "georgian/", "ai/"]),
+           ("Product", ["performance/", "compare/", "trends/", "architecture/", "download/", "releases/"]),
            ("Trust", ["privacy/", "security/", "legal/privacy/", "legal/terms/", "legal/accessibility/", "legal/notices/"]),
-           ("Resources", ["help/", "press/", ("Releases on GitHub", REPO_URL + "/releases"), ("Report a bug", ISSUES)]),
+           ("Resources", ["blog/", "help/", "press/", ("Releases on GitHub", REPO_URL + "/releases"), ("Report a bug", ISSUES)]),
            ("Company", ["about/", ("Contact", "mailto:" + MAIL), ("404 Friends", "https://404friends.ge")])],
-    "ka": [("პროდუქტი", ["features/", "ai/", "performance/", "compare/", "trends/", "architecture/", "download/", "releases/"]),
+    "ka": [("შესაძლებლობები", ["features/", "time-machine/", "ram-battle/", "documents/", "georgian/", "ai/"]),
+           ("პროდუქტი", ["performance/", "compare/", "trends/", "architecture/", "download/", "releases/"]),
            ("ნდობა", ["privacy/", "security/", "legal/privacy/", "legal/terms/", "legal/accessibility/", "legal/notices/"]),
-           ("რესურსები", ["help/", "press/", ("ვერსიები GitHub-ზე", REPO_URL + "/releases"), ("ხარვეზის შეტყობინება", ISSUES)]),
+           ("რესურსები", ["blog/", "help/", "press/", ("ვერსიები GitHub-ზე", REPO_URL + "/releases"), ("ხარვეზის შეტყობინება", ISSUES)]),
            ("კომპანია", ["about/", ("კონტაქტი", "mailto:" + MAIL), ("404 Friends", "https://404friends.ge")])],
-    "ru": [("Продукт", ["features/", "ai/", "performance/", "compare/", "trends/", "architecture/", "download/", "releases/"]),
+    "ru": [("Возможности", ["features/", "time-machine/", "ram-battle/", "documents/", "georgian/", "ai/"]),
+           ("Продукт", ["performance/", "compare/", "trends/", "architecture/", "download/", "releases/"]),
            ("Доверие", ["privacy/", "security/", "legal/privacy/", "legal/terms/", "legal/accessibility/", "legal/notices/"]),
-           ("Ресурсы", ["help/", "press/", ("Версии на GitHub", REPO_URL + "/releases"), ("Сообщить об ошибке", ISSUES)]),
+           ("Ресурсы", ["blog/", "help/", "press/", ("Версии на GitHub", REPO_URL + "/releases"), ("Сообщить об ошибке", ISSUES)]),
            ("Компания", ["about/", ("Связаться", "mailto:" + MAIL), ("404 Friends", "https://404friends.ge")])],
 }
 T = {
@@ -107,7 +115,9 @@ def head(lang, slug, title, desc, extra_ld=None, og_image="/og-image.png", noind
         parts = slug.strip("/").split("/")
         if len(parts) > 1 and parts[0] + "/" not in PAGES:   # e.g. legal/privacy/
             pass
-        crumbs.append({"@type": "ListItem", "position": 2, "name": label(slug, lang), "item": url})
+        if slug.startswith("blog/") and slug != "blog/":
+            crumbs.append({"@type": "ListItem", "position": 2, "name": label("blog/", lang), "item": SITE + href("blog/", lang)})
+        crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": label(slug, lang), "item": url})
         graph.append({"@type": "WebPage", "@id": url, "url": url, "name": title, "inLanguage": lang,
                       "isPartOf": {"@id": SITE + "/#site"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": crumbs}})
     if extra_ld: graph.extend(extra_ld)
@@ -129,7 +139,7 @@ def head(lang, slug, title, desc, extra_ld=None, og_image="/og-image.png", noind
   <link rel="canonical" href="{url}">
 {alts}
   <link rel="alternate" hreflang="x-default" href="{en}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{"article" if slug.startswith("blog/") and slug != "blog/" else "website"}">
   <meta property="og:url" content="{url}">
   <meta property="og:site_name" content="Light Browser">
   <meta property="og:locale" content="{loc}">
@@ -143,6 +153,7 @@ def head(lang, slug, title, desc, extra_ld=None, og_image="/og-image.png", noind
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(desc)}">
   <meta name="twitter:image" content="{img}">
+  <link rel="alternate" type="application/rss+xml" title="{label("blog/", lang)} | Light Browser" href="{href("blog/", lang)}feed.xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo.png">
@@ -158,7 +169,7 @@ def head(lang, slug, title, desc, extra_ld=None, og_image="/og-image.png", noind
 def header(lang, slug):
     t = T[lang]
     links = "\n".join(
-        f'        <a href="{href(s, lang)}"{" aria-current=\"page\"" if s == slug else ""}>{NAV_SHORT.get(lang, {}).get(s, label(s, lang))}</a>' for s in NAV)
+        f'        <a href="{href(s, lang)}"{" aria-current=\"page\"" if s == slug or (s == "blog/" and slug.startswith("blog/")) else ""}>{NAV_SHORT.get(lang, {}).get(s, label(s, lang))}</a>' for s in NAV)
     lang_a = '<span class="langs">' + "".join(
         f'<a class="lang" href="{href(slug, o)}" lang="{o}" hreflang="{o}" title="{T[o]["lang_name"]}">{SHORT[o]}</a>' for o in LANGS if o != lang) + "</span>"
     return f'''<body>
@@ -232,9 +243,9 @@ def page_head(kicker, h1, lead, extra=""):
 
 def cta_band(lang, title=None, text=None):
     t = title or {"en": "Try Light Browser", "ka": "სცადეთ Light Browser", "ru": "Попробуйте Light Browser"}[lang]
-    p = text or {"en": "Free for Windows 10 / 11 and Linux. 5 MB, updates itself.",
-                 "ka": "უფასოა Windows 10 / 11-ისა და Linux-ისთვის. 5 მეგაბაიტი, თავად ახლდება.",
-                 "ru": "Бесплатно для Windows 10 / 11 и Linux. 5 МБ, обновляется сам."}[lang]
+    p = text or {"en": "Free for Windows 10 / 11 and Linux. 8 MB, updates itself.",
+                 "ka": "უფასოა Windows 10 / 11-ისა და Linux-ისთვის. 8 მეგაბაიტი, თავად ახლდება.",
+                 "ru": "Бесплатно для Windows 10 / 11 и Linux. 8 МБ, обновляется сам."}[lang]
     b = T[lang]["dl"]
     return f'''    <section class="cta-band">
       <img src="/logo.svg" alt="" width="56" height="56">

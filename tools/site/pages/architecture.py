@@ -159,9 +159,9 @@ def big_picture(L):
     b.append(txt(36, 628, L("Shared with Windows: installed once, updated by Microsoft, the same engine files as Edge and used by Teams,",
                             "საერთოა Windows-თან: დგება ერთხელ, ანახლებს Microsoft, იგივე ფაილებია, რაც Edge-ში, და მას Teams-იც",
                             "Общий с Windows: ставится один раз, обновляется Microsoft, это те же файлы движка, что у Edge."), "dg-s"))
-    b.append(txt(36, 646, L("Outlook and other apps. Light Browser does not ship it, so its installer is ≈5 MB instead of ≈100+ MB.",
-                            "და Outlook-იც იყენებს. Light Browser მას არ შეიცავს, ამიტომ ინსტალერი ≈5 MB-ია და არა 100+ MB.",
-                            "Им пользуются Teams и Outlook. Light Browser его не включает, поэтому установщик ≈5 МБ, а не 100+ МБ."), "dg-s"))
+    b.append(txt(36, 646, L("Outlook and other apps. Light Browser does not ship it, so its installer is ≈8 MB instead of ≈100+ MB.",
+                            "და Outlook-იც იყენებს. Light Browser მას არ შეიცავს, ამიტომ ინსტალერი ≈8 MB-ია და არა 100+ MB.",
+                            "Им пользуются Teams и Outlook. Light Browser его не включает, поэтому установщик ≈8 МБ, а не 100+ МБ."), "dg-s"))
 
     # internet
     ext = [(116, L("Sync server", "სინქრ. სერვერი", "Сервер синхронизации"), L("stores ciphertext only", "ინახავს მხოლოდ შიფრს", "хранит только шифр")),
@@ -216,7 +216,7 @@ def big_picture(L):
         n.append(box(24, 808 + i * 32, 312, 27, rpre + r, cls="dg-in", center=True, tcls="dg-c"))
     n.append(txt(16, 966, L("Shared with Windows: installed once,", "საერთოა Windows-თან: დგება ერთხელ,", "Общий с Windows: ставится один раз,"), "dg-s"))
     n.append(txt(16, 983, L("updated by Microsoft, same files as Edge.", "ანახლებს Microsoft, ფაილები Edge-ისაა.", "обновляется Microsoft, файлы как у Edge."), "dg-s"))
-    n.append(txt(16, 1000, L("Not in our installer, so it is ≈5 MB.", "ინსტალერში არ არის, ამიტომ ≈5 MB-ია.", "В установщике его нет, поэтому ≈5 МБ."), "dg-s"))
+    n.append(txt(16, 1000, L("Not in our installer, so it is ≈8 MB.", "ინსტალერში არ არის, ამიტომ ≈8 MB-ია.", "В установщике его нет, поэтому ≈8 МБ."), "dg-s"))
     n.append(txt(8, 1050, L("Internet", "ინტერნეტი", "Интернет"), "dg-l"))
     rows = [(L("Sync client", "სინქრონიზაცია", "Синхронизация"), L("Sync server (ciphertext)", "სერვერი (შიფრი)", "Сервер (только шифр)"), False),
             (L("Updater", "განახლებები", "Обновления"), "GitHub + .sha256", False),
@@ -235,11 +235,11 @@ def big_picture(L):
                   ("ext", L("on the Internet", "ინტერნეტში", "в интернете")),
                   ("line", L("calls and data", "გამოძახება და მონაცემები", "вызовы и данные")),
                   ("dash", L("only with Hide my IP on", "მხოლოდ IP-ის დამალვისას", "только при включённом «Скрыть IP»"))])
-    cap = L("One process is ours, the rest is the engine Windows already has. The 5 MB download is the shell and its services; "
+    cap = L("One process is ours, the rest is the engine Windows already has. The 8 MB download is the shell and its services; "
             "Chromium itself is the WebView2 Runtime.",
-            "ერთი პროცესი ჩვენია, დანარჩენი Windows-ში უკვე არსებული ძრავია. 5 მეგაბაიტი გარსი და მისი სერვისებია, თავად "
+            "ერთი პროცესი ჩვენია, დანარჩენი Windows-ში უკვე არსებული ძრავია. 8 მეგაბაიტი გარსი და მისი სერვისებია, თავად "
             "Chromium კი WebView2 Runtime-ია.",
-            "Наш только один процесс, остальное делает движок, который уже есть в Windows. Загрузка в 5 МБ состоит из оболочки и её "
+            "Наш только один процесс, остальное делает движок, который уже есть в Windows. Загрузка в 8 МБ состоит из оболочки и её "
             "служб, а сам Chromium приходит в составе WebView2 Runtime.")
     return figure(wide, narrow, cap, leg)
 
@@ -749,7 +749,7 @@ def page(lang):
            "Все вкладки делят одну среду WebView2: один процесс браузера и один сетевой стек. Уровни приватности и персоны устроены внутри неё "
            "как отдельные профили WebView2, у каждого свои cookie, хранилище и кэш; приватные вкладки используют профили InPrivate, "
            "которые исчезают вместе с последней такой вкладкой.")),
-        ("Edge Update", L("Why the download is 5 MB", "რატომ არის 5 მეგაბაიტი", "Почему загрузка весит 5 МБ"),
+        ("Edge Update", L("Why the download is 8 MB", "რატომ არის 8 მეგაბაიტი", "Почему загрузка весит 8 МБ"),
          L("The WebView2 Runtime comes with Windows 11 and is kept current by Microsoft, independently of us. On our test PC its folder is "
            "the same set of files as Edge's (hard links): the engine is on disk once, whichever of the two you use.",
            "WebView2 Runtime Windows 11-ს მოყვება და მას Microsoft ანახლებს, ჩვენგან დამოუკიდებლად. ჩვენს სატესტო კომპიუტერზე მისი "
@@ -960,7 +960,7 @@ def page(lang):
     title = L("How Light Browser works | WebView2 browser architecture",
               "როგორ მუშაობს Light Browser | ბრაუზერის არქიტექტურა",
               "Как устроен Light Browser | архитектура лёгкого браузера")
-    desc = L("Light Browser is a 5 MB C++ browser for Windows and Linux on WebView2 (Chromium) or WebKitGTK. Diagrams: ad blocker, tab sleep, AI agents, sync.",
-             "Light Browser 5 MB-იანი C++ ბრაუზერია Windows-ისა და Linux-ისთვის, WebView2 (Chromium) ან WebKitGTK ძრავზე: რეკლამის ბლოკერი, AI აგენტები, სინქრონიზაცია.",
+    desc = L("Light Browser is an 8 MB C++ browser for Windows and Linux on WebView2 (Chromium) or WebKitGTK. Diagrams: ad blocker, tab sleep, AI agents, sync.",
+             "Light Browser 8 MB-იანი C++ ბრაუზერია Windows-ისა და Linux-ისთვის, WebView2 (Chromium) ან WebKitGTK ძრავზე: რეკლამის ბლოკერი, AI აგენტები, სინქრონიზაცია.",
              "Лёгкий браузер для Windows и Linux на WebView2 (Chromium) и WebKitGTK: схемы процессов, блокировщика рекламы, сна вкладок, ИИ-агентов и синхронизации.")
     return dict(title=title, desc=desc, main=main, cls="sub")

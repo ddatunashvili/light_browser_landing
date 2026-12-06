@@ -112,7 +112,7 @@ table.data tr.total td { font-weight: 600; background: var(--bg3); }
 
 /* footer columns */
 .site-foot { max-width: var(--max); margin: 140px auto 0; padding: 56px var(--gut) 40px; border-top: 1px solid var(--bd); color: var(--faint); font-size: .9rem; }
-.foot-top { display: grid; grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); gap: 32px; }
+.foot-top { display: grid; grid-template-columns: 1.4fr repeat(5, minmax(0, 1fr)); gap: 32px 28px; }
 .foot-brand p { margin: 14px 0 20px; color: var(--muted); max-width: 30ch; }
 .fcol h2 { font-size: .8rem; font-weight: 600; color: var(--fg); margin: 6px 0 14px; letter-spacing: 0; }
 .fcol ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
