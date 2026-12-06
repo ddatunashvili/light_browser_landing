@@ -83,7 +83,7 @@ C = {
   sync_note="Firefox passwords are skipped, and so are Chrome or Edge logins protected by App-Bound Encryption. The importer does not try to get around that encryption.",
 
   ai_k="AI agents", ai_h="Agents get their own tabs.",
-  ai_p="Give Claude or another agent its own session, with its own port, key and background tabs. Several agents can work at once while you keep browsing, and none of them takes over the tab you are on. Claude Code and Claude Desktop connect through the built-in MCP server.",
+  ai_p="Give Claude or another agent its own session, with its own port, key and background tabs. Several agents can work at once while you keep browsing, and none of them takes over the tab you are on. Claude Code and Claude Desktop connect through the built-in MCP server. Open an agent's tab to watch it work: the page stays still while the agent clicks, types and takes screenshots.",
   ai_alt="Two AI agent tabs, marked purple and blue, next to the user's own tab in Light Browser.",
   ai_more="AI agents in detail", ai_win="Windows",
 
@@ -183,7 +183,7 @@ C = {
   sync_note="Firefox-ის პაროლები და Chrome-ისა თუ Edge-ის ანგარიშები, რომლებიც App-Bound Encryption-ით არის დაცული, გამოტოვებულია. იმპორტი ამ დაშიფვრის გვერდის ავლას არ ცდილობს.",
 
   ai_k="AI აგენტები", ai_h="აგენტებს საკუთარი ტაბები აქვთ.",
-  ai_p="მიეცით Claude-ს ან სხვა აგენტს საკუთარი სესია, ცალკე პორტით, გასაღებით და ფონური ტაბებით. რამდენიმე აგენტს ერთდროულად შეუძლია მუშაობა, თქვენ კი ჩვეულებრივ აგრძელებთ საქმეს და იმ ტაბს, რომელშიც ხართ, არცერთი არ დაიკავებს. Claude Code და Claude Desktop ჩაშენებული MCP სერვერით უკავშირდება.",
+  ai_p="მიეცით Claude-ს ან სხვა აგენტს საკუთარი სესია, ცალკე პორტით, გასაღებით და ფონური ტაბებით. რამდენიმე აგენტს ერთდროულად შეუძლია მუშაობა, თქვენ კი ჩვეულებრივ აგრძელებთ საქმეს და იმ ტაბს, რომელშიც ხართ, არცერთი არ დაიკავებს. Claude Code და Claude Desktop ჩაშენებული MCP სერვერით უკავშირდება. აგენტის ტაბი შეგიძლიათ გახსნათ და უყუროთ მუშაობას: გვერდი არ ირყევა, როცა აგენტი აწკაპებს, წერს ან ეკრანის სურათს იღებს.",
   ai_alt="ორი AI აგენტის ტაბი, მეწამული და ლურჯი ზოლით, მომხმარებლის ტაბის გვერდით, Light Browser-ში.",
   ai_more="AI აგენტები დაწვრილებით", ai_win="Windows",
 
@@ -283,7 +283,7 @@ C = {
   sync_note="Пароли Firefox пропускаются, как и логины Chrome или Edge, защищённые App-Bound Encryption. Импорт не пытается обойти это шифрование.",
 
   ai_k="ИИ-агенты", ai_h="У агентов свои вкладки.",
-  ai_p="Дайте Claude или другому агенту отдельную сессию со своим портом, ключом и фоновыми вкладками. Несколько агентов могут работать одновременно, пока вы продолжаете пользоваться браузером, и ни один не займёт вашу текущую вкладку. Claude Code и Claude Desktop подключаются через встроенный MCP-сервер.",
+  ai_p="Дайте Claude или другому агенту отдельную сессию со своим портом, ключом и фоновыми вкладками. Несколько агентов могут работать одновременно, пока вы продолжаете пользоваться браузером, и ни один не займёт вашу текущую вкладку. Claude Code и Claude Desktop подключаются через встроенный MCP-сервер. Откройте вкладку агента, чтобы смотреть, как он работает: страница не дёргается, пока агент кликает, печатает и делает скриншоты.",
   ai_alt="Две вкладки ИИ-агентов, отмеченные фиолетовым и синим, рядом с вкладкой пользователя в Light Browser.",
   ai_more="Подробнее об ИИ-агентах", ai_win="Windows",
 
