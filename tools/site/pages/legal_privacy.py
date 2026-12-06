@@ -37,7 +37,7 @@ S = {
   desc="What Light Browser stores on your device, what it sends and where, what our sync server keeps, and your rights under Georgian law and the GDPR.",
   kicker="Legal", h1="Privacy policy",
   lead="How the Light Browser website, the browser and our sync service handle your data, in plain language.",
-  updated="Last updated 30 November 2026 · applies to Light Browser 1.19.0",
+  updated="Last updated 7 December 2026 · applies to Light Browser 1.19.0",
   side="On this page",
   note="This policy describes how Light Browser works today. It is not legal advice to you; if anything here is unclear, write to us.",
   sum_h="The short version",
@@ -80,6 +80,7 @@ S = {
 <li>settings, the last session's tabs, the downloads list and site permissions;</li>
 <li>cookies, cache and site storage, managed by the web engine;</li>
 <li>AI session settings, saved flows and schedules;</li>
+<li><b>Time Machine</b> (Windows), only if you turn it on: the tabs you had open and small pictures of the page in front, encrypted with Windows DPAPI, kept for 7 days. Never Private-family tabs, agent tabs, <code>lb://</code> pages or pages that show a password field. You can pause it or delete it at any time;</li>
 <li><b>usage insights</b> (Windows) in <code>insights.json</code>: time per site while a tab is in front, time with audio or video playing, visits, downloads and ads blocked per day, kept for 400 days, plus a list of the domains this browser reported to the shared site pool. Searches shown on <code>lb://insights</code> are read from your local history. Private-family tabs, agent tabs and <code>lb://</code> pages are never counted. This file is never synced or sent. Turning off <i>Keep usage insights on this PC</i> in Settings deletes it at once.</li>
 </ul>
 <p>We cannot read any of it. What syncs reaches our server only as ciphertext (section 6). Private, Shadow, Mask, Ghost, Disposable and Ghost Internet tabs record no history and keep their cookies and storage only for the session. To remove everything, uninstall the browser and delete the profile folder.</p>
@@ -102,6 +103,8 @@ S = {
 <tr><td><b>Extensions</b><br>chromewebstore.google.com, clients2.google.com</td><td>Requests to Google to install a Chrome Web Store extension.</td><td>When you install one, or when sync installs your extensions on another device.</td></tr>
 <tr><td><b>Extra blocking with AdGuard</b><br>github.com</td><td>Download of the AdGuard extension.</td><td>Only if you turn it on (off by default).</td></tr>
 <tr><td><b>Tor</b><br>aus1.torproject.org, dist.torproject.org</td><td>Download of the Tor Expert Bundle.</td><td>The first time you choose Tor in “Hide my IP”.</td></tr>
+<tr><td><b>Translate to Georgian</b> (Windows)<br>api.mymemory.translated.net</td><td>The visible text of the page or captions you translate, and your IP address. MyMemory (Translated) may keep the text: <a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener">their terms</a>. Never form fields, private tabs or AI agent tabs.</td><td>Only after you agree, when you translate a page or visit a site you set to always translate.</td></tr>
+<tr><td><b>Beam</b> (Windows)<br>{API} (our server)</td><td>A check for tabs and text sent from your other devices, with your account sign-in and the name of this device (“Windows PC” unless you change it). What you send is encrypted before it leaves your PC.</td><td>While you are signed in, since 1.25.0.</td></tr>
 <tr><td><b>Free proxy pool</b><br>raw.githubusercontent.com, api.proxyscrape.com</td><td>Downloads of public proxy lists.</td><td>Only if you choose the free proxy pool.</td></tr>
 <tr><td><b>Check my IP</b><br>api.ipify.org</td><td>A request that returns the address websites see.</td><td>When you click “Check my IP”.</td></tr>
 </tbody></table></div>
@@ -210,7 +213,7 @@ S = {
   desc="რას ინახავს Light Browser თქვენს მოწყობილობაზე, რას აგზავნის და სად, რას ინახავს ჩვენი სერვერი და რა უფლებები გაქვთ საქართველოს კანონითა და GDPR-ით.",
   kicker="სამართლებრივი", h1="კონფიდენციალურობის პოლიტიკა",
   lead="როგორ ეპყრობა თქვენს მონაცემებს Light Browser-ის ვებგვერდი, ბრაუზერი და ჩვენი სინქრონიზაციის სერვისი, გასაგები ენით აღწერილი.",
-  updated="ბოლო განახლება: 2026 წლის 30 ნოემბერი · ეხება Light Browser 1.19.0-ს",
+  updated="ბოლო განახლება: 2026 წლის 7 დეკემბერი · ეხება Light Browser 1.19.0-ს",
   side="ამ გვერდზე",
   note="ეს პოლიტიკა აღწერს, როგორ მუშაობს Light Browser დღეს. ის თქვენთვის იურიდიული კონსულტაცია არ არის; თუ რამე გაუგებარია, მოგვწერეთ.",
   sum_h="მოკლედ",
@@ -253,6 +256,7 @@ S = {
 <li>პარამეტრები, ბოლო სესიის ტაბები, ჩამოტვირთვების სია და საიტების ნებართვები;</li>
 <li>cookie-ები, ქეში და საიტების მეხსიერება, რომელსაც ვებ-ძრავი მართავს;</li>
 <li>AI სესიების პარამეტრები, შენახული სცენარები (flows) და განრიგები;</li>
+<li><b>დროის მანქანა</b> (Windows), მხოლოდ თუ ჩართავთ: გახსნილი ტაბები და წინა გვერდის პატარა სურათები, დაშიფრული Windows DPAPI-ით, 7 დღით. პირადი ოჯახის ტაბები, აგენტის ტაბები, <code>lb://</code> გვერდები და პაროლის ველიანი გვერდები არასდროს ინახება. შეჩერება ან წაშლა ნებისმიერ დროს შეგიძლიათ;</li>
 <li><b>გამოყენების სტატისტიკა</b> (Windows) ფაილში <code>insights.json</code>: თითო საიტზე გატარებული დრო, როცა ტაბი წინ არის, აუდიოსა და ვიდეოს დაკვრის დრო, ვიზიტები, ჩამოტვირთვები და დღეში დაბლოკილი რეკლამა, 400 დღის განმავლობაში, ასევე იმ დომენების სია, რომლებიც ამ ბრაუზერმა საიტების საერთო ბაზას გაუგზავნა. <code>lb://insights</code>-ზე ნაჩვენები ძიებები თქვენი ლოკალური ისტორიიდან იკითხება. პირადი რეჟიმის ტაბები, აგენტების ტაბები და <code>lb://</code> გვერდები არასოდეს ითვლება. ეს ფაილი არასოდეს სინქრონდება და არსად იგზავნება. პარამეტრებში <i>Keep usage insights on this PC</i>-ის გამორთვა მას მაშინვე შლის.</li>
 </ul>
 <p>არცერთი მათგანის წაკითხვა ჩვენ არ შეგვიძლია. რაც სინქრონდება, ჩვენს სერვერამდე მხოლოდ დაშიფრული სახით აღწევს (მე-6 ნაწილი). Private, Shadow, Mask, Ghost, Disposable და Ghost Internet ტაბები ისტორიას არ ინახავენ, cookie-ებსა და საიტის მონაცემებს კი მხოლოდ სესიის განმავლობაში ტოვებენ. ყველაფრის წასაშლელად წაშალეთ ბრაუზერი და პროფილის საქაღალდე.</p>
@@ -275,6 +279,8 @@ S = {
 <tr><td><b>გაფართოებები</b><br>chromewebstore.google.com, clients2.google.com</td><td>Google-ისადმი მოთხოვნები Chrome Web Store-ის გაფართოების დასაყენებლად.</td><td>როცა გაფართოებას აყენებთ, ან როცა სინქრონიზაცია მას სხვა მოწყობილობაზე აყენებს.</td></tr>
 <tr><td><b>დამატებითი ბლოკირება AdGuard-ით</b><br>github.com</td><td>AdGuard-ის გაფართოების ჩამოტვირთვა.</td><td>მხოლოდ თუ ჩართავთ (თავიდან გამორთულია).</td></tr>
 <tr><td><b>Tor</b><br>aus1.torproject.org, dist.torproject.org</td><td>Tor Expert Bundle-ის ჩამოტვირთვა.</td><td>როცა „IP-ის დამალვაში“ პირველად აირჩევთ Tor-ს.</td></tr>
+<tr><td><b>თარგმნა ქართულად</b> (Windows)<br>api.mymemory.translated.net</td><td>თქვენ მიერ სათარგმნელი გვერდის ან სუბტიტრების ხილული ტექსტი და თქვენი IP მისამართი. MyMemory-მ (Translated) ტექსტი შეიძლება შეინახოს: <a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener">მათი პირობები</a>. ფორმის ველები, პირადი ტაბები და AI აგენტის ტაბები არასდროს იგზავნება.</td><td>მხოლოდ თქვენი თანხმობის შემდეგ, როცა გვერდს თარგმნით ან ხსნით საიტს, რომლისთვისაც მუდმივი თარგმნა ჩართეთ.</td></tr>
+<tr><td><b>Beam</b> (Windows)<br>{API} (ჩვენი სერვერი)</td><td>შემოწმება, გამოგზავნეთ თუ არა ტაბი ან ტექსტი სხვა მოწყობილობიდან: ანგარიშის ავტორიზაცია და ამ მოწყობილობის სახელი („Windows PC“, თუ არ შეცვლით). გაგზავნილი შინაარსი კომპიუტერიდან გასვლამდე იშიფრება.</td><td>სანამ ანგარიშში ხართ შესული, 1.25.0 ვერსიიდან.</td></tr>
 <tr><td><b>უფასო პროქსიების ნაკრები</b><br>raw.githubusercontent.com, api.proxyscrape.com</td><td>საჯარო პროქსი-სიების ჩამოტვირთვა.</td><td>მხოლოდ თუ ამ ნაკრებს აირჩევთ.</td></tr>
 <tr><td><b>ჩემი IP-ის შემოწმება</b><br>api.ipify.org</td><td>მოთხოვნა, რომელიც აბრუნებს მისამართს, რომელსაც საიტები ხედავენ.</td><td>როცა დააჭერთ „ჩემი IP-ის შემოწმებას“.</td></tr>
 </tbody></table></div>
@@ -383,7 +389,7 @@ S = {
   desc="Что Light Browser хранит на вашем устройстве, какие запросы отправляет и куда, что хранит сервер синхронизации и какие у вас права по закону Грузии и GDPR.",
   kicker="Правовая информация", h1="Политика конфиденциальности",
   lead="Как сайт Light Browser, сам браузер и наш сервис синхронизации обращаются с вашими данными, изложенное простым языком.",
-  updated="Последнее обновление: 30 ноября 2026 года · действует для Light Browser 1.19.0",
+  updated="Последнее обновление: 7 декабря 2026 года · действует для Light Browser 1.19.0",
   side="На этой странице",
   note="Эта политика описывает, как Light Browser работает сегодня. Она не является юридической консультацией; если что-то в ней непонятно, напишите нам.",
   sum_h="Коротко",
@@ -426,6 +432,7 @@ S = {
 <li>настройки, вкладки последнего сеанса, список загрузок и разрешения сайтов;</li>
 <li>cookie, кеш и хранилище сайтов, которыми управляет веб-движок;</li>
 <li>настройки ИИ-сессий, сохранённые сценарии (flows) и расписания;</li>
+<li><b>Машина времени</b> (Windows), только если вы её включите: открытые вкладки и небольшие снимки страницы на экране, зашифрованные с помощью Windows DPAPI, 7 дней. Приватные вкладки, вкладки агентов, страницы <code>lb://</code> и страницы с полем пароля не сохраняются никогда. Её можно приостановить или удалить в любой момент;</li>
 <li><b>статистика использования</b> (Windows) в файле <code>insights.json</code>: время на каждом сайте, пока вкладка на переднем плане, время звука и видео, посещения, загрузки и заблокированная реклама по дням, в течение 400 дней, а также список доменов, которые этот браузер отправил в общую базу сайтов. Поисковые запросы на <code>lb://insights</code> читаются из вашей локальной истории. Приватные вкладки, вкладки агентов и страницы <code>lb://</code> не учитываются. Этот файл не синхронизируется и никуда не отправляется. Если выключить <i>Keep usage insights on this PC</i> в настройках, он сразу удаляется.</li>
 </ul>
 <p>Прочитать что-либо из этого мы не можем. То, что синхронизируется, попадает на наш сервер только в зашифрованном виде (раздел 6). Вкладки Private, Shadow, Mask, Ghost, Disposable и Ghost Internet не записывают историю и хранят cookie и данные сайтов только в течение сеанса. Чтобы удалить всё, удалите браузер и папку профиля.</p>
@@ -448,6 +455,8 @@ S = {
 <tr><td><b>Расширения</b><br>chromewebstore.google.com, clients2.google.com</td><td>Запросы к Google для установки расширения из Chrome Web Store.</td><td>Когда вы устанавливаете расширение или когда синхронизация устанавливает ваши расширения на другом устройстве.</td></tr>
 <tr><td><b>Дополнительная блокировка с AdGuard</b><br>github.com</td><td>Загрузка расширения AdGuard.</td><td>Только если вы включите эту функцию (по умолчанию выключена).</td></tr>
 <tr><td><b>Tor</b><br>aus1.torproject.org, dist.torproject.org</td><td>Загрузка Tor Expert Bundle.</td><td>Когда вы впервые выбираете Tor в разделе «Скрыть мой IP».</td></tr>
+<tr><td><b>Перевод на грузинский</b> (Windows)<br>api.mymemory.translated.net</td><td>Видимый текст страницы или субтитров, которые вы переводите, и ваш IP-адрес. MyMemory (Translated) может хранить этот текст: <a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener">их условия</a>. Поля форм, приватные вкладки и вкладки ИИ-агентов не отправляются никогда.</td><td>Только после вашего согласия, когда вы переводите страницу или открываете сайт, для которого включили постоянный перевод.</td></tr>
+<tr><td><b>Beam</b> (Windows)<br>{API} (наш сервер)</td><td>Проверка, не отправили ли вы вкладку или текст с другого устройства: вход в аккаунт и имя этого устройства («Windows PC», если вы его не изменили). Отправляемое шифруется до выхода с вашего компьютера.</td><td>Пока вы в аккаунте, начиная с 1.25.0.</td></tr>
 <tr><td><b>Пул бесплатных прокси</b><br>raw.githubusercontent.com, api.proxyscrape.com</td><td>Загрузка публичных списков прокси.</td><td>Только если вы выбираете пул бесплатных прокси.</td></tr>
 <tr><td><b>Проверка IP</b><br>api.ipify.org</td><td>Запрос, который возвращает адрес, видимый сайтам.</td><td>Когда вы нажимаете «Проверить мой IP».</td></tr>
 </tbody></table></div>

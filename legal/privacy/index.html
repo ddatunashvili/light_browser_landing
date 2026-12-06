@@ -128,7 +128,7 @@
       <p class="kicker">Legal</p>
       <h1>Privacy policy</h1>
       <p class="lead">How the Light Browser website, the browser and our sync service handle your data, in plain language.</p>
-      <p class="updated">Last updated 30 November 2026 · applies to Light Browser 1.19.0</p>
+      <p class="updated">Last updated 7 December 2026 · applies to Light Browser 1.19.0</p>
     </section>
 
     <!-- TODO owner: before relying on this policy, add or confirm:
@@ -174,6 +174,7 @@
 <li>settings, the last session's tabs, the downloads list and site permissions;</li>
 <li>cookies, cache and site storage, managed by the web engine;</li>
 <li>AI session settings, saved flows and schedules;</li>
+<li><b>Time Machine</b> (Windows), only if you turn it on: the tabs you had open and small pictures of the page in front, encrypted with Windows DPAPI, kept for 7 days. Never Private-family tabs, agent tabs, <code>lb://</code> pages or pages that show a password field. You can pause it or delete it at any time;</li>
 <li><b>usage insights</b> (Windows) in <code>insights.json</code>: time per site while a tab is in front, time with audio or video playing, visits, downloads and ads blocked per day, kept for 400 days, plus a list of the domains this browser reported to the shared site pool. Searches shown on <code>lb://insights</code> are read from your local history. Private-family tabs, agent tabs and <code>lb://</code> pages are never counted. This file is never synced or sent. Turning off <i>Keep usage insights on this PC</i> in Settings deletes it at once.</li>
 </ul>
 <p>We cannot read any of it. What syncs reaches our server only as ciphertext (section 6). Private, Shadow, Mask, Ghost, Disposable and Ghost Internet tabs record no history and keep their cookies and storage only for the session. To remove everything, uninstall the browser and delete the profile folder.</p>
@@ -194,6 +195,8 @@
 <tr><td><b>Extensions</b><br>chromewebstore.google.com, clients2.google.com</td><td>Requests to Google to install a Chrome Web Store extension.</td><td>When you install one, or when sync installs your extensions on another device.</td></tr>
 <tr><td><b>Extra blocking with AdGuard</b><br>github.com</td><td>Download of the AdGuard extension.</td><td>Only if you turn it on (off by default).</td></tr>
 <tr><td><b>Tor</b><br>aus1.torproject.org, dist.torproject.org</td><td>Download of the Tor Expert Bundle.</td><td>The first time you choose Tor in “Hide my IP”.</td></tr>
+<tr><td><b>Translate to Georgian</b> (Windows)<br>api.mymemory.translated.net</td><td>The visible text of the page or captions you translate, and your IP address. MyMemory (Translated) may keep the text: <a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener">their terms</a>. Never form fields, private tabs or AI agent tabs.</td><td>Only after you agree, when you translate a page or visit a site you set to always translate.</td></tr>
+<tr><td><b>Beam</b> (Windows)<br>back.lightbrowser.net (our server)</td><td>A check for tabs and text sent from your other devices, with your account sign-in and the name of this device (“Windows PC” unless you change it). What you send is encrypted before it leaves your PC.</td><td>While you are signed in, since 1.25.0.</td></tr>
 <tr><td><b>Free proxy pool</b><br>raw.githubusercontent.com, api.proxyscrape.com</td><td>Downloads of public proxy lists.</td><td>Only if you choose the free proxy pool.</td></tr>
 <tr><td><b>Check my IP</b><br>api.ipify.org</td><td>A request that returns the address websites see.</td><td>When you click “Check my IP”.</td></tr>
 </tbody></table></div>
