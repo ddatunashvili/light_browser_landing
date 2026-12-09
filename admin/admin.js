@@ -1167,6 +1167,7 @@
     { group: 'Sites', id: 'sites', label: 'Site pool', icon: 'globe', render: secSites },
     { group: 'Sites', id: 'categories', label: 'Categories', icon: 'tag', render: secCategories },
     { group: 'Sites', id: 'sensitive', label: 'Sensitive domains', icon: 'eyeoff', render: secSensitive },
+    { group: 'Sites', id: 'report', label: 'Report', icon: 'chart', render: secReport },
     { group: 'Sites', id: 'trends', label: 'Trends', icon: 'trend', render: secTrends },
     { group: 'Sites', id: 'newtab', label: 'Recommendations / New tab', icon: 'star', render: secNewtab },
     { group: 'Browser', id: 'filters', label: 'Filters', icon: 'filter', render: secFilters },
@@ -1571,16 +1572,16 @@
   var CATS = null;
   function categories() { if (!CATS) CATS = api('GET', '/categories').then(function (d) { return listOf(d).items; }, function (e) { CATS = null; throw e; }); return CATS; }
   function secSites(root, sub) {
-    root.appendChild(tabs([
-      { id: 'all', label: 'All sites', render: sitesAll },
-      { id: 'review', label: 'Review queue', render: sitesReview }
-    ], sub, setSub));
+    // No review queue: every site is approved automatically. Workplace hosts, link wrappers
+    // and sites with too few reports are kept out of public lists by the server instead.
+    root.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'Sites are approved automatically. Workplace hosts, link wrappers and sites with fewer than 5 reports stay out of public lists on their own; hide or ban anything else here.'));
+    sitesAll(root);
   }
   function sitesAll(p) {
     var w = can('moderator'), cat = '', status = 'all';
     var catSel = selectEl([['', 'All categories']], '', { label: 'Category', onChange: function (v) { cat = v; t.resetPage(); t.reload(); } });
     categories().then(function (cs) { cs.forEach(function (c) { catSel.appendChild(h('option', { value: c.key }, c.label_en || c.key)); }); }).catch(function () {});
-    var stSel = selectEl([['all', 'Any status'], ['visible', 'Visible'], ['hidden', 'Hidden'], ['banned', 'Banned'], ['review', 'In review']], 'all', { label: 'Status', onChange: function (v) { status = v; t.resetPage(); t.reload(); } });
+    var stSel = selectEl([['all', 'Any status'], ['visible', 'Visible'], ['hidden', 'Hidden'], ['banned', 'Banned']], 'all', { label: 'Status', onChange: function (v) { status = v; t.resetPage(); t.reload(); } });
     var mergeB = w ? btn('Merge sites', { icon: 'copy' }) : null;
     var t = dataTable({
       server: true, placeholder: 'Search host or title', sort: ['reports', 'desc'], caption: 'Site pool', toolbar: [catSel, stSel], actions: mergeB,
@@ -1644,37 +1645,6 @@
       d.foot.appendChild(h('div', { class: 'lba-lfrow' }, btn('Cancel', { onClick: d.close }), h('span', { class: 'lba-grow' }), save));
     }, 5);
   }
-  function sitesReview(p) {
-    var w = can('moderator');
-    var box = h('div');
-    p.appendChild(h('p', { class: 'lba-note' }, icon('info', 14), 'New and fast rising sites wait here before they show in public lists.'));
-    if (!w) p.appendChild(roNote('moderator'));
-    p.appendChild(box);
-    var reload = loadBlock(box, function () { return api('GET', '/sites/review'); }, function (d) {
-      var items = listOf(d).items;
-      if (!items.length) { box.appendChild(emptyState('The review queue is empty.')); return; }
-      box.appendChild(h('div', { class: 'lba-revlist' }, items.map(function (s) {
-        var row = h('div', { class: 'lba-rev' },
-          h('div', { class: 'lba-host' }, h('b', null, s.host), h('span', null, s.title || 'No title')),
-          h('div', { class: 'lba-revm' }, pill(s.category || 'no category', 'mute'), h('span', null, num(s.reports) + ' reports'), growthCell(s.growth), h('span', { class: 'lba-faint' }, 'since ' + fmtDay(s.first_seen))));
-        if (w) {
-          var acts = h('div', { class: 'lba-revact' });
-          [['visible', 'Approve', 'primary'], ['hidden', 'Hide', 'ghost'], ['banned', 'Ban', 'danger-ghost']].forEach(function (a) {
-            var b = btn(a[1], { small: true, kind: a[2] });
-            b.addEventListener('click', function () {
-              var go = function (reason) { busy(b, api('PATCH', '/sites/' + enc(s.host), { status: a[0], reason: reason }), s.host + ': ' + a[1].toLowerCase() + 'd').then(function () { row.classList.add('gone'); setTimeout(function () { row.remove(); if (!box.querySelector('.lba-rev')) reload(); }, 250); }).catch(function () {}); };
-              if (a[0] === 'visible') go('approved in review');
-              else formModal(a[1] + ' ' + s.host, [{ name: 'reason', label: 'Reason', required: true, maxlength: 300 }], function (v) { go(v.reason); }, { ok: a[1], danger: a[0] === 'banned' });
-            });
-            acts.appendChild(b);
-          });
-          row.appendChild(acts);
-        }
-        return row;
-      })));
-    }, 5);
-  }
-
   // ---------- Categories ----------
   function secCategories(root) {
     var w = can('moderator');
@@ -1765,6 +1735,85 @@
     root.appendChild(card(null, { cls: 'flush' })).body.appendChild(t.el);
   }
 
+
+  // ---------- Site report ----------
+  // Hours arrive in UTC; they are shown in the viewer's time zone (whole hours).
+  var TZ_SHIFT = Math.round(-new Date().getTimezoneOffset() / 60);
+  function tzName() { return 'UTC' + (TZ_SHIFT >= 0 ? '+' : '') + TZ_SHIFT; }
+  function localHour(u) { return ((u + TZ_SHIFT) % 24 + 24) % 24; }
+  function hourLabel(u) { return pad2(localHour(u)) + ':00'; }
+  function toLocal(arr) { var o = Array(24).fill(0); arr.forEach(function (v, u) { o[localHour(u)] = v; }); return o; }
+  function sugText(t) { return String(t).replace(/\{h(\d+)\}/g, function (_, n) { return hourLabel(+n); }); }
+  function secReport(root) {
+    var range = '7d';
+    var body = h('div', { class: 'lba-stack' });
+    root.appendChild(toolbar(seg([['1d', 'Today'], ['7d', '7 days'], ['30d', '30 days']], range, function (r) { range = r; reload(); }, 'Time range'), h('span', { class: 'lba-grow' }),
+      h('span', { class: 'lba-pill mute', title: 'Hours are shown in your time zone' }, 'Times in ' + tzName())));
+    root.appendChild(body);
+    var reload = function () { loadBlock(body, function () { return api('GET', '/report' + qs({ range: range })); }, function (d) { renderReport(body, d); }, 6, 'cards'); };
+    reload();
+  }
+  function renderReport(body, d) {
+    var hours = toLocal(d.hourly || []), hrTotal = hours.reduce(function (a, b) { return a + b; }, 0);
+    var peak = hrTotal ? hours.indexOf(Math.max.apply(null, hours)) : -1;
+    var top = d.top_sites || [];
+    body.appendChild(h('div', { class: 'lba-kpis' }, kpi('Reports', compact(d.total || 0), d.from + ' to ' + d.to), kpi('Top site', top[0] ? top[0].host : 'None'),
+      kpi('Busiest hour', peak >= 0 ? pad2(peak) + ':00' : 'No data', peak >= 0 ? tzName() : (d.hourly_since ? '' : 'counting starts now')),
+      kpi('Hourly data since', d.hourly_since ? fmtDay(d.hourly_since + 'T00:00:00') : 'Not yet')));
+
+    var sc = card('Suggestions', { sub: 'Rules over this report. Each one says what to do next.' });
+    var sugs = d.suggestions || [];
+    sc.body.appendChild(sugs.length ? h('ul', { class: 'lba-sug' }, sugs.map(function (x) {
+      return h('li', { class: 'lba-sug-' + x.level }, h('b', null, x.title), h('p', null, sugText(x.text)),
+        x.hosts ? h('div', { class: 'lba-sugh' }, x.hosts.map(function (t) { return h('code', null, t); })) : null);
+    })) : emptyState('Nothing to suggest for this range.'));
+    body.appendChild(sc);
+
+    var hc = card('Reports by hour', { sub: 'All sites, ' + tzName() });
+    hc.body.appendChild(hrTotal ? columnChart({ labels: hours.map(function (_, i) { return i; }), values: hours, cls: 'lb', legendName: 'Reports',
+      xfmt: function (i) { return pad2(i); }, tipLabel: function (i) { return pad2(i) + ':00 to ' + pad2((i + 1) % 24) + ':00'; } }) : emptyState('No hourly data yet. Counting started with this update.'));
+    var wd = d.weekday || [], wdn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    var wc = card('Reports by weekday', { sub: 'UTC days' });
+    wc.body.appendChild(wd.some(function (v) { return v; }) ? columnChart({ labels: wdn, values: wd, cls: 'a', legendName: 'Reports', xfmt: function (x) { return x; }, tipLabel: function (x) { return x; } }) : emptyState());
+    body.appendChild(grid('wide', hc, wc));
+
+    var heat = d.heat || [];
+    var tc = card('Top sites by hour', { sub: 'Darker means busier for that site. ' + tzName() });
+    if (heat.some(function (r) { return r.hours.some(function (v) { return v; }); })) {
+      var g = h('div', { class: 'lba-hgrid', role: 'table', 'aria-label': 'Reports per hour for the top sites' });
+      g.appendChild(h('span', { class: 'lba-hl' }, ''));
+      for (var i = 0; i < 24; i++) g.appendChild(h('span', { class: 'lba-hh' }, i % 3 === 0 ? pad2(i) : ''));
+      heat.forEach(function (r) {
+        var loc = toLocal(r.hours), mx = Math.max.apply(null, loc.concat([1]));
+        g.appendChild(h('span', { class: 'lba-hl', title: r.host }, r.host));
+        loc.forEach(function (v, i) {
+          g.appendChild(h('span', { class: 'lba-hc' + (v ? '' : ' none'), style: v ? 'opacity:' + (0.15 + 0.85 * v / mx).toFixed(2) : '', title: r.host + ', ' + pad2(i) + ':00: ' + num(v) + ' reports' }));
+        });
+      });
+      tc.body.appendChild(g);
+    } else tc.body.appendChild(emptyState('No hourly data yet.'));
+    body.appendChild(tc);
+
+    var lc = card('Top visited sites');
+    lc.classList.add('flush');
+    lc.body.appendChild(dataTable({
+      placeholder: 'Filter sites', sort: ['reports', 'desc'], pageSize: 15, compact: true,
+      columns: [
+        { key: 'host', label: 'Host', sort: true, render: function (r) { return h('span', { class: 'lba-host' }, h('b', null, r.host), r.title ? h('span', null, r.title) : null); } },
+        { key: 'category', label: 'Category', sort: true },
+        { key: 'reports', label: 'Reports', num: true, sort: true, render: function (r) { return num(r.reports); } },
+        { key: 'growth', label: 'vs before', num: true, sort: true, value: function (r) { return r.growth == null ? 1e9 : r.growth; },
+          render: function (r) { return r.growth == null ? pill('new', 'info') : h('span', { class: r.growth >= 0 ? 'lba-up' : 'lba-down' }, (r.growth >= 0 ? '+' : '') + r.growth + '%'); } },
+        { key: 'peak_hour', label: 'Peak hour', num: true, sort: true, value: function (r) { return r.peak_hour == null ? -1 : localHour(r.peak_hour); },
+          render: function (r) { return r.peak_hour == null ? h('span', { class: 'lba-faint' }, '-') : h('span', { class: 'lba-mono' }, hourLabel(r.peak_hour)); } },
+        { key: 'status', label: 'Status', render: function (r) { return statusPill(r.status); } }
+      ],
+      load: function () { return top; }
+    }).el);
+    var cc = card('Categories');
+    cc.body.appendChild(barChart({ items: (d.categories || []).map(function (c) { return { label: c.category, value: c.reports }; }), unit: 'Reports', cls: 'a', max: 12 }));
+    body.appendChild(grid('wide', lc, cc));
+  }
 
   // ---------- Trends ----------
   function secTrends(root) {

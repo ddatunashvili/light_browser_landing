@@ -500,6 +500,24 @@
     return { access: token(role), refresh: 'mock-refresh.' + role + '.' + encodeURIComponent(me.email), admin: clone(me) };
   }
   function roleFromEmail(e) { e = String(e || '').toLowerCase(); return /^viewer/.test(e) ? 'viewer' : /^mod/.test(e) ? 'moderator' : /^admin/.test(e) ? 'admin' : 'owner'; }
+  // Site report (shape of GET /v1/admin/report): evening-heavy curve in UTC.
+  function siteReport(range) {
+    var n = { '1d': 1, '7d': 7, '30d': 30 }[range] || 7, ov = trendsOverview(n === 1 ? '7d' : n + 'd'), f = n === 1 ? 1 / 7 : 1;
+    var curve = [2, 1.4, 1, .8, .8, 1.2, 2.4, 3.8, 4.6, 5.2, 5.6, 5.9, 6.1, 6.4, 6.6, 6.8, 7.4, 8.6, 9.2, 8.8, 7.6, 6, 4.4, 3];
+    var top = ov.top_sites.slice(0, 30).map(function (s, i) { var r = Math.round(s.reports * f); return { host: s.host, title: s.title, category: s.category, first_seen: s.first_seen, reports: r, prev: Math.round(r / (1 + (s.growth || 0.2))), growth: s.growth == null ? null : Math.round(s.growth * 100), status: 'visible', peak_hour: i % 5 === 0 ? 13 : 18 + (i % 3) }; });
+    var total = top.reduce(function (a, s) { return a + s.reports; }, 0), cs = curve.reduce(function (a, b) { return a + b; }, 0);
+    var hourly = curve.map(function (c) { return Math.round(total * c / cs); });
+    var heat = top.slice(0, 12).map(function (s, i) { return { host: s.host, hours: curve.map(function (c, h) { return Math.round(s.reports * c / cs * (h === s.peak_hour ? 1.6 : 1) * (0.8 + rnd() * 0.4)); }) }; });
+    var to = new Date().toISOString().slice(0, 10), from = new Date(Date.now() - (n - 1) * DAY).toISOString().slice(0, 10);
+    return { range: n + 'd', from: from, to: to, total: total, hourly_since: new Date(Date.now() - 5 * DAY).toISOString().slice(0, 10), top_sites: top, hourly: hourly, heat: heat,
+      weekday: [1.1, 1.05, 1, 1.02, .95, .8, .85].map(function (x) { return Math.round(total / 7 * x); }), categories: ov.categories.map(function (c) { return { category: c.category, reports: Math.round(c.reports * f) }; }),
+      suggestions: [
+        { level: 'ok', title: 'Busiest hour', text: 'Most browsing happens around {h18} (7.3% of the day). Publish releases, announcements and new featured sites an hour or two before it, so most people get them at their busiest time.' },
+        { level: 'ok', title: 'Quietest window', text: '{h2} to {h5} carries 2.4% of traffic. Run backups, migrations and server restarts then.' },
+        { level: 'info', title: 'Rising, not featured', text: 'These sites grew fast this period and are not featured yet. Add the good ones to Recommendations so new users find them.', hosts: top.slice(3, 7).map(function (s) { return s.host; }) },
+        { level: 'warn', title: 'Workplace hosts in the pool', text: 'These look like one company\'s tools. They are kept out of public lists and no longer counted, but older counts remain. Ban them to remove them from reports too.', hosts: ['acme.sharepoint.com', 'panel.example-host.space'] }
+      ] };
+  }
   function trendsOverview(range) {
     var n = rangeDays(range), f = n / 30;
     var vis = sites.slice();          // admin trends: hidden and adult sites included, no k-anonymity
@@ -640,7 +658,7 @@
     }
     if ((m = p.match(/^\/reports\/(.+)$/)) && method === 'PATCH') { needRole('moderator'); reports.forEach(function (x) { if (x.id === m[1]) Object.assign(x, body); }); log('report.update', m[1], body.status); return { ok: true }; }
     // sites
-    if (p === '/sites/review') return clone(sites.filter(function (s) { return s.status === 'review'; }).sort(function (a, b) { return (b.growth || 9) - (a.growth || 9); }).slice(0, 30));
+    if (p === '/report') return siteReport(P.get('range') || '7d');
     if (p === '/sites/merge' && method === 'POST') {
       needRole('moderator');
       var from = sites.filter(function (s) { return s.host === body.from; })[0], into = sites.filter(function (s) { return s.host === body.into; })[0];
