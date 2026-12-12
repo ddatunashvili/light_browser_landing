@@ -65,6 +65,7 @@ C = {
          ("Sign PDFs", "Draw, type or upload your signature, place it on any page, move and resize it, add the date or a line of text, and save a signed copy. Your last signature is remembered."),
          ("Edit Word and Excel", "Change text, headings and lists in a .docx, or cells, formulas, rows and sheets in an .xlsx or .csv, then save a new file. Every save goes through Save as, so the original stays untouched."),
          ("An address bar that finishes", "Type “you”, press Enter, and you are on YouTube. Suggestions come from your bookmarks and history, and from a shared pool of sites other users visit."),
+       ("Open it or search for it", "Type or paste an address and choose: go to the site, or search the web for that address. Ctrl+Backspace deletes one word at a time. On Windows."),
        ("Search engines and keywords", "Google, Bing, DuckDuckGo, Brave, Yandex, Ecosia or any URL with %s. 24 keywords are built in: “yt lofi”, “w rust”, “gh light browser”, “!maps tbilisi”."),
        ("Tabs your way", "Pin, group in six colors, duplicate, unload or close the rest. From 10 tabs on (you choose the number), the strip turns into a vertical list."),
        ("Drag tabs out", "Drag a tab out of the strip, or right-click and choose Move to new window. Its privacy level or persona goes with it."),
@@ -103,7 +104,7 @@ C = {
 
   rel_k="Reliability", rel_h="Recovers from crashes and updates itself.",
   rel=[("Crash recovery", "A crashed page shows why it stopped and a Reload button, with the address kept. A hung page is marked ⌛. If the engine itself dies, it is rebuilt and your tab reloads."),
-       ("Stays signed in", "Freezing, unloading and deep sleep never clear cookies, so sites keep you signed in, including after a restart. Sync renews its own sign-in in the background."),
+       ("Stays signed in", "Sites keep you signed in through freezing, deep sleep, updates and restarts. That includes sites whose login normally ends with the browser: on Windows those are kept encrypted on your PC and put back before the first page loads. Needs “Restore tabs on startup”, which is on by default. Never for private tabs."),
        ("Heavy apps keep working", "Chromium's low-end-device mode is left off on purpose: it halves the JavaScript memory limit and makes apps like Figma and Google Docs crash."),
        ("Updates itself, verified", "Checks GitHub 15 seconds after launch and then hourly. A new version is installed only if its SHA-256 checksum matches, while you are away or when you close the browser."),
        ("DNS that keeps working", "Names resolve over HTTPS through Cloudflare, so pages load even when your system DNS is broken or blocked."),
@@ -173,6 +174,7 @@ C = {
          ("PDF-ის ხელმოწერა", "დახატეთ, აკრიფეთ ან ატვირთეთ ხელმოწერა, დასვით ნებისმიერ გვერდზე, გადაადგილეთ და გაადიდეთ, დაამატეთ თარიღი ან ტექსტი და შეინახეთ ხელმოწერილი ასლი. ბოლო ხელმოწერა ინახება."),
          ("Word-ისა და Excel-ის რედაქტირება", "შეცვალეთ ტექსტი, სათაურები და სიები .docx-ში, ან უჯრები, ფორმულები, სტრიქონები და ფურცლები .xlsx-სა და .csv-ში, შემდეგ შეინახეთ ახალ ფაილად. შენახვა ყოველთვის „შენახვა როგორც“-ით ხდება, ამიტომ ორიგინალი უცვლელი რჩება."),
          ("მისამართი თავად სრულდება", "აკრიფეთ „you“, დააჭირეთ Enter და უკვე YouTube-ზე ხართ. შეთავაზებები თქვენი სანიშნეებიდან და ისტორიიდან მოდის, ასევე საიტების საერთო სიიდან, რომლებსაც სხვა მომხმარებლები სტუმრობენ."),
+       ("გახსენით ან მოძებნეთ", "ჩაწერეთ ან ჩასვით მისამართი და აირჩიეთ: საიტზე გადასვლა თუ ამ მისამართის ინტერნეტში მოძებნა. Ctrl+Backspace თითო სიტყვას შლის. მუშაობს Windows-ზე."),
        ("საძიებო სისტემები და მალსახმობები", "Google, Bing, DuckDuckGo, Brave, Yandex, Ecosia ან ნებისმიერი მისამართი %s-ით. ჩაშენებულია 24 მალსახმობი: „yt lofi“, „w rust“, „gh light browser“, „!maps tbilisi“."),
        ("ტაბები, როგორც გინდათ", "ჩაამაგრეთ, დააჯგუფეთ ექვს ფერში, გააორმაგეთ, გადმოტვირთეთ ან დანარჩენები დახურეთ. 10 ტაბიდან (რიცხვს თავად ირჩევთ) ზოლი ვერტიკალურ სიად გადაიქცევა."),
        ("ტაბის გამოტანა", "გამოათრიეთ ტაბი ზოლიდან ან მარჯვენა ღილაკით აირჩიეთ „ახალ ფანჯარაში გადატანა“. დაცვის დონე და პროფილი თან მიჰყვება."),
@@ -211,7 +213,7 @@ C = {
 
   rel_k="საიმედოობა", rel_h="ავარიის შემდეგ აღდგება და თავად ახლდება.",
   rel=[("ავარიის შემდეგ აღდგენა", "თუ გვერდი გაითიშა, ტაბში ჩანს მიზეზი და ღილაკი „თავიდან ჩატვირთვა“, მისამართი კი არ იკარგება. გაჭედილ გვერდს ⌛ ნიშანი აქვს. თუ თავად ძრავი გაითიშა, ბრაუზერი მას თავიდან აწყობს და ტაბს ხელახლა ტვირთავს."),
-       ("ანგარიშიდან არ გაგაგდებთ", "გაყინვა, გადმოტვირთვა და ღრმა ძილი cookie-ებს არ შლის, ამიტომ საიტებზე შესული რჩებით, გადატვირთვის შემდეგაც. სინქრონიზაცია საკუთარ სესიას ფონურად ანახლებს."),
+       ("ანგარიშიდან არ გაგაგდებთ", "საიტებზე შესული რჩებით გაყინვის, ღრმა ძილის, განახლებისა და გადატვირთვის შემდეგაც. ეს ეხება ისეთ საიტებსაც, სადაც სესია ჩვეულებრივ ბრაუზერის დახურვისას სრულდება: Windows-ზე ბრაუზერი მას დაშიფრულად ინახავს თქვენს კომპიუტერში და პირველი გვერდის ჩატვირთვამდე აღადგენს. საჭიროა პარამეტრი „Restore tabs on startup“, რომელიც თავიდანვე ჩართულია. პირად ტაბებზე ეს არ ვრცელდება."),
        ("მძიმე აპებიც მუშაობს", "Chromium-ის სუსტი მოწყობილობების რეჟიმი შეგნებულად გამორთულია: ის JavaScript-ის მეხსიერების ლიმიტს ორჯერ ამცირებს და Figma-ს ან Google Docs-ს ავარიულად თიშავს."),
        ("შემოწმებული განახლებები", "ბრაუზერი GitHub-ს გაშვებიდან 15 წამში ამოწმებს, შემდეგ კი ყოველ საათში. ახალი ვერსია მხოლოდ მაშინ დგება, თუ მისი SHA-256 საკონტროლო ჯამი ემთხვევა, და იმ დროს, როცა კომპიუტერთან არ ხართ ან ბრაუზერს ხურავთ."),
        ("DNS, რომელიც არ ფუჭდება", "დომენური სახელები HTTPS-ით, Cloudflare-ის გავლით იხსნება, ამიტომ გვერდები მაშინაც იტვირთება, როცა სისტემის DNS გაფუჭებული ან დაბლოკილია."),

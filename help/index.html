@@ -342,6 +342,22 @@
     },
     {
      "@type": "Question",
+     "name": "Websites keep signing me out.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Update to 1.30.1 or newer under ⋮ → About. Earlier Windows versions lost some logins on every restart and after a few minutes minimized. Sign in once more after updating, and keep Restore tabs on startup on in Settings. Some sites, such as banks, end the login themselves after a while; no browser can change that."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "YouTube says “Something went wrong”.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Some school and work Google accounts are not allowed to use YouTube, and YouTube then shows this page for every address. From 1.30.0 on Windows, Light Browser opens YouTube without that account instead. Gmail and Drive stay signed in. Press Sign in on YouTube to choose another account."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "How do I reset all settings?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -476,6 +492,8 @@
           <div class="qa"><h3>Windows says “Windows protected your PC”.</h3><p>That is Microsoft Defender SmartScreen. Light Browser releases are not code-signed yet, so a freshly downloaded installer can trigger it. Click <b>More info</b>, check that the app is <code>LightBrowser-Setup.exe</code>, then <b>Run anyway</b>. To be sure the file is ours, verify its checksum first. <a href="/download/#verify">How to verify</a>.</p></div>
           <div class="qa"><h3>It says the WebView2 Runtime is not installed.</h3><p>Light Browser draws pages with Microsoft Edge WebView2. The installer adds it automatically, but the portable .exe cannot. Click <b>Yes</b> in the message to open Microsoft’s download page, install the Evergreen Runtime, then start Light Browser again. Or use the installer instead.</p></div>
           <div class="qa"><h3>One site is broken.</h3><p>Work through these in order: turn the ad blocker off for the site with the <b>AD</b> button and reload; open the page in a Normal tab rather than a private level; clear that site’s data. If it still fails, report the address on GitHub.</p></div>
+          <div class="qa"><h3>Websites keep signing me out.</h3><p>Update to 1.30.1 or newer under <b>⋮ → About</b>. Earlier Windows versions lost some logins on every restart and after a few minutes minimized. Sign in once more after updating, and keep <b>Restore tabs on startup</b> on in Settings. Some sites, such as banks, end the login themselves after a while; no browser can change that.</p></div>
+          <div class="qa"><h3>YouTube says “Something went wrong”.</h3><p>Some school and work Google accounts are not allowed to use YouTube, and YouTube then shows this page for every address. From 1.30.0 on Windows, Light Browser opens YouTube without that account instead. Gmail and Drive stay signed in. Press <b>Sign in</b> on YouTube to choose another account.</p></div>
           <div class="qa"><h3>How do I reset all settings?</h3><p>There is no reset button yet. Close Light Browser, then rename or delete <code>settings.json</code> in <code>%LOCALAPPDATA%\LightBrowser\Profile</code> (on Linux: <code>~/.config/lightbrowser/settings.json</code>). The next start opens the welcome page with default settings. To start completely fresh, rename the whole <code>Profile</code> folder instead. That also removes bookmarks, passwords and history on this PC, so sign in to sync afterwards to get them back.</p></div>
           <div class="qa"><h3>Where does Light Browser keep my data?</h3><p>On Windows, in <code>%LOCALAPPDATA%\LightBrowser\Profile</code>: cache, cookies, settings, history, saved passwords (encrypted) and update state. Paste the path into the File Explorer address bar to open it. On Linux, in <code>~/.config/lightbrowser</code> and <code>~/.cache/lightbrowser</code>.</p></div>
           <div class="qa"><h3>Are there log files?</h3><p>The Windows version does not write a log file. For a bug report, the most useful details are the version from <b>⋮ → About</b>, the page address and any errors in the DevTools console (<kbd>F12</kbd>). On Linux, start <code>lightbrowser</code> from a terminal and copy what it prints.</p></div>
